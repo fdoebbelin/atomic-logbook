@@ -27,7 +27,7 @@ Das Skript liest `hostnamectl | grep -i "hardware model"` und macht daraus einen
 
 | ID | Basis | Rolle | Status |
 |---|---|---|---|
-| _offen_ | | | noch nicht erfasst |
+| [`lenovo-yoga-920-13ikb`](hosts/lenovo-yoga-920-13ikb/) | Fedora Sway Atomic (Image `noctarow`) | Linux-Entwicklungssystem | erfasst |
 | _offen_ | | | noch nicht erfasst |
 | _offen_ | | | noch nicht erfasst |
 | _offen_ | | | noch nicht erfasst |
