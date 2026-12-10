@@ -7,12 +7,12 @@
 ## Aktueller Stand
 
 - Grundgerüst des Repositorys ist angelegt: `README.md` (EN), `README.de.md` (DE), `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `scripts/machine-id.sh`, `hosts/_template/`.
-- Das Repository existiert noch nicht auf GitHub. Es gibt noch keinen Commit.
+- Das Repository liegt öffentlich auf GitHub: https://github.com/fdoebbelin/atomic-logbook. Der erste Commit ist auf `main`.
 - Noch kein Rechner ist erfasst. Bekannt ist nur: vier Rechner, jeweils Fedora Sway Atomic oder Bluefin.
 
 ## Nächste Schritte
 
-1. **Repository auf GitHub anlegen:** Name `atomic-logbook`, öffentlich, Beschreibung und Topics wie in der README. Ersten Commit pushen.
+1. **Topics auf GitHub eintragen** (Zahnrad neben „About“): `fedora-atomic`, `sway`, `bluefin`, `universal-blue`, `rpm-ostree`, `bootc`, `immutable-linux`, `flatpak`, `distrobox`, `dotfiles`. Prüfen, ob die Beschreibung gesetzt ist.
 2. **Die vier Rechner erfassen.** Auf jedem Rechner ausführen und die Ausgabe einfügen:
 
    ```bash
@@ -49,4 +49,5 @@ Keine.
 
 ## Verlauf
 
+- **2026-12-10** – Repository auf GitHub angelegt (öffentlich) und ersten Commit gepusht.
 - **2026-12-10** – Projekt angelegt: Name, Beschreibung, README (EN/DE), AGENTS.md, HANDOFF.md, Skript für die Rechner-ID, Vorlagen für Rechner.
