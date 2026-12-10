@@ -6,18 +6,26 @@
 
 ## Aktueller Stand
 
-- Grundgerüst des Repositorys ist angelegt: `README.md` (EN), `README.de.md` (DE), `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `scripts/machine-id.sh`, `hosts/_template/`.
-- Das Repository liegt öffentlich auf GitHub: https://github.com/fdoebbelin/atomic-logbook. Der erste Commit ist auf `main`. Beschreibung und Topics sind gesetzt.
-- Erfasst (1 von 4): `lenovo-yoga-920-13ikb`. Fedora Sway Atomic, läuft aber auf dem abgeleiteten Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus dem lokalen Podman-Speicher (`containers-storage`) ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Keine gelayerten Pakete. Rolle: Linux-Entwicklungssystem. Ist-Zustand vollständig erfasst (Kernel-Argumente, Flatpaks, Toolbx).
-- Drei weitere Rechner sind noch nicht erfasst (jeweils Fedora Sway Atomic oder Bluefin):
-  - zwei Rechner für die Dozententätigkeit. Sie werden noch erfasst, ab Januar 2027 aber nicht mehr genutzt;
-  - ein KI-PC mit NVIDIA-Grafikkarte.
+- **Repository:** Grundgerüst steht (`README.md`/`README.de.md`, `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `scripts/machine-id.sh`, `hosts/_template/`). Liegt öffentlich auf GitHub: https://github.com/fdoebbelin/atomic-logbook, Beschreibung und Topics gesetzt. Arbeitsbaum sauber, `main` = `origin/main`.
+- **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
+  - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
+  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 20 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden.
+  - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). Diagnose läuft, nichts geändert.
+- **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
+- **Hinweis für Agenten:** Der Agent lief in dieser Sitzung direkt auf `lenovo-yoga-920-13ikb` und hat lesende Befehle selbst ausgeführt. Vorher mit `hostnamectl` prüfen, ob das noch zutrifft. Auf anderen Rechnern gibt der Nutzer die Ausgaben weiter.
 
 ## Nächste Schritte
 
-1. **`lenovo-yoga-920-13ikb`: Shutdown-Problem eingrenzen** (siehe Bekannte Probleme und Logbuch). Nächster Test: beim Herunterfahren `Esc` drücken, damit Plymouth die Textausgabe zeigt. Hängt er, ein Foto der letzten Zeilen machen.
-   Danach klären, wie der Rechner aktualisiert wird (`podman pull` + `rpm-ostree upgrade`?) und wofür die Toolbx-Container da sind.
-2. **Die übrigen drei Rechner erfassen** (zuerst die beiden Dozentenrechner, solange sie noch verfügbar sind). Auf jedem Rechner ausführen und die Ausgabe einfügen:
+1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
+
+   ```bash
+   nmcli radio wifi off && systemctl poweroff
+   ```
+
+   Beim Plymouth-Logo `Esc` drücken, um die Textausgabe zu sehen. Hängt er, ein Foto der letzten Zeilen machen. Rückweg: `nmcli radio wifi on`.
+   Auswerten: Akkustand vor dem Shutdown und beim nächsten Start aus `/var/lib/upower/history-charge-*.dat` lesen (Spalte 1 Unix-Zeit, Spalte 2 Prozent; die Zeile `0 unknown` beim Boot ignorieren). Ergebnis jeder Nacht ins Logbuch eintragen, auch wenn nichts auffällt.
+   Hält der Verdacht, sind weitere Ideen (alle _unbestätigt_): `ath10k_pci` per systemd-Unit vor dem Shutdown entladen; Vergleich mit dem Rollback-Deployment (Standard-Image, im GRUB wählbar).
+2. **Die beiden Dozentenrechner erfassen**, solange sie noch verfügbar sind. Auf jedem Rechner:
 
    ```bash
    hostnamectl | grep -iE "hardware (vendor|model)|operating system|kernel"
@@ -27,9 +35,11 @@
    rpm-ostree status --booted
    ```
 
-   Daraus legt der Agent `hosts/<id>/README.md` und `hosts/<id>/log.md` aus den Vorlagen an und trägt den Rechner in die Tabellen beider READMEs ein.
-3. **Lizenz festlegen** (Vorschlag: MIT für Skripte und Image, CC BY 4.0 für Dokumentation).
-4. Erste Runbooks unter `docs/runbooks/` schreiben: Update, Rollback, Pinning.
+   Daraus `hosts/<id>/README.md` und `hosts/<id>/log.md` aus den Vorlagen anlegen und den Rechner in die Tabellen beider READMEs eintragen.
+3. **KI-PC erfassen** (gleiche Befehle).
+4. **`lenovo-yoga-920-13ikb` vervollständigen:** wie wird `noctarow` aktualisiert (`podman pull` + `rpm-ostree upgrade`?); wofür sind die Toolbx-Container (`glas`, `qemu`, `rescue`, `rio-build`, `tauri-dev`)?
+5. **Lizenz festlegen** (Vorschlag: MIT für Skripte und Image, CC BY 4.0 für Dokumentation).
+6. Erste Runbooks unter `docs/runbooks/` schreiben: Update, Rollback, Pinning.
 
 ## Offene Entscheidungen
 
@@ -56,6 +66,7 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Verlauf
 
+- **2026-12-10** – Sitzungsende: HANDOFF für die nächste Sitzung aktualisiert (WLAN-Test am Yoga, danach Dozentenrechner erfassen).
 - **2026-12-10** – `lenovo-yoga-920-13ikb`: Ist-Zustand vervollständigt; Shutdown-Problem untersucht und eingegrenzt (Hänger nach `systemd-shutdown`).
 - **2026-12-10** – Ersten Rechner erfasst: `lenovo-yoga-920-13ikb` (Fedora Sway Atomic, Image `noctarow`, Linux-Entwicklungssystem). Rollen der übrigen drei Rechner bekannt.
 - **2026-12-10** – Topics auf GitHub per `gh repo edit` eingetragen; Beschreibung geprüft.
