@@ -2,6 +2,29 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-10 – Diagnose: Gerät schaltet sich nach dem Herunterfahren nicht aus
+
+- **Anlass:** Der Rechner fährt manchmal nicht richtig herunter, läuft die Nacht durch, bis der Akku leer ist, und wird dabei merklich warm.
+- **Änderung:** keine, nur lesende Prüfungen: `journalctl --list-boots`, Ende des Journals jedes Boots, `/var/lib/upower/history-charge-*.dat`, `lspci -k`, Kernel-Fehler pro Boot.
+- **Ergebnis:**
+  - Alle 25 Boots seit 2026-10-17 enden im Journal sauber: `Reached target poweroff.target`, dann `systemd-shutdown: Sending SIGTERM to remaining processes...` und `Journal stopped`. Danach ist nichts mehr protokolliert.
+  - Die Akku-Historie zeigt, dass das Gerät trotzdem weitergelaufen ist:
+    - 2026-12-09 21:55 heruntergefahren bei 77 %, am 2026-12-10 07:17 gestartet bei 6 %. Das sind 71 % in 9,4 Stunden, also deutlich mehr als im ausgeschalteten Zustand.
+    - 2026-12-04 18:24 heruntergefahren bei 92 %, am 2026-12-06 21:09 mit leerem Akku gestartet. Wahrscheinlich derselbe Fehler, _unbestätigt_.
+  - Der Hänger liegt also in der späten Shutdown-Phase: nach `systemd-shutdown` (Prozesse beenden, Dateisysteme aushängen) oder beim Poweroff durch Kernel bzw. Firmware.
+  - Verdacht (_unbestätigt_): WLAN-Firmware. Der `ath10k_pci`-Treiber (QCA6174) meldet in fast jedem Boot einen Timeout (`failed to remove key … (-110)`), auch in den beiden betroffenen Boots. Eine hängende WLAN-Firmware kann das Ausschalten blockieren.
+  - Suspend über den Deckel (`s2idle`) funktionierte am 2026-12-09 zweimal ohne Fehler. Er ist nicht die Ursache für die leeren Nächte.
+- **Rückweg:** –
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-10 – Bestandsaufnahme ergänzt
+
+- **Anlass:** Ist-Zustand vollständig erfassen.
+- **Änderung:** keine, nur lesend: `rpm-ostree status`, `rpm-ostree kargs`, `flatpak list --app`, `toolbox list`, `distrobox list`, `command -v brew`.
+- **Ergebnis:** Steckbrief ergänzt um Rollback-Deployment (Fedora Sway Atomic 44.20260724.0, Standard-Image), Kernel-Argumente (keine eigenen), 20 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden, Distrobox nicht installiert.
+- **Rückweg:** –
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-10 – Erfassung
 
 - **Anlass:** Rechner ins Repository aufgenommen

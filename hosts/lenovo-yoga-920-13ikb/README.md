@@ -16,7 +16,7 @@ Steckbrief: beschreibt den **aktuellen** Zustand des Rechners. Der Verlauf steht
 
 ## Deployment
 
-Gekürzte Ausgabe von `rpm-ostree status --booted`:
+Gekürzte Ausgabe von `rpm-ostree status --booted`, Stand 2026-12-10:
 
 ```text
 State: idle
@@ -30,6 +30,7 @@ Auffällig:
 
 - **`ostree-unverified-image`:** Die Signatur des Images wird beim Update nicht geprüft.
 - **`containers-storage:`:** Das Image kommt aus dem lokalen Podman-Speicher, nicht direkt aus der Registry. `rpm-ostree upgrade` sieht ein neues Image deshalb erst, wenn es vorher mit `podman pull` lokal geholt wurde (_unbestätigt_, wie das auf diesem Rechner abläuft).
+- Das zweite (Rollback-)Deployment ist das Fedora-Standard-Image: `ostree-unverified-registry:quay.io/fedora-ostree-desktops/sway-atomic:44`, Version 44.20260724.0. Im GRUB-Menü lässt es sich direkt starten, zum Beispiel für einen Vergleichstest.
 - Das Image ist nicht das Fedora-Standard-Image `quay.io/fedora/fedora-sway-atomic`, sondern das eigene Image `noctarow`.
 
 ## Gelayerte Pakete
@@ -41,25 +42,37 @@ Keine: `rpm-ostree status --booted` zeigt keine `LayeredPackages`.
 
 ## Kernel-Argumente
 
-Abweichungen vom Standard (`rpm-ostree kargs`): _unbestätigt_
+Abweichungen vom Standard (`rpm-ostree kargs`): keine eigenen. Vorhanden sind nur die Standardargumente:
+
+```text
+ostree=/ostree/boot.0/fedora/<checksum>/0 rhgb quiet root=UUID=<uuid> vconsole.keymap=de-nodeadkeys rootflags=subvol=root rw
+```
 
 ## Flatpaks
 
-Liste in `config/flatpak/lenovo-yoga-920-13ikb.list` (noch nicht angelegt).
+Liste in [`config/flatpak/lenovo-yoga-920-13ikb.list`](../../config/flatpak/lenovo-yoga-920-13ikb.list): 20 Apps, alle von Flathub, systemweit installiert (Stand 2026-12-10).
 
 ## Container (Toolbx / Distrobox)
 
-_unbestätigt_
+Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist nicht installiert. Homebrew ist installiert (`/var/home/linuxbrew/.linuxbrew`).
 
 | Name | Image | Zweck |
 |---|---|---|
+| `glas` | `fedora-toolbox:44` | _unbestätigt_ |
+| `qemu` | `fedora-toolbox:44` | _unbestätigt_ |
+| `rescue` | `fedora-toolbox:44` | _unbestätigt_ |
+| `rio-build` | `fedora-toolbox:44` | _unbestätigt_ |
+| `tauri-dev` | `fedora-toolbox:44` | _unbestätigt_ |
 
 ## Besonderheiten
 
-Hardware, Treiber, Firmware, bekannte Eigenheiten: noch nichts erfasst.
+- **WLAN:** Qualcomm Atheros QCA6174 (Treiber `ath10k_pci`). Meldet in fast jedem Boot `failed to remove key … from hardware (-110)`, also einen Timeout der WLAN-Firmware.
+- **Suspend:** Standardmodus ist `s2idle`, `deep` (S3) wird ebenfalls angeboten (`/sys/power/mem_sleep`). Suspend und Resume über den Deckel funktionieren laut Journal.
+- **Bekanntes Problem:** Das Gerät schaltet sich nach dem Herunterfahren manchmal nicht aus, siehe [Logbuch](log.md) vom 2026-12-10.
 
 ## Offene Punkte
 
 - Klären, wie `noctarow` zum geplanten eigenen Image in `image/` steht (dasselbe, Basis dafür oder getrennt)
 - Klären, ob ein signiertes Image (`ostree-image-signed:docker://…`) statt `ostree-unverified-image:containers-storage:…` möglich ist
-- `rpm-ostree kargs`, `flatpak list --app` und `toolbox list` / `distrobox list` erfassen
+- Zweck der Toolbx-Container nachtragen
+- Gerät schaltet sich nach dem Shutdown manchmal nicht aus (Diagnose läuft)

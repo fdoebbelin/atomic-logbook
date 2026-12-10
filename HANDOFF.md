@@ -8,14 +8,15 @@
 
 - Grundgerüst des Repositorys ist angelegt: `README.md` (EN), `README.de.md` (DE), `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `scripts/machine-id.sh`, `hosts/_template/`.
 - Das Repository liegt öffentlich auf GitHub: https://github.com/fdoebbelin/atomic-logbook. Der erste Commit ist auf `main`. Beschreibung und Topics sind gesetzt.
-- Erfasst (1 von 4): `lenovo-yoga-920-13ikb`. Fedora Sway Atomic, läuft aber auf dem abgeleiteten Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus dem lokalen Podman-Speicher (`containers-storage`) ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Keine gelayerten Pakete. Rolle: Linux-Entwicklungssystem.
+- Erfasst (1 von 4): `lenovo-yoga-920-13ikb`. Fedora Sway Atomic, läuft aber auf dem abgeleiteten Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus dem lokalen Podman-Speicher (`containers-storage`) ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Keine gelayerten Pakete. Rolle: Linux-Entwicklungssystem. Ist-Zustand vollständig erfasst (Kernel-Argumente, Flatpaks, Toolbx).
 - Drei weitere Rechner sind noch nicht erfasst (jeweils Fedora Sway Atomic oder Bluefin):
   - zwei Rechner für die Dozententätigkeit. Sie werden noch erfasst, ab Januar 2027 aber nicht mehr genutzt;
   - ein KI-PC mit NVIDIA-Grafikkarte.
 
 ## Nächste Schritte
 
-1. **`lenovo-yoga-920-13ikb`:** klären, wie der Rechner aktualisiert wird (`podman pull` + `rpm-ostree upgrade`?).
+1. **`lenovo-yoga-920-13ikb`: Shutdown-Problem eingrenzen** (siehe Bekannte Probleme und Logbuch). Nächster Test: beim Herunterfahren `Esc` drücken, damit Plymouth die Textausgabe zeigt. Hängt er, ein Foto der letzten Zeilen machen.
+   Danach klären, wie der Rechner aktualisiert wird (`podman pull` + `rpm-ostree upgrade`?) und wofür die Toolbx-Container da sind.
 2. **Die übrigen drei Rechner erfassen** (zuerst die beiden Dozentenrechner, solange sie noch verfügbar sind). Auf jedem Rechner ausführen und die Ausgabe einfügen:
 
    ```bash
@@ -51,10 +52,11 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Bekannte Probleme
 
-Keine.
+- **`lenovo-yoga-920-13ikb` schaltet sich nach dem Shutdown manchmal nicht aus.** Er läuft dann die Nacht durch, bis der Akku leer ist, und wird warm. Das Journal endet sauber bei `systemd-shutdown`, der Hänger liegt also danach. Belegt für die Nacht vom 2026-12-09 auf den 2026-12-10 (77 % → 6 %). Verdacht (_unbestätigt_): WLAN-Firmware `ath10k` (QCA6174). Details im Logbuch des Rechners.
 
 ## Verlauf
 
+- **2026-12-10** – `lenovo-yoga-920-13ikb`: Ist-Zustand vervollständigt; Shutdown-Problem untersucht und eingegrenzt (Hänger nach `systemd-shutdown`).
 - **2026-12-10** – Ersten Rechner erfasst: `lenovo-yoga-920-13ikb` (Fedora Sway Atomic, Image `noctarow`, Linux-Entwicklungssystem). Rollen der übrigen drei Rechner bekannt.
 - **2026-12-10** – Topics auf GitHub per `gh repo edit` eingetragen; Beschreibung geprüft.
 - **2026-12-10** – Repository auf GitHub angelegt (öffentlich) und ersten Commit gepusht.
