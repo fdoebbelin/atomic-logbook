@@ -71,6 +71,7 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Verlauf
 
+- **2026-12-11** – Yoga: Wetter in Noctalia abgeschaltet (Journal-Lärm ohne Standort).
 - **2026-12-11** – Yoga: Noctalia-Telemetrie ausgeschaltet, veraltete Sway-Sicherung gelöscht (Befunde 6 und 7).
 - **2026-12-11** – Yoga: Bildschirmsperre bei Inaktivität über Noctalia eingerichtet (Sperre 5 min, Suspend nur auf Akku); Befund 4 bis zum Büro zurückgestellt.
 - **2026-12-11** – Yoga: Befund 3 geprüft, Sway lädt nichts doppelt; überflüssige include-Zeile aus `~/.config/sway/config` entfernt.

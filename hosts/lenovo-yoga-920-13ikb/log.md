@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-11 – Noctalia: Wetter abgeschaltet
+
+- **Anlass:** Nebenbefund vom selben Tag: Noctalia schrieb alle 20 s `Location Cannot fetch weather without coordinates` ins Journal, weil kein Ort eingetragen ist (`location.name` leer, `autoLocate: false`). Der Nutzer braucht das Wetter nicht.
+- **Änderung:** In `~/.config/noctalia/settings.json` `location.weatherEnabled` von `true` auf `false` gesetzt. Laut Quellcode (`LocationService.qml`) läuft der Abruf-Timer dann nicht mehr, solange `colorSchemes.schedulingMode` nicht `location` ist (hier `off`). Wetterkarte, Wetter im Kalender und auf dem Sperrbildschirm richten sich nach demselben Schalter.
+- **Ergebnis:** Wert bleibt nach dem Neuladen `false`. In den 45 s danach keine Meldung `Cannot fetch weather` mehr im Journal. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt.
+- **Rückweg:** `weatherEnabled` wieder auf `true` setzen (Oberfläche oder Datei); für echte Wetterdaten zusätzlich einen Ort eintragen.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-11 – Noctalia-Telemetrie aus, alte Sway-Sicherung gelöscht (Befunde 6 und 7)
 
 - **Anlass:** Befunde 6 und 7 der Desktop-Erfassung.

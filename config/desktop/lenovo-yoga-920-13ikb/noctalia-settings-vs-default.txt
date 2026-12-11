@@ -21,6 +21,7 @@
 ~ idle.screenOffTimeout: 600 -> 360
 ~ idle.suspendTimeout: 1800 -> 0
 ~ location.autoLocate: true -> false
+~ location.weatherEnabled: true -> false
 ~ sessionMenu.countdownDuration: 10000 -> 3000
 ~ sessionMenu.largeButtonsLayout: "single-row" -> "grid"
 ~ sessionMenu.largeButtonsStyle: true -> false
