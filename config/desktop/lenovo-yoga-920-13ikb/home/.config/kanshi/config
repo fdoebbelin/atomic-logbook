@@ -2,14 +2,15 @@
 # Deklarative Monitorprofile. Wichtig fuer Schulungsraeume mit Beamer.
 
 profile mobil {
-    output eDP-1 enable mode 3840x2160 position 0,0 scale 1.5
+    output eDP-1 enable position 0,0 scale 1.5
 }
 
 profile beamer {
-    output eDP-1 enable mode 3840x2160 position 0,0 scale 1.5
+    output eDP-1 enable position 0,0 scale 1.5
     # Beamer typisch 1920x1080, Skalierung 1. Gespiegelt waere hier falsch --
     # bei unterschiedlicher Skalierung erzwingt Sway sonst Software-Kopie.
-    output HDMI-A-1 enable mode 1920x1080 position 1920,0 scale 1
+    # eDP-1 is 1920x1080 at scale 1.5 -> 1280 logical px wide.
+    output HDMI-A-1 enable mode 1920x1080 position 1280,0 scale 1
 }
 
 profile dock {

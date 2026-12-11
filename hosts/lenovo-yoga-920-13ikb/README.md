@@ -75,11 +75,11 @@ Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.
 | `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `dock` |
 | Noctalia | Abweichungen vom Standard in `noctalia-settings-vs-default.txt` |
 
-Befunde (Auflösung, Tastenwiederholung, doppelte Drop-ins, fehlende Bildschirmsperre) im [Logbuch](log.md) vom 2026-12-11.
+Befunde (Auflösung – erledigt, Tastenwiederholung, doppelte Drop-ins, fehlende Bildschirmsperre) im [Logbuch](log.md) vom 2026-12-11.
 
 ## Besonderheiten
 
-- **Display:** Full HD (1920×1080, AU Optronics), nicht 4K. Die Konfiguration nimmt 4K an, siehe Logbuch vom 2026-12-11.
+- **Display:** Full HD (1920×1080, AU Optronics), nicht 4K. Skalierung 1.5 (logisch 1280×720), so gewollt; 1.25 war zu klein. Die frühere 4K-Annahme ist seit 2026-12-11 entfernt.
 - **WLAN:** Qualcomm Atheros QCA6174 (Treiber `ath10k_pci`). Meldet in fast jedem Boot `failed to remove key … from hardware (-110)`, also einen Timeout der WLAN-Firmware.
 - **Suspend:** Standardmodus ist `s2idle`, `deep` (S3) wird ebenfalls angeboten (`/sys/power/mem_sleep`). Suspend und Resume über den Deckel funktionieren laut Journal.
 - **Bekanntes Problem:** Das Gerät schaltet sich nach dem Herunterfahren manchmal nicht aus, siehe [Logbuch](log.md) vom 2026-12-10.
@@ -89,5 +89,5 @@ Befunde (Auflösung, Tastenwiederholung, doppelte Drop-ins, fehlende Bildschirms
 - Klären, wie `noctarow` zum geplanten eigenen Image in `image/` steht (dasselbe, Basis dafür oder getrennt)
 - Klären, ob ein signiertes Image (`ostree-image-signed:docker://…`) statt `ostree-unverified-image:containers-storage:…` möglich ist
 - Zweck der Toolbx-Container nachtragen
-- Desktop-Befunde vom 2026-12-11 beheben (Auflösung, Tastenwiederholung, Bildschirmsperre); Entscheidung des Nutzers steht aus
+- Desktop-Befunde vom 2026-12-11 beheben: Auflösung erledigt; offen sind Tastenwiederholung, doppelte Drop-ins, widersprüchliche Monitorangaben, Bildschirmsperre, Telemetrie, alte Sicherung
 - Gerät schaltet sich nach dem Shutdown manchmal nicht aus (Diagnose läuft)

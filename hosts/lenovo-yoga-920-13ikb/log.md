@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-11 – Display: 4K-Annahme entfernt, Skalierung 1.5 beibehalten
+
+- **Anlass:** Befund 1 der Desktop-Erfassung (Eintrag weiter unten): Das Panel kann nur 1920×1080, die Konfiguration forderte `mode 3840x2160` an, kanshi meldete bei jedem Start einen Fehler.
+- **Änderung:**
+  - `~/.config/kanshi/config` (Sicherung `config.bak-2026-12-11`): in den Profilen `mobil` und `beamer` `mode 3840x2160` entfernt. Im Profil `beamer` HDMI-A-1 von x=1920 auf x=1280 verschoben, direkt rechts neben eDP-1 (1920 / 1.5 = 1280 logische Pixel). Angewendet mit `kanshictl reload`.
+  - `/etc/sway/config.d/70-output.conf` (Sicherung `70-output.conf.bak-2026-12-11` im selben Ordner): `mode 3840x2160@60Hz` entfernt, Kommentar auf Full HD korrigiert. Vom Nutzer mit `sudo install` eingesetzt, danach `swaymsg reload`.
+  - Skalierung 1.25 (1536×864 logisch) zwischendurch getestet: dem Nutzer zu klein. Es bleibt bei `scale 1.5`.
+- **Ergebnis:** `swaymsg -t get_outputs`: eDP-1 1920×1080, Skalierung 1.5, logisch 1280×720 an Position 0,0. kanshi meldet `configuration for profile 'mobil' applied`, keinen Fehler mehr. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt. Das Profil `beamer` ist mit angeschlossenem Beamer noch nicht getestet.
+- **Rückweg:**
+  ```bash
+  sudo mv /etc/sway/config.d/70-output.conf.bak-2026-12-11 /etc/sway/config.d/70-output.conf
+  mv ~/.config/kanshi/config.bak-2026-12-11 ~/.config/kanshi/config
+  swaymsg reload
+  ```
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-11 – shellcheck über Homebrew installiert
 
 - **Anlass:** AGENTS.md verlangt `shellcheck scripts/*.sh` vor jedem Commit; das Werkzeug fehlte auf dem Rechner (weder im System noch in Homebrew oder den Toolbx-Containern).
