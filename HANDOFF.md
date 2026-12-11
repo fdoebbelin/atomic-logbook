@@ -19,6 +19,7 @@
 
 ## Nächste Schritte
 
+0. **Nächste Sitzung (2026-12-12 früh), Yoga: Flatpaks durchgehen** (`config/flatpak/lenovo-yoga-920-13ikb.list`, 20 Stück). Zuerst WLAN-Test Lauf 2 auswerten: Am Abend des 2026-12-11 mit WLAN aus heruntergefahren (nushell: `nmcli radio wifi off; systemctl poweroff`).
 0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Befunde 1–3 und 5–7 sind erledigt. Befund 4 (Bildschirme an drei Stellen konfiguriert) erst im Büro: dort mit angeschlossenen Monitoren `swaymsg -t get_outputs` auslesen und alles in kanshi zusammenführen. Befund 5 im Betrieb prüfen: sperrt nach 5 min, schläft auf Akku nach 30 min, am Netzteil nicht. Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
@@ -26,7 +27,7 @@
    nmcli radio wifi off && systemctl poweroff
    ```
 
-   Bisher: 1 Lauf, 0 Hänger. Am besten ohne Ladegerät, sonst ist ein Hänger am Akkustand nicht erkennbar (Wärme ist dann das einzige Zeichen).
+   Bisher: 1 Lauf ausgewertet, 0 Hänger; Lauf 2 läuft seit dem Abend des 2026-12-11. Befehl in nushell: `nmcli radio wifi off; systemctl poweroff`. Am besten ohne Ladegerät, sonst ist ein Hänger am Akkustand nicht erkennbar (Wärme ist dann das einzige Zeichen).
    Beim Plymouth-Logo `Esc` drücken, um die Textausgabe zu sehen. Hängt er, ein Foto der letzten Zeilen machen. Rückweg: `nmcli radio wifi on`.
    Auswerten: Akkustand vor dem Shutdown und beim nächsten Start aus `/var/lib/upower/history-charge-*.dat` lesen (Spalte 1 Unix-Zeit, Spalte 2 Prozent; die Zeile `0 unknown` beim Boot ignorieren). Ergebnis jeder Nacht ins Logbuch eintragen, auch wenn nichts auffällt.
    Hält der Verdacht, sind weitere Ideen (alle _unbestätigt_): `ath10k_pci` per systemd-Unit vor dem Shutdown entladen; Vergleich mit dem Rollback-Deployment (Standard-Image, im GRUB wählbar).
@@ -71,6 +72,7 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Verlauf
 
+- **2026-12-11** – Sitzungsende: Befunde 1–3 und 5–7 erledigt, Befund 4 bis zum Büro zurückgestellt; nächste Sitzung Flatpaks.
 - **2026-12-11** – Yoga: Wetter in Noctalia abgeschaltet (Journal-Lärm ohne Standort).
 - **2026-12-11** – Yoga: Noctalia-Telemetrie ausgeschaltet, veraltete Sway-Sicherung gelöscht (Befunde 6 und 7).
 - **2026-12-11** – Yoga: Bildschirmsperre bei Inaktivität über Noctalia eingerichtet (Sperre 5 min, Suspend nur auf Akku); Befund 4 bis zum Büro zurückgestellt.
