@@ -75,7 +75,7 @@ Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.
 | `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `dock` |
 | Noctalia | Abweichungen vom Standard in `noctalia-settings-vs-default.txt` |
 
-Befunde (Auflösung – erledigt, Tastenwiederholung, doppelte Drop-ins, fehlende Bildschirmsperre) im [Logbuch](log.md) vom 2026-12-11.
+Befunde (Auflösung und Tastenwiederholung – erledigt, doppelte Drop-ins, fehlende Bildschirmsperre) im [Logbuch](log.md) vom 2026-12-11.
 
 ## Besonderheiten
 
@@ -89,5 +89,5 @@ Befunde (Auflösung – erledigt, Tastenwiederholung, doppelte Drop-ins, fehlend
 - Klären, wie `noctarow` zum geplanten eigenen Image in `image/` steht (dasselbe, Basis dafür oder getrennt)
 - Klären, ob ein signiertes Image (`ostree-image-signed:docker://…`) statt `ostree-unverified-image:containers-storage:…` möglich ist
 - Zweck der Toolbx-Container nachtragen
-- Desktop-Befunde vom 2026-12-11 beheben: Auflösung erledigt; offen sind Tastenwiederholung, doppelte Drop-ins, widersprüchliche Monitorangaben, Bildschirmsperre, Telemetrie, alte Sicherung
+- Desktop-Befunde vom 2026-12-11 beheben: Auflösung und Tastenwiederholung erledigt; offen sind doppelte Drop-ins, widersprüchliche Monitorangaben, Bildschirmsperre, Telemetrie, alte Sicherung
 - Gerät schaltet sich nach dem Shutdown manchmal nicht aus (Diagnose läuft)

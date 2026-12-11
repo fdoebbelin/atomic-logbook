@@ -9,16 +9,17 @@
 - **Repository:** Grundgerüst steht (`README.md`/`README.de.md`, `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `scripts/machine-id.sh`, `hosts/_template/`). Liegt öffentlich auf GitHub: https://github.com/fdoebbelin/atomic-logbook, Beschreibung und Topics gesetzt. Arbeitsbaum sauber, `main` = `origin/main`.
 - **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
-  - Desktop-Konfiguration (Sway, kanshi, Noctalia) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Befund 1 (Display Full HD statt 4K) ist behoben, Skalierung bleibt 1.5. Die Befunde 2–7 sind offen.
+  - Desktop-Konfiguration (Sway, kanshi, Noctalia) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Befund 1 (Display Full HD statt 4K, Skalierung bleibt 1.5) und Befund 2 (Tastenwiederholung) sind behoben und nach einem Neustart bestätigt, die Befunde 3–7 sind offen.
   - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 20 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden.
   - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11) sauber ausgeschaltet, Gerät kalt, Akku 94 % → 91 %. Noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
 - **Chatprotokoll dieser Sitzung:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` liegt im Eingang der Poststelle (`../00-Poststelle/eingang/`). Es enthält persönliche Angaben und gehört deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle wird es ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach wird das Protokoll in der Poststelle archiviert.
+- **Hinweis für Agenten: Befehle für den Nutzer in nushell-Syntax** (seit 2026-12-11), nicht in Bash: keine `&&`, keine Heredocs, `$env.HOME` statt `$HOME`. Skripte in `scripts/` bleiben Bash. `sudo` braucht ein eigenes Terminal, über das `!`-Präfix von Claude Code funktioniert es nicht.
 - **Hinweis für Agenten:** Der Agent lief in dieser Sitzung direkt auf `lenovo-yoga-920-13ikb` und hat lesende Befehle selbst ausgeführt. Vorher mit `hostnamectl` prüfen, ob das noch zutrifft. Auf anderen Rechnern gibt der Nutzer die Ausgaben weiter.
 
 ## Nächste Schritte
 
-0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Display ist erledigt, weiter mit Befund 2 (Tastenwiederholung). Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
+0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Display und Tastenwiederholung sind erledigt, weiter mit Befund 3 (doppelt geladene Drop-ins). Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
    ```bash
@@ -70,6 +71,8 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Verlauf
 
+- **2026-12-11** – Yoga: Neustart-Test bestanden, Display und Tastenwiederholung bleiben nach dem Boot erhalten.
+- **2026-12-11** – Yoga: Tastenwiederholung in `/etc/sway/config.d/50-keyboard.conf` an das Image angeglichen.
 - **2026-12-11** – Yoga: 4K-Annahme aus Sway- und kanshi-Konfiguration entfernt, Skalierung 1.5 bleibt.
 - **2026-12-11** – Desktop-Konfiguration des Yoga erfasst; Skript `scripts/collect-desktop-config.sh` für alle Rechner.
 - **2026-12-11** – `lenovo-yoga-920-13ikb`: WLAN-Test Lauf 1 ausgewertet, sauber ausgeschaltet.

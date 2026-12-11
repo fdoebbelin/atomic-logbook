@@ -2,6 +2,26 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-11 – Neustart-Test: Display und Tastenwiederholung bleiben
+
+- **Anlass:** Prüfen, ob die beiden Änderungen von heute (Display, Tastenwiederholung) einen echten Boot überstehen.
+- **Änderung:** keine am System. Normaler Neustart um 07:42, WLAN dabei eingeschaltet. Zählt nicht als Lauf des WLAN-Tests: Ein Neustart ist kein Poweroff.
+- **Ergebnis:**
+  - `swaymsg -t get_outputs`: eDP-1 1920×1080, Skalierung 1.5, logisch 1280×720.
+  - `swaymsg -t get_inputs`: alle Tastaturen mit `repeat_delay 300`, `repeat_rate 30`.
+  - kanshi: `configuration for profile 'mobil' applied`, keine Fehlermeldung im Journal des Boots.
+  - Journal des vorherigen Boots endet wie gewohnt bei `systemd-shutdown … Journal stopped`; der Neustart lief ohne Auffälligkeiten.
+- **Rückweg:** –
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-11 – Tastenwiederholung wie im Image
+
+- **Anlass:** Befund 2 der Desktop-Erfassung: `/etc/sway/config.d/50-keyboard.conf` ersetzt die Image-Datei, ohne `repeat_delay 300` und `repeat_rate 30` zu übernehmen. Dadurch galten die Sway-Standardwerte (600 ms, 25/s).
+- **Änderung:** Zuerst ohne Dateiänderung getestet mit `swaymsg 'input type:keyboard repeat_delay 300'` und `swaymsg 'input type:keyboard repeat_rate 30'`; der Nutzer fand die Werte passend. Danach beide Zeilen in `/etc/sway/config.d/50-keyboard.conf` ergänzt (Sicherung `50-keyboard.conf.bak-2026-12-11` im selben Ordner) und den falschen Kommentar „Identisch zum Image-Default … Kann geloescht werden“ korrigiert: Die Datei enthält auch die Touchpad-Einstellung und darf nicht gelöscht werden. Vom Nutzer mit `sudo install` eingesetzt, danach `swaymsg reload`.
+- **Ergebnis:** Nach dem Neuladen laut `swaymsg -t get_inputs` alle Tastaturen bei 300 ms / 30 pro Sekunde; Touchpad weiterhin mit Tippen und natürlichem Scrollen. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt.
+- **Rückweg:** `sudo mv /etc/sway/config.d/50-keyboard.conf.bak-2026-12-11 /etc/sway/config.d/50-keyboard.conf && swaymsg reload`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-11 – Display: 4K-Annahme entfernt, Skalierung 1.5 beibehalten
 
 - **Anlass:** Befund 1 der Desktop-Erfassung (Eintrag weiter unten): Das Panel kann nur 1920×1080, die Konfiguration forderte `mode 3840x2160` an, kanshi meldete bei jedem Start einen Fehler.
