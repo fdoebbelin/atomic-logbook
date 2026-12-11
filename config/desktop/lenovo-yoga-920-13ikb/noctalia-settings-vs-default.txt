@@ -15,7 +15,11 @@
 ~ general.enableBlurBehind: true -> false
 ~ general.enableShadows: true -> false
 ~ general.radiusRatio: 1 -> 0.5
-~ general.telemetryEnabled: false -> true
+~ idle.customCommands: "[]" -> "[{\"timeout\": 1800, \"command\": \"[ \\\"$(cat /sys/class/power_supply/ADP1/online)\\\" = 0 ] && systemctl suspend\", \"resumeCommand\": \"\"}]"
+~ idle.enabled: false -> true
+~ idle.lockTimeout: 660 -> 300
+~ idle.screenOffTimeout: 600 -> 360
+~ idle.suspendTimeout: 1800 -> 0
 ~ location.autoLocate: true -> false
 ~ sessionMenu.countdownDuration: 10000 -> 3000
 ~ sessionMenu.largeButtonsLayout: "single-row" -> "grid"

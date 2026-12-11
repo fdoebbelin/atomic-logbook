@@ -2,6 +2,38 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-11 – Noctalia-Telemetrie aus, alte Sway-Sicherung gelöscht (Befunde 6 und 7)
+
+- **Anlass:** Befunde 6 und 7 der Desktop-Erfassung.
+- **Änderung:**
+  - Befund 6: In `~/.config/noctalia/settings.json` `telemetryEnabled` von `true` auf `false` gesetzt (Standard von Noctalia). Noctalia lädt die Datei selbst neu.
+  - Befund 7: Ordner `~/.config/sway/config.d.bak-20260716/` gelöscht. Er enthielt nur `30-borders.conf`, laut `diff` inhaltsgleich mit `/usr/share/sway/config.d/30-borders.conf` aus dem Image.
+- **Ergebnis:** `telemetryEnabled: false` bleibt nach dem Neuladen bestehen, die Datei ist gültiges JSON. In `~/.config/sway/` liegen nur noch `config`, `config.bak-2026-12-11` und `config.d/`. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt.
+  - Nebenbefund: Noctalia meldet alle 20 s `Location Cannot fetch weather without coordinates` im Journal. Harmlos, aber Lärm. Abhilfe wäre, einen Ort einzutragen oder das Wetter abzuschalten. Nicht geändert.
+- **Rückweg:** Telemetrie: `telemetryEnabled` wieder auf `true` setzen (in der Oberfläche oder in der Datei). Sicherung: nicht nötig, der Inhalt liegt unverändert im Image (`/usr/share/sway/config.d/30-borders.conf`).
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-11 – Bildschirmsperre bei Inaktivität über Noctalia (Befund 5)
+
+- **Anlass:** Befund 5 der Desktop-Erfassung: keine Sperre bei Inaktivität. Das Image verdrängt das Fedora-`90-swayidle.conf` mit einem leeren Slot (Vermerk dort: prüfen, ob Noctalia Idle/Lock übernimmt), und die Leerlaufsteuerung von Noctalia war aus (`idle.enabled: false`).
+- **Änderung:**
+  - Entscheidung: Die Leerlaufsteuerung von Noctalia benutzen, kein zusätzliches `swayidle`, damit nur ein Programm den Leerlauf steuert.
+  - Wünsche des Nutzers: Sperre nach 5 min, Suspend nur im Akkubetrieb.
+  - Noctalia kennt keinen Unterschied zwischen Akku und Netzteil (Quellcode `Services/Power/IdleService.qml` geprüft). Deshalb ist der eingebaute Suspend abgeschaltet, stattdessen gibt es einen eigenen Leerlauf-Befehl, der nur schlafen legt, wenn kein Netzteil steckt (`/sys/class/power_supply/ADP1/online` = 0).
+  - Der Nutzer hat die Leerlaufsteuerung in der Oberfläche eingeschaltet. Die Zeiten wurden über die Regler nicht übernommen, nur „Bildschirm aus“ änderte sich. Deshalb hat der Agent den Abschnitt `idle` in `~/.config/noctalia/settings.json` direkt gesetzt (Sicherung `settings.json.bak-2026-12-11`). Noctalia lädt die Datei bei Änderungen selbst neu.
+  - Werte: `enabled: true`, `lockTimeout: 300`, `screenOffTimeout: 360`, `suspendTimeout: 0`, `customCommands` mit einem Eintrag: Zeit 1800 s, Befehl `[ "$(cat /sys/class/power_supply/ADP1/online)" = 0 ] && systemctl suspend`.
+- **Ergebnis:** Laut Journal (`qs`, IdleService) neu angelegt: `lock monitor … 300 s`, `screenOff monitor … 360 s`, `Custom monitor 0 … 1800 s`; kein Suspend-Monitor mehr. Außer dem Abschnitt `idle` änderte sich in der Datei nur die Schreibweise leerer Listen. Wirkung im Betrieb (Sperre nach 5 min, Suspend auf Akku nach 30 min, kein Suspend am Netzteil) ist _unbestätigt_. Die Sperre nach 5 min greift lange vor dem Suspend, beim Einschlafen ist der Rechner also schon gesperrt.
+- **Rückweg:** `mv ~/.config/noctalia/settings.json.bak-2026-12-11 ~/.config/noctalia/settings.json` (Noctalia lädt neu) oder in der Oberfläche die Leerlaufsteuerung ausschalten.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-11 – Sway: überflüssige include-Zeile entfernt (Befund 3 korrigiert)
+
+- **Anlass:** Befund 3 der Desktop-Erfassung: `~/.config/sway/config` bindet `/etc/sway/config` ein, das über `layered-include` bereits `~/.config/sway/config.d/*.conf` lädt, und danach noch einmal `include ~/.config/sway/config.d/*`.
+- **Änderung:** Zuerst nur lesend geprüft mit `sway -d -C -c ~/.config/sway/config`. Die Annahme im Befund war falsch: Sway lädt keine Datei doppelt, beim zweiten Include meldet es `already included once, won't be included again.` Die zweite Zeile ist also wirkungslos, aber irreführend. Sie wurde entfernt (Sicherung `~/.config/sway/config.bak-2026-12-11`), die Datei enthält jetzt nur noch `include /etc/sway/config`.
+- **Ergebnis:** Neuer Lauf von `sway -d -C`: beide eigenen Drop-ins (`50-obsidian-floating.conf`, `outputs.conf`) werden genau einmal geladen, keine Fehler. Am Verhalten ändert sich nichts, deshalb kein `swaymsg reload` nötig. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt.
+- **Rückweg:** `mv ~/.config/sway/config.bak-2026-12-11 ~/.config/sway/config`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-11 – Neustart-Test: Display und Tastenwiederholung bleiben
 
 - **Anlass:** Prüfen, ob die beiden Änderungen von heute (Display, Tastenwiederholung) einen echten Boot überstehen.
