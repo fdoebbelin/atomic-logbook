@@ -9,6 +9,7 @@
 - **Repository:** Grundgerüst steht (`README.md`/`README.de.md`, `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `scripts/machine-id.sh`, `hosts/_template/`). Liegt öffentlich auf GitHub: https://github.com/fdoebbelin/atomic-logbook, Beschreibung und Topics gesetzt. Arbeitsbaum sauber, `main` = `origin/main`.
 - **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
+  - Desktop-Konfiguration (Sway, kanshi, Noctalia) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Wichtigster Befund: Das Display ist Full HD, die Konfiguration nimmt 4K an. Behoben ist noch nichts, die Entscheidung des Nutzers steht aus.
   - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 20 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden.
   - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11) sauber ausgeschaltet, Gerät kalt, Akku 94 % → 91 %. Noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
@@ -17,6 +18,7 @@
 
 ## Nächste Schritte
 
+0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), mit dem Display (Full HD statt 4K) anfangen. Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
    ```bash
@@ -37,7 +39,7 @@
    rpm-ostree status --booted
    ```
 
-   Daraus `hosts/<id>/README.md` und `hosts/<id>/log.md` aus den Vorlagen anlegen und den Rechner in die Tabellen beider READMEs eintragen.
+   Daraus `hosts/<id>/README.md` und `hosts/<id>/log.md` aus den Vorlagen anlegen und den Rechner in die Tabellen beider READMEs eintragen. Danach Repository klonen und `scripts/collect-desktop-config.sh` ausführen, Ergebnis mit `diff -r config/desktop/lenovo-yoga-920-13ikb config/desktop/<id>` vergleichen.
 3. **KI-PC erfassen** (gleiche Befehle).
 4. **`lenovo-yoga-920-13ikb` vervollständigen:** wie wird `noctarow` aktualisiert (`podman pull` + `rpm-ostree upgrade`?); wofür sind die Toolbx-Container (`glas`, `qemu`, `rescue`, `rio-build`, `tauri-dev`)?
 5. **Lizenz festlegen** (Vorschlag: MIT für Skripte und Image, CC BY 4.0 für Dokumentation).
@@ -68,6 +70,7 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Verlauf
 
+- **2026-12-11** – Desktop-Konfiguration des Yoga erfasst; Skript `scripts/collect-desktop-config.sh` für alle Rechner.
 - **2026-12-11** – `lenovo-yoga-920-13ikb`: WLAN-Test Lauf 1 ausgewertet, sauber ausgeschaltet.
 - **2026-12-10** – Sitzungsende: Chatprotokoll der Sitzung in die Poststelle eingeworfen; Regel für Chatprotokolle dort festgelegt (Auswertung zu Zettel für `knowledge`, danach Archiv). Nächster Schritt hier unverändert: WLAN-Test am Yoga, danach Dozentenrechner erfassen.
 - **2026-12-10** – `lenovo-yoga-920-13ikb`: Ist-Zustand vervollständigt; Shutdown-Problem untersucht und eingegrenzt (Hänger nach `systemd-shutdown`).

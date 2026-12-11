@@ -43,11 +43,13 @@ atomic-logbook/
 ├── CLAUDE.md                 bindet AGENTS.md für Claude Code ein
 ├── HANDOFF.md                aktueller Stand und nächste Schritte
 ├── hosts/<id>/               Steckbrief und Logbuch je Rechner
-├── scripts/                  Hilfsskripte (machine-id.sh, …)
+├── scripts/                  Hilfsskripte (machine-id.sh,
+│                             collect-desktop-config.sh, …)
 ├── docs/runbooks/            Update, Rollback, Rebase, …          (geplant)
 ├── docs/decisions/           Architekturentscheidungen (ADRs)     (geplant)
-├── config/                   Dotfiles, Flatpak-Listen, Distrobox,
-│                             ujust-Rezepte                         (geplant)
+├── config/flatpak/           Flatpak-Liste je Rechner
+├── config/desktop/<id>/      Sway-, kanshi- und Noctalia-Konfiguration je Rechner
+├── config/                   Dotfiles, Distrobox, ujust-Rezepte    (geplant)
 ├── image/                    Containerfile / Rezept fürs Image    (geplant)
 └── .github/workflows/        Image-Build und Signierung           (geplant)
 ```

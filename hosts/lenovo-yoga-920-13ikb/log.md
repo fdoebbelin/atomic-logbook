@@ -2,6 +2,29 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-11 – shellcheck über Homebrew installiert
+
+- **Anlass:** AGENTS.md verlangt `shellcheck scripts/*.sh` vor jedem Commit; das Werkzeug fehlte auf dem Rechner (weder im System noch in Homebrew oder den Toolbx-Containern).
+- **Änderung:** `brew install shellcheck` (Version 0.12.0). Stufe 3 der Installationsreihenfolge, kein Layering.
+- **Ergebnis:** `shellcheck scripts/*.sh` läuft ohne Befund (nach Korrektur von `cp -r` zu `cp -R` im neuen Skript).
+- **Rückweg:** `brew uninstall shellcheck`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-11 – Desktop-Konfiguration erfasst (Sway, kanshi, Noctalia)
+
+- **Anlass:** Ist-Zustand der Desktop-Einrichtung festhalten, als Vergleichsbasis für die übrigen Rechner.
+- **Änderung:** keine am System. Neues Skript `scripts/collect-desktop-config.sh` ausgeführt, Ergebnis in `config/desktop/lenovo-yoga-920-13ikb/`. Zusätzlich gelesen: `swaymsg -t get_outputs`, `journalctl --user -b` (kanshi), `pgrep swayidle`.
+- **Ergebnis:** Sway 1.11, kanshi 1.9.0, noctalia-shell 4.7.7. Auffälligkeiten (nichts davon geändert):
+  1. **Display ist Full HD, nicht 4K.** Das Panel (AU Optronics 0x303D) bietet nur 1920×1080. `/etc/sway/config.d/70-output.conf` und das kanshi-Profil `mobil` setzen aber `mode 3840x2160` und `scale 1.5`. kanshi meldet beim Start `output 'eDP-1' doesn't support mode '3840x2160'`. Tatsächlich läuft eDP-1 mit 1920×1080 und Skalierung 1.5, also mit nur 1280×720 logischen Pixeln.
+  2. **`/etc/sway/config.d/50-keyboard.conf` ist nicht identisch mit dem Image-Default**, obwohl der Kommentar das sagt. Es fehlen `repeat_delay 300` und `repeat_rate 30`. Weil die Datei die Image-Datei ersetzt, gelten die Sway-Standardwerte für die Tastenwiederholung.
+  3. **Eigene Sway-Drop-ins werden doppelt geladen.** `~/.config/sway/config` bindet `/etc/sway/config` ein (das lädt bereits alle drei Schichten) und danach noch einmal `~/.config/sway/config.d/*`.
+  4. **Bildschirme an drei Stellen konfiguriert:** `/etc/sway/config.d/70-output.conf`, `~/.config/sway/config.d/outputs.conf` (DP-1 auf 0,0, eDP-1 auf 640,1080) und kanshi. Die Angaben widersprechen sich: Im kanshi-Profil `dock` hat DP-1 2560×1440, die Position in `outputs.conf` passt zu 1920×1080. Im Profil `beamer` liegt HDMI-A-1 bei x=1920, obwohl eDP-1 bei Skalierung 1.5 logisch 2560 (bei 4K) bzw. 1280 (bei Full HD) breit ist. Welche Monitore tatsächlich angeschlossen werden, ist _unbestätigt_.
+  5. **Keine Bildschirmsperre bei Inaktivität:** Der swayidle-Slot im Image ist leer (`90-swayidle.conf`), swayidle läuft nicht, und in Noctalia ist `idle.enabled` auf `false`. Gesperrt wird nur beim Suspend (`lockOnSuspend: true`).
+  6. Noctalia-Telemetrie ist eingeschaltet (`telemetryEnabled: true`, Standard `false`).
+  7. Veraltete Sicherung `~/.config/sway/config.d.bak-20260716/30-borders.conf`, inhaltsgleich mit der Datei im Image.
+- **Rückweg:** –
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-11 – WLAN-Test beim Shutdown, Lauf 1: sauber ausgeschaltet
 
 - **Anlass:** Den Verdacht prüfen, dass die WLAN-Firmware (`ath10k`) das Ausschalten blockiert (siehe Eintrag vom 2026-12-10).

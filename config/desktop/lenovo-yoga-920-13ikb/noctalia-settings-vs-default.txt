@@ -1,0 +1,28 @@
+# noctalia settings.json vs. shipped settings-default.json
+# ~ changed (default -> current), + only in current, - only in default
+~ appLauncher.density: "default" -> "compact"
+~ appLauncher.iconMode: "tabler" -> "native"
+~ appLauncher.pinnedApps: [] -> ["org.mozilla.thunderbird_esr", "org.gnome.baobab", "com.nextcloud.desktopclient.nextcloud", "md.obsidian.Obsidian", "thunar", "org.mozilla.firefox", "io.github.kolunmi.Bazaar", "com.rioterm.Rio", "com.google.Chrome"]
+~ appLauncher.viewMode: "list" -> "grid"
+~ bar.outerCorners: true -> false
+~ bar.widgets.center: [{"id": "Workspace"}] -> [{"clockColor": "none", "customFont": "", "formatHorizontal": "HH:mm ddd, MMM dd", "formatVertical": "HH mm - dd MM", "id": "Clock", "tooltipFormat": "HH:mm ddd, MMM dd", "useCustomFont": false}]
+~ bar.widgets.left: [{"id": "Launcher"}, {"id": "Clock"}, {"id": "SystemMonitor"}, {"id": "ActiveWindow"}, {"id": "MediaMini"}] -> [{"colorizeSystemIcon": "none", "colorizeSystemText": "none", "customIconPath": "", "enableColorization": false, "icon": "rocket", "iconColor": "none", "id": "Launcher", "useDistroLogo": false}]
+~ bar.widgets.right: [{"id": "Tray"}, {"id": "NotificationHistory"}, {"id": "Battery"}, {"id": "Volume"}, {"id": "Brightness"}, {"id": "ControlCenter"}] -> [{"blacklist": [], "chevronColor": "none", "colorizeIcons": false, "drawerEnabled": true, "hidePassive": false, "id": "Tray", "pinned": []}, {"hideWhenZero": false, "hideWhenZeroUnread": false, "iconColor": "none", "id": "NotificationHistory", "showUnreadBadge": true, "unreadBadgeColor": "primary"}, {"deviceNativePath": "__default__", "displayMode": "graphic-clean", "hideIfIdle": false, "hideIfNotDetected": true, "id": "Battery", "showNoctaliaPerformance": false, "showPowerProfiles": false}, {"displayMode": "onhover", "iconColor": "none", "id": "Volume", "middleClickCommand": "pwvucontrol || pavucontrol", "textColor": "none"}, {"applyToAllMonitors": false, "displayMode": "onhover", "iconColor": "none", "id": "Brightness", "textColor": "none"}, {"colorizeDistroLogo": false, "colorizeSystemIcon": "none", "colorizeSystemText": "none", "customIconPath": "", "enableColorization": false, "icon": "noctalia", "id": "ControlCenter", "useDistroLogo": false}]
+~ dock.displayMode: "auto_hide" -> "exclusive"
+~ dock.floatingRatio: 1 -> 0
+~ dock.size: 1 -> 0.61
+~ general.avatarImage: "" -> "/home/<user>/.face"
+~ general.enableBlurBehind: true -> false
+~ general.enableShadows: true -> false
+~ general.radiusRatio: 1 -> 0.5
+~ general.telemetryEnabled: false -> true
+~ location.autoLocate: true -> false
+~ sessionMenu.countdownDuration: 10000 -> 3000
+~ sessionMenu.largeButtonsLayout: "single-row" -> "grid"
+~ sessionMenu.largeButtonsStyle: true -> false
+~ sessionMenu.position: "center" -> "top_right"
+~ sessionMenu.powerOptions: [{"action": "lock", "enabled": true, "keybind": "1"}, {"action": "suspend", "enabled": true, "keybind": "2"}, {"action": "hibernate", "enabled": true, "keybind": "3"}, {"action": "reboot", "enabled": true, "keybind": "4"}, {"action": "logout", "enabled": true, "keybind": "5"}, {"action": "shutdown", "enabled": true, "keybind": "6"}, {"action": "rebootToUefi", "enabled": true, "keybind": "7"}] -> [{"action": "lock", "command": "", "countdownEnabled": true, "enabled": true, "keybind": "1"}, {"action": "suspend", "command": "", "countdownEnabled": true, "enabled": true, "keybind": "2"}, {"action": "hibernate", "command": "", "countdownEnabled": true, "enabled": true, "keybind": "3"}, {"action": "reboot", "command": "", "countdownEnabled": true, "enabled": true, "keybind": "4"}, {"action": "logout", "command": "", "countdownEnabled": true, "enabled": true, "keybind": "5"}, {"action": "shutdown", "command": "", "countdownEnabled": true, "enabled": true, "keybind": "6"}, {"action": "rebootToUefi", "command": "", "countdownEnabled": true, "enabled": true, "keybind": "7"}, {"action": "userspaceReboot", "command": "", "countdownEnabled": true, "enabled": false, "keybind": ""}]
+~ settingsVersion: 0 -> 59
+~ ui.fontDefault: "" -> "Sans Serif"
+~ ui.fontFixed: "" -> "monospace"
+~ wallpaper.directory: "" -> "/home/<user>/Pictures/Wallpapers"

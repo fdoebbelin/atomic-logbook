@@ -64,8 +64,22 @@ Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist n
 | `rio-build` | `fedora-toolbox:44` | _unbestätigt_ |
 | `tauri-dev` | `fedora-toolbox:44` | _unbestätigt_ |
 
+## Desktop
+
+Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.9.0. Die vollständige Konfiguration aller drei Schichten (Image, `/etc`, Home) liegt in [`config/desktop/lenovo-yoga-920-13ikb/`](../../config/desktop/lenovo-yoga-920-13ikb/) (Stand 2026-12-11).
+
+| Schicht | Eigene Dateien |
+|---|---|
+| `/etc/sway/config.d/` | `50-keyboard.conf` (Tastatur, Touchpad), `70-output.conf` (eDP-1, kanshi-Start) |
+| `~/.config/sway/` | `config` (bindet `/etc/sway/config` ein), `config.d/50-obsidian-floating.conf`, `config.d/outputs.conf` |
+| `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `dock` |
+| Noctalia | Abweichungen vom Standard in `noctalia-settings-vs-default.txt` |
+
+Befunde (Auflösung, Tastenwiederholung, doppelte Drop-ins, fehlende Bildschirmsperre) im [Logbuch](log.md) vom 2026-12-11.
+
 ## Besonderheiten
 
+- **Display:** Full HD (1920×1080, AU Optronics), nicht 4K. Die Konfiguration nimmt 4K an, siehe Logbuch vom 2026-12-11.
 - **WLAN:** Qualcomm Atheros QCA6174 (Treiber `ath10k_pci`). Meldet in fast jedem Boot `failed to remove key … from hardware (-110)`, also einen Timeout der WLAN-Firmware.
 - **Suspend:** Standardmodus ist `s2idle`, `deep` (S3) wird ebenfalls angeboten (`/sys/power/mem_sleep`). Suspend und Resume über den Deckel funktionieren laut Journal.
 - **Bekanntes Problem:** Das Gerät schaltet sich nach dem Herunterfahren manchmal nicht aus, siehe [Logbuch](log.md) vom 2026-12-10.
@@ -75,4 +89,5 @@ Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist n
 - Klären, wie `noctarow` zum geplanten eigenen Image in `image/` steht (dasselbe, Basis dafür oder getrennt)
 - Klären, ob ein signiertes Image (`ostree-image-signed:docker://…`) statt `ostree-unverified-image:containers-storage:…` möglich ist
 - Zweck der Toolbx-Container nachtragen
+- Desktop-Befunde vom 2026-12-11 beheben (Auflösung, Tastenwiederholung, Bildschirmsperre); Entscheidung des Nutzers steht aus
 - Gerät schaltet sich nach dem Shutdown manchmal nicht aus (Diagnose läuft)

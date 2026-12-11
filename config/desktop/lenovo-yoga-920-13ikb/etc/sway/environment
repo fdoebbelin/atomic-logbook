@@ -1,0 +1,37 @@
+# This file is a part of Fedora configuration for Sway and will be sourced
+# from /usr/bin/start-sway script for all users of the system.
+# User-specific variables should be placed in $XDG_CONFIG_HOME/sway/environment
+#
+# vim: set ft=sh:
+
+## Pass extra arguments to the /usr/bin/sway executable
+
+#SWAY_EXTRA_ARGS="$SWAY_EXTRA_ARGS --unsupported-gpu"
+#SWAY_EXTRA_ARGS="$SWAY_EXTRA_ARGS --debug"
+
+## Set environment variables
+
+# Useful variables for wlroots:
+# https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/master/docs/env_vars.md
+#
+#WLR_NO_HARDWARE_CURSORS=1
+
+# Application compatibility
+_JAVA_AWT_WM_NONREPARENTING=1
+# Noctarow: wird an /etc/sway/environment angehaengt.
+#
+# BEWUSST NICHT GESETZT: GDK_SCALE, GDK_DPI_SCALE, QT_SCALE_FACTOR,
+# QT_AUTO_SCREEN_SCALE_FACTOR. Unter Wayland handeln GTK4 und Qt6 die
+# Skalierung direkt mit dem Compositor aus; zusaetzliche Faktoren
+# multiplizieren sich und ergeben doppelt skalierte Fenster.
+
+QT_QPA_PLATFORM=wayland;xcb
+QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+
+# Sway skaliert die Cursorgroesse automatisch mit dem Output-Scale.
+# Bei scale 2 wird daraus ein 48px-Cursor. NICHT auf 48 setzen.
+XCURSOR_SIZE=24
+XCURSOR_THEME=Adwaita
+
+MOZ_ENABLE_WAYLAND=1
+ELECTRON_OZONE_PLATFORM_HINT=auto

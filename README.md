@@ -43,11 +43,13 @@ atomic-logbook/
 ├── CLAUDE.md                 imports AGENTS.md for Claude Code
 ├── HANDOFF.md                current state and next steps between sessions
 ├── hosts/<id>/               profile and log for each machine
-├── scripts/                  helper scripts (machine-id.sh, …)
+├── scripts/                  helper scripts (machine-id.sh,
+│                             collect-desktop-config.sh, …)
 ├── docs/runbooks/            update, rollback, rebase, …          (planned)
 ├── docs/decisions/           architecture decision records        (planned)
-├── config/                   dotfiles, Flatpak lists, Distrobox,
-│                             ujust recipes                         (planned)
+├── config/flatpak/           Flatpak list per machine
+├── config/desktop/<id>/      Sway, kanshi and Noctalia config per machine
+├── config/                   dotfiles, Distrobox, ujust recipes    (planned)
 ├── image/                    Containerfile / recipe for own image  (planned)
 └── .github/workflows/        image build and signing               (planned)
 ```
