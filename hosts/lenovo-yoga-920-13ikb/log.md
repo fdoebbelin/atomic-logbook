@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-11 – WLAN-Test beim Shutdown, Lauf 1: sauber ausgeschaltet
+
+- **Anlass:** Den Verdacht prüfen, dass die WLAN-Firmware (`ath10k`) das Ausschalten blockiert (siehe Eintrag vom 2026-12-10).
+- **Änderung:** Heruntergefahren mit `nmcli radio wifi off && systemctl poweroff`. Im Journal belegt: 2026-12-10 08:41:59 `radio-control … wireless-enabled:off`, danach Poweroff; Journal endet wie bisher bei `systemd-shutdown: Sending SIGTERM to remaining processes...`.
+- **Ergebnis:** Akku beim Herunterfahren 94 % (Ladegerät angeschlossen, Status `charging`), beim Start am 2026-12-11 06:48 nach rund 22 Stunden 91 %. Laut Nutzer war das Gerät am Morgen kalt. Es war also wirklich ausgeschaltet; bei den Hängern wurde es warm. Ob das Ladegerät über Nacht angeschlossen blieb, ist _unbestätigt_, für dieses Ergebnis aber unerheblich, weil das kalte Gerät den Ausschluss belegt. Ein Lauf allein belegt den Verdacht nicht, der Fehler trat auch vorher nur manchmal auf.
+- **Rückweg:** `nmcli radio wifi on` (beim Start ist WLAN wieder an).
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-10 – Diagnose: Gerät schaltet sich nach dem Herunterfahren nicht aus
 
 - **Anlass:** Der Rechner fährt manchmal nicht richtig herunter, läuft die Nacht durch, bis der Akku leer ist, und wird dabei merklich warm.

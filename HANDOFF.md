@@ -2,7 +2,7 @@
 
 Übergabe zwischen Sitzungen. Wird **am Ende jeder Sitzung** aktualisiert: „Aktueller Stand“ und „Nächste Schritte“ werden überschrieben, der „Verlauf“ bekommt oben eine Zeile dazu.
 
-**Letzte Aktualisierung:** 2026-12-10
+**Letzte Aktualisierung:** 2026-12-11
 
 ## Aktueller Stand
 
@@ -10,7 +10,7 @@
 - **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
   - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 20 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden.
-  - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). Diagnose läuft, nichts geändert.
+  - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11) sauber ausgeschaltet, Gerät kalt, Akku 94 % → 91 %. Noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
 - **Chatprotokoll dieser Sitzung:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` liegt im Eingang der Poststelle (`../00-Poststelle/eingang/`). Es enthält persönliche Angaben und gehört deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle wird es ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach wird das Protokoll in der Poststelle archiviert.
 - **Hinweis für Agenten:** Der Agent lief in dieser Sitzung direkt auf `lenovo-yoga-920-13ikb` und hat lesende Befehle selbst ausgeführt. Vorher mit `hostnamectl` prüfen, ob das noch zutrifft. Auf anderen Rechnern gibt der Nutzer die Ausgaben weiter.
@@ -23,6 +23,7 @@
    nmcli radio wifi off && systemctl poweroff
    ```
 
+   Bisher: 1 Lauf, 0 Hänger. Am besten ohne Ladegerät, sonst ist ein Hänger am Akkustand nicht erkennbar (Wärme ist dann das einzige Zeichen).
    Beim Plymouth-Logo `Esc` drücken, um die Textausgabe zu sehen. Hängt er, ein Foto der letzten Zeilen machen. Rückweg: `nmcli radio wifi on`.
    Auswerten: Akkustand vor dem Shutdown und beim nächsten Start aus `/var/lib/upower/history-charge-*.dat` lesen (Spalte 1 Unix-Zeit, Spalte 2 Prozent; die Zeile `0 unknown` beim Boot ignorieren). Ergebnis jeder Nacht ins Logbuch eintragen, auch wenn nichts auffällt.
    Hält der Verdacht, sind weitere Ideen (alle _unbestätigt_): `ath10k_pci` per systemd-Unit vor dem Shutdown entladen; Vergleich mit dem Rollback-Deployment (Standard-Image, im GRUB wählbar).
@@ -67,6 +68,7 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Verlauf
 
+- **2026-12-11** – `lenovo-yoga-920-13ikb`: WLAN-Test Lauf 1 ausgewertet, sauber ausgeschaltet.
 - **2026-12-10** – Sitzungsende: Chatprotokoll der Sitzung in die Poststelle eingeworfen; Regel für Chatprotokolle dort festgelegt (Auswertung zu Zettel für `knowledge`, danach Archiv). Nächster Schritt hier unverändert: WLAN-Test am Yoga, danach Dozentenrechner erfassen.
 - **2026-12-10** – `lenovo-yoga-920-13ikb`: Ist-Zustand vervollständigt; Shutdown-Problem untersucht und eingegrenzt (Hänger nach `systemd-shutdown`).
 - **2026-12-10** – Ersten Rechner erfasst: `lenovo-yoga-920-13ikb` (Fedora Sway Atomic, Image `noctarow`, Linux-Entwicklungssystem). Rollen der übrigen drei Rechner bekannt.
