@@ -20,7 +20,7 @@
 ## Nächste Schritte
 
 0. **Yoga: Flatpak-Timer nach dem nächsten Start prüfen.** `flatpak-auto-update.timer` ist seit 2026-12-12 aktiv, Probelauf erfolgreich. Noch offen: Holt er den Lauf nach dem Start nach, und wiederholt er ihn, solange das WLAN aus ist? Lesen mit `journalctl -b -u flatpak-auto-update.service`.
-0. **Yoga: Befunde zu Homebrew und Home-Verzeichnis besprechen** (Logbuch 2026-12-12): `brew upgrade`, eigene Yazi-Skripte sichern.
+0. **Yoga: Befunde zu Homebrew und Home-Verzeichnis besprechen** (Logbuch 2026-12-12): `brew upgrade`. Die Yazi-Skripte sind gesichert (`config/yazi/`).
 0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Befunde 1–3 und 5–7 sind erledigt. Befund 4 (Bildschirme an drei Stellen konfiguriert) erst im Büro: dort mit angeschlossenen Monitoren `swaymsg -t get_outputs` auslesen und alles in kanshi zusammenführen. Befund 5 im Betrieb prüfen: sperrt nach 5 min, schläft auf Akku nach 30 min, am Netzteil nicht. Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
@@ -80,6 +80,7 @@ Weitere Kandidaten (nicht gelayert): Rio als Standardterminal und die Schrift Je
 
 ## Verlauf
 
+- **2026-12-12** – Yazi-Konfiguration und eigene Vorschau-Skripte in `config/yazi/` aufgenommen.
 - **2026-12-12** – Yoga: Antigravity CLI (`agy`) entfernt.
 - **2026-12-12** – Yoga: Rio ist Standardterminal in Sway, Noctalia und Thunar.
 - **2026-12-12** – Yoga: Rio mit JetBrainsMono Nerd Font, Schriftgröße wie foot und eigenem Symbol.

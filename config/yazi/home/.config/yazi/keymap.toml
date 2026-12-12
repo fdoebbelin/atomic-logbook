@@ -1,0 +1,50 @@
+[[mgr.prepend_keymap]]
+on   = "!"
+for  = "unix"
+run  = 'shell "nu" --block'
+desc = "Nushell im aktuellen Verzeichnis öffnen"
+
+[[mgr.prepend_keymap]]
+on   = "M"
+for  = "unix"
+run  = 'shell "mermaid-view %h" --block'
+desc = "Mermaid-Diagramme der Datei rendern und anzeigen"
+
+[[mgr.prepend_keymap]]
+on   = "T"
+run  = "plugin toggle-pane max-preview"
+desc = "Vorschau maximieren / wiederherstellen"
+
+# eza-preview: Verzeichnisvorschau umschalten (Präfix e)
+[[mgr.prepend_keymap]]
+on   = ["e", "t"]
+run  = "plugin eza-preview"
+desc = "Verzeichnisvorschau: Baum / Liste"
+
+[[mgr.prepend_keymap]]
+on   = ["e", "+"]
+run  = "plugin eza-preview inc-level"
+desc = "Verzeichnisvorschau: eine Ebene tiefer"
+
+[[mgr.prepend_keymap]]
+on   = ["e", "-"]
+run  = "plugin eza-preview dec-level"
+desc = "Verzeichnisvorschau: eine Ebene weniger"
+
+# smart-enter: l betritt Verzeichnisse oder öffnet Dateien
+[[mgr.prepend_keymap]]
+on   = "l"
+run  = "plugin smart-enter"
+desc = "Verzeichnis betreten oder Datei öffnen"
+
+# chmod: Rechte der Auswahl ändern (c m)
+[[mgr.prepend_keymap]]
+on   = ["c", "m"]
+run  = "plugin chmod"
+desc = "Rechte der Auswahl ändern (chmod)"
+
+# ouch: Auswahl komprimieren, Format aus dem Dateinamen (Standard zip)
+[[mgr.prepend_keymap]]
+on   = "C"
+run  = "plugin ouch"
+desc = "Auswahl komprimieren (ouch)"

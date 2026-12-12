@@ -1,0 +1,37 @@
+[mgr]
+show_hidden = true
+
+
+[preview]
+# Bildvorschau bis Monitorauflösung (1920×1080), damit maximierte Vorschau (Taste T) scharf bleibt
+max_width  = 1920
+max_height = 1080
+
+[opener]
+edit = [
+  { run = "hx %s", block = true, for = "unix" },
+]
+
+[plugin]
+prepend_previewers = [
+  # Markdown: Obsidian-Syntax aufbereiten, dann glow mit Solarized-Stil
+  # (~/.local/bin/ofm-preview, ~/.config/glow/solarized-light.json); $w = Breite der Vorschau
+  { url = "*.md", run = 'piper -- CLICOLOR_FORCE=1 ofm-preview "$1" $w </dev/null' },
+  # CSV als Tabelle, Jupyter-Notebooks und reStructuredText mit rich (brew rich-cli)
+  { url = "*.{csv,ipynb,rst}", run = 'piper -- rich --force-terminal --left --theme solarized-light -w $w "$1" </dev/null' },
+  # Verzeichnisse als Baum mit eza (Plugin ahkohd/eza-preview, Setup in init.lua)
+  { url = "*/", run = "eza-preview" },
+  # Archive: Inhalt als Baum mit ouch (Plugin ndtoan96/ouch, brew ouch)
+  { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", run = "ouch" },
+]
+
+# Git-Status für Dateien (*) und Verzeichnisse (*/), Setup in init.lua
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"

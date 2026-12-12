@@ -73,7 +73,7 @@ Stand 2026-12-12. Keine Paketverwaltung hält diese Programme gemeinsam aktuell.
 | Rio (Standardterminal, Reserve `foot`) | 0.5.28 | `~/.cargo/bin/rio`, Starter `~/.local/share/applications/com.rioterm.Rio.desktop` | cargo (`rioterm`) |
 | Tauri CLI | 2.11.4 | `~/.cargo/bin/cargo-tauri` | cargo (`tauri-cli`) |
 | `obsidian` | – | `~/.local/bin/` | Kommandozeilenzugriff auf das laufende Obsidian |
-| `mermaid-view`, `ofm-preview` | – | `~/.local/bin/` | Nushell-Skripte für die Vorschau in Yazi, nicht im Repository |
+| `mermaid-view`, `ofm-preview` | – | `~/.local/bin/` | Nushell-Skripte für die Vorschau in Yazi, gesichert in [`config/yazi/`](../../config/yazi/) |
 
 ## Container (Toolbx / Distrobox)
 

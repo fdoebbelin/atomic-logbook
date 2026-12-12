@@ -50,6 +50,7 @@ atomic-logbook/
 ├── config/flatpak/           Flatpak-Liste je Rechner
 ├── config/brew/              Homebrew-Liste (Brewfile) je Rechner
 ├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme je Rechner
+├── config/yazi/              Dateimanager Yazi mit Vorschau-Skripten
 ├── config/systemd/system/    systemd-Units, z. B. Timer für Flatpak-Updates
 ├── config/                   Dotfiles, Distrobox, ujust-Rezepte    (geplant)
 ├── image/                    Containerfile / Rezept fürs Image    (geplant)

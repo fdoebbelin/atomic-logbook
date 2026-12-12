@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Yazi-Konfiguration und Skripte gesichert
+
+- **Anlass:** `mermaid-view` und `ofm-preview` lagen nur in `~/.local/bin/` (Befund 3 im Eintrag zu Homebrew).
+- **Änderung:** keine am System. Skripte, Yazi-Konfiguration, Farbschema und die Stile für `glow` und Mermaid nach `config/yazi/` kopiert, mit Anleitung. Die Plugins sind nicht kopiert, `package.toml` nennt ihre festen Versionen.
+- **Ergebnis:** Keine privaten Daten enthalten. `ofm-preview` aus dem Repository rendert eine Testnotiz, `mermaid-view` besteht `nu-check`. Einrichten auf einem frischen Rechner _unbestätigt_.
+- **Rückweg:** entfällt.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Antigravity CLI (`agy`) entfernt
 
 - **Anlass:** Für agentisches Programmieren sind Claude Code und opencode gesetzt, ein dritter KI-Agent wird nicht gebraucht.

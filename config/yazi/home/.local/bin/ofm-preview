@@ -1,0 +1,25 @@
+#!/usr/bin/env nu
+# Obsidian-Markdown für die Terminal-Vorschau aufbereiten und mit glow rendern.
+# Aufruf aus Yazi (piper): ofm-preview <datei> <breite>
+
+def main [file: string, width: int = 80] {
+	open --raw $file
+	| decode utf-8
+	# Kommentare %% … %% entfernen (auch mehrzeilig)
+	| str replace --all --regex '(?s)%%.*?%%' ''
+	# Einbettungen ![[datei]] → 📎 datei
+	| str replace --all --regex '!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]' '📎 *${1}*'
+	# Wikilinks: [[ziel|alias]] → alias, [[#abschnitt]] → abschnitt, [[notiz#abschnitt]] → notiz › abschnitt
+	| str replace --all --regex '\[\[[^\]|]+\|([^\]]+)\]\]' '*${1}*'
+	| str replace --all --regex '\[\[#([^\]]+)\]\]' '*${1}*'
+	| str replace --all --regex '\[\[([^\]#]+)#([^\]]+)\]\]' '*${1} › ${2}*'
+	| str replace --all --regex '\[\[([^\]]+)\]\]' '*${1}*'
+	# Hervorhebungen ==text== → fett
+	| str replace --all --regex '==([^=\n]+)==' '**${1}**'
+	# Callouts: > [!typ]- Titel → > **TYP · Titel**
+	| str replace --all --regex '(?m)^((?:> ?)+)\[!(\w+)\][-+]?[ \t]+(\S.*)$' '${1}**${2} · ${3}**'
+	| str replace --all --regex '(?m)^((?:> ?)+)\[!(\w+)\][-+]?[ \t]*$' '${1}**${2}**'
+	# Mermaid-Blöcke: Hinweis auf die Taste M (mermaid-view) voranstellen
+	| str replace --all --regex '(?m)^```mermaid' "> **mermaid · Taste M zeigt das Diagramm als Bild**\n\n```mermaid"
+	| ^glow -w $width -s ~/.config/glow/solarized-light.json -
+}

@@ -1,0 +1,58 @@
+#!/usr/bin/env nu
+# Mermaid-Diagramme einer Markdown-Datei lokal mit mmdc rendern und in Yazi anzeigen.
+# Aufruf aus Yazi (keymap.toml): mermaid-view <datei>
+# Die Bilder landen in ~/.cache/mermaid-view/<notiz>/, Yazi öffnet sie in einem neuen Tab.
+
+const THEME = "~/.config/mermaid/solarized-light.json"
+
+def main [file: string] {
+	let blocks = (
+		open --raw $file
+		| decode utf-8
+		| parse --regex '(?s)```mermaid[^\n]*\n(?<code>.*?)\n```'
+		| get code
+	)
+
+	if ($blocks | is-empty) {
+		print $"Keine Mermaid-Blöcke in ($file | path basename)."
+		input --numchar 1 "Taste drücken …" | ignore
+		return
+	}
+
+	let out_dir = ($nu.home-dir | path join ".cache" "mermaid-view" ($file | path parse | get stem))
+	mkdir $out_dir
+
+	# Dateiname enthält einen Hash des Diagramm-Codes: unverändertes wird nicht neu gerendert
+	let targets = ($blocks | enumerate | each {|b|
+		let hash = ($b.item | hash sha256 | str substring 0..7)
+		{code: $b.item, png: ($out_dir | path join $"($b.index + 1 | fill -a r -w 2 -c '0')-($hash).png")}
+	})
+
+	# Veraltete Bilder dieser Notiz entfernen
+	ls $out_dir | where name not-in $targets.png | each {|f| rm $f.name } | ignore
+
+	let todo = ($targets | where {|t| not ($t.png | path exists) })
+	let errors = ($todo | enumerate | each {|t|
+		print $"Rendere Diagramm ($t.index + 1) von ($todo | length) …"
+		let src = (mktemp -t "mermaid-view.XXXXXX.mmd")
+		$t.item.code | save -f $src
+		let result = (^mmdc -q -i $src -o $t.item.png -c ($THEME | path expand) -b "#fdf6e3" -s 2 | complete)
+		rm -f $src
+		# Nur die Mermaid-Meldung zeigen, nicht den JavaScript-Stacktrace
+		let message = ($result.stderr | lines | take while {|l| not ($l =~ '^\s+at |^\w+ \((https?|file):') } | first 8 | str join "\n    ")
+		if $result.exit_code != 0 { $"Diagramm ($t.item.png | path basename | str substring 0..1): ($message)" }
+	} | compact)
+
+	if ($errors | is-not-empty) {
+		print "Fehler beim Rendern:"
+		$errors | each {|e| print $"  ($e)" } | ignore
+		input --numchar 1 "Taste drücken …" | ignore
+	}
+
+	let first = ($targets | where {|t| $t.png | path exists } | get png.0?)
+	if $first != null {
+		# Neuer Tab im Diagramm-Ordner, die Notiz bleibt im bisherigen Tab offen
+		^ya emit tab_create $out_dir
+		^ya emit reveal $first
+	}
+}
