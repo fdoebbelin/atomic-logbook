@@ -48,6 +48,7 @@ atomic-logbook/
 ├── docs/runbooks/            Update, Rollback, Rebase, …          (geplant)
 ├── docs/decisions/           Architekturentscheidungen (ADRs)     (geplant)
 ├── config/flatpak/           Flatpak-Liste je Rechner
+├── config/brew/              Homebrew-Liste (Brewfile) je Rechner
 ├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme je Rechner
 ├── config/systemd/system/    systemd-Units, z. B. Timer für Flatpak-Updates
 ├── config/                   Dotfiles, Distrobox, ujust-Rezepte    (geplant)

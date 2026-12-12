@@ -3,7 +3,7 @@
 ~ appLauncher.density: "default" -> "compact"
 ~ appLauncher.iconMode: "tabler" -> "native"
 ~ appLauncher.pinnedApps: [] -> ["org.mozilla.thunderbird_esr", "org.gnome.baobab", "com.nextcloud.desktopclient.nextcloud", "md.obsidian.Obsidian", "thunar", "org.mozilla.firefox", "io.github.kolunmi.Bazaar", "com.rioterm.Rio", "com.google.Chrome"]
-~ appLauncher.terminalCommand: "alacritty -e" -> "foot -e"
+~ appLauncher.terminalCommand: "alacritty -e" -> "/home/<user>/.cargo/bin/rio -e"
 ~ appLauncher.viewMode: "list" -> "grid"
 ~ bar.outerCorners: true -> false
 ~ bar.widgets.center: [{"id": "Workspace"}] -> [{"clockColor": "none", "customFont": "", "formatHorizontal": "HH:mm ddd, MMM dd", "formatVertical": "HH mm - dd MM", "id": "Clock", "tooltipFormat": "HH:mm ddd, MMM dd", "useCustomFont": false}]

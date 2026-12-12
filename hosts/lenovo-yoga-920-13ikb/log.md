@@ -2,6 +2,48 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Rio als Standardterminal
+
+- **Anlass:** Rio soll auf dem Yoga `foot` als Standardterminal ablösen (Entscheidung des Nutzers).
+- **Änderung:**
+  - Sway: `~/.config/sway/config.d/60-terminal.conf` neu. `$mod+Return` startet Rio, `$mod+Shift+Return` startet `foot` als Reserve. Die Tastenbelegung wird neu gesetzt, weil `/etc/sway/config` sie vor den Drop-ins schon an `foot` bindet; `$term` allein zu ändern reicht nicht.
+  - Noctalia: `terminalCommand` auf `/home/<user>/.cargo/bin/rio -e`.
+  - Thunar („Terminal hier öffnen“): `~/.config/xfce4/helpers.rc` und `~/.local/share/xfce4/helpers/rio.desktop` neu. Vorher war kein Terminal hinterlegt.
+  - `scripts/collect-desktop-config.sh` erfasst jetzt auch die Rio-Dateien.
+- **Ergebnis:** `sway -C` ohne Fehler, neu geladen, Skalierung weiterhin 1.5. Sway startet Rio mit dem Befehl aus dem Drop-in; `exo-open` (Thunar) öffnet Rio im übergebenen Ordner. Tastenkürzel und Terminal-Programme aus Noctalia noch _unbestätigt_.
+- **Rückweg:** `rm ~/.config/sway/config.d/60-terminal.conf ~/.config/xfce4/helpers.rc ~/.local/share/xfce4/helpers/rio.desktop`, `terminalCommand` wieder auf `foot -e`, dann `swaymsg reload`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-12 – Rio: Schrift, Schriftgröße und Symbol
+
+- **Anlass:** Rio war auf `JetBrainsMono Nerd Font` eingestellt, die Schrift fehlte aber. Die Schriftgröße soll zu foot passen, der Starter brauchte ein eigenes Symbol.
+- **Änderung:**
+  - `brew install --cask font-jetbrains-mono-nerd-font` (Stufe 3, kein Layering). Kandidat fürs eigene Image.
+  - `~/.config/rio/config.toml`: `size` von 12 auf 18.67 (Sicherung `config.toml.bak-2026-12-12`). foot rechnet in Punkt, Rio in Pixeln: 14 pt × 96/72 = 18,67.
+  - Logo aus dem Rio-Repository (`misc/logo-2024.svg`, Lizenz MIT) als `rio.svg` und `rio.png` unter `~/.local/share/icons/hicolor/`, Starter auf `Icon=rio` und `StartupWMClass=rio` gesetzt.
+- **Ergebnis:** In gleich großen Fenstern gemessen: foot 17 Pixel pro Zeichen (37 Spalten), Rio bei 18.67 rund 17 Pixel (36 Spalten, etwas mehr Rand), bei 12 vorher 56 Spalten. `fc-match` findet die Schrift. Schriftgröße vom Nutzer bestätigt, die Schriftwarnung in Rio ist weg. Das laufende Noctalia fand das Symbol zunächst nicht (`Could not load icon "rio…"` im Journal), ein frisch gestarteter Quickshell-Prozess findet es. Noctalia muss nach neuen Symbolen also neu gestartet werden. Nach dem Neustart von Noctalia vom Nutzer bestätigt. foot benutzt weiterhin `monospace` (Noto Sans Mono).
+- **Rückweg:** `brew uninstall --cask font-jetbrains-mono-nerd-font`; `mv ~/.config/rio/config.toml.bak-2026-12-12 ~/.config/rio/config.toml`; `rm ~/.local/share/icons/hicolor/scalable/apps/rio.svg ~/.local/share/icons/hicolor/256x256/apps/rio.png`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-12 – Starter für Rio angelegt
+
+- **Anlass:** Der angeheftete Eintrag `com.rioterm.Rio` in Noctalia hatte keine `.desktop`-Datei (Befund 2 im Eintrag darunter). Rio soll langfristig das Standardterminal werden.
+- **Änderung:** `~/.local/share/applications/com.rioterm.Rio.desktop` angelegt, startet `~/.cargo/bin/rio`, Symbol `utilities-terminal`.
+- **Ergebnis:** `desktop-file-validate` ohne Fehler. Start aus Noctalia noch _unbestätigt_. Sway (`$term`) und Noctalia (`terminalCommand`) benutzen weiterhin `foot`.
+- **Rückweg:** `rm ~/.local/share/applications/com.rioterm.Rio.desktop`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-12 – Homebrew und Programme im Home-Verzeichnis erfasst
+
+- **Anlass:** Bisher waren nur Flatpaks und Container erfasst.
+- **Änderung:** keine am System, nur lesend. Neu: `config/brew/lenovo-yoga-920-13ikb.Brewfile` (aus `brew bundle dump`, nur Homebrew-Pakete) und zwei Abschnitte im Steckbrief.
+- **Ergebnis:** 19 bewusst installierte Homebrew-Programme, 80 Pakete insgesamt. Befunde, noch nicht behoben:
+  1. Homebrew ist teilweise veraltet: 46 von 80 Paketen, darunter `gh`, `git`, `node`, `openssl`. Es gibt keinen Timer.
+  2. Der angeheftete Rio-Eintrag in Noctalia (`com.rioterm.Rio`) läuft ins Leere: Rio ist über cargo installiert, eine `.desktop`-Datei dazu wurde nicht gefunden.
+  3. `mermaid-view` und `ofm-preview` sind selbst geschriebene Skripte und nirgends in diesem Repository gesichert.
+- **Rückweg:** entfällt.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Timer für Flatpak-Updates eingerichtet
 
 - **Anlass:** Flatpaks wurden monatelang nicht aktualisiert, weil es keinen Timer gab (siehe Eintrag zum Aufräumen vom selben Tag).

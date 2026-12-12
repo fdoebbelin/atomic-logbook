@@ -1,0 +1,105 @@
+# See the full configuration reference: https://rioterm.com/docs/config
+
+# ==============================================================================
+# RIO TERMINAL CONFIGURATION (Sway / Wayland + Nushell)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Shell-Konfiguration
+# ------------------------------------------------------------------------------
+[shell]
+program = "/home/<user>/.local/bin/nu"
+
+# ------------------------------------------------------------------------------
+# Fenster & Integration (Optimal für Sway / Tiling WMs)
+# ------------------------------------------------------------------------------
+[window]
+# Deaktiviert Titelleiste & Ränder (Sway übernimmt das Border-Management)
+decorations = "Disabled"
+
+# Hintergrund-Transparenz (0.0 = voll transparent, 1.0 = deckend)
+opacity = 1.0
+
+# Innenabstand in Pixeln (Padding)
+padding-x = 10
+padding-y = [10, 10]
+
+# Standardgröße beim Start (sofern nicht von Sway im Tiling verwaltet)
+width = 800
+height = 600
+
+# ------------------------------------------------------------------------------
+# Schriftart & Typografie
+# ------------------------------------------------------------------------------
+[fonts]
+# Nutzt JetBrains Mono mit Ligatur-Unterstützung (oder deine installierte Nerd Font)
+# 18.67 px = 14 pt, same cell width as foot (measured 2026-12-12)
+size = 18.67
+
+[fonts.regular]
+family = "JetBrainsMono Nerd Font"
+style = "Normal"
+weight = 400
+
+[fonts.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Normal"
+weight = 700
+
+[fonts.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+weight = 400
+
+# ------------------------------------------------------------------------------
+# Cursor
+# ------------------------------------------------------------------------------
+[cursor]
+shape = "block"
+blinking = false
+
+# ------------------------------------------------------------------------------
+# Navigation & UI (Tabs / Splits)
+# ------------------------------------------------------------------------------
+[navigation]
+# "Plain" deaktiviert Rios eigene Tab-Bar komplett – ideal, wenn man 
+# Fenstersplits direkt über Sway oder einen Multiplexer wie Zellij/tmux nutzt.
+mode = "Plain"
+
+# ------------------------------------------------------------------------------
+# Color Scheme: Solarized Light
+# ------------------------------------------------------------------------------
+[colors]
+# Hauptfarben
+background = '#FDF6E3'
+foreground = '#657B83'
+
+# Cursor & Selection
+cursor = '#586E75'
+selection-background = '#EEE8D5'
+selection-foreground = '#586E75'
+
+# UI Elemente
+split = '#EEE8D5'
+tabs = '#839496'
+tabs-active = '#586E75'
+
+# Standard-ANSI-Farben
+black   = '#073642'
+red     = '#DC322F'
+green   = '#859900'
+yellow  = '#B58900'
+blue    = '#268BD2'
+magenta = '#D33682'
+cyan    = '#2AA198'
+white   = '#EEE8D5'
+
+# Bright / Light Farben
+light-black   = '#002B36'
+light-red     = '#CB4B16'
+light-green   = '#586E75'
+light-yellow  = '#657B83'
+light-blue    = '#839496'
+light-magenta = '#6C71C4'
+light-cyan    = '#93A1A1'
+light-white   = '#FDF6E3'

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Rio
+GenericName=Terminal
+Comment=Terminal emulator (installed with cargo)
+Comment[de]=Terminal (über cargo installiert)
+Exec=/home/<user>/.cargo/bin/rio
+TryExec=/home/<user>/.cargo/bin/rio
+Icon=rio
+Terminal=false
+StartupWMClass=rio
+Categories=System;TerminalEmulator;

@@ -33,7 +33,7 @@
         "showCategories": true,
         "showIconBackground": false,
         "sortByMostUsed": true,
-        "terminalCommand": "foot -e",
+        "terminalCommand": "/home/<user>/.cargo/bin/rio -e",
         "viewMode": "grid"
     },
     "audio": {

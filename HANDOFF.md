@@ -10,7 +10,7 @@
 - **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
   - Desktop-Konfiguration (Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Befund 1 (Display Full HD statt 4K, Skalierung bleibt 1.5) und Befund 2 (Tastenwiederholung) sind behoben und nach einem Neustart bestätigt. Befund 3 war ein Fehlalarm (Sway lädt nichts doppelt), die überflüssige Zeile ist entfernt. Befund 5 (Bildschirmsperre) ist über Noctalia eingerichtet, Wirkung im Betrieb noch _unbestätigt_. Befund 4 ist zurückgestellt, bis der Nutzer im Büro ist (Monitore dort auslesen). Befunde 6 (Telemetrie aus) und 7 (alte Sicherung gelöscht) erledigt. Offen nur noch 4.
-  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden.
+  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, 19 Homebrew-Programme (`config/brew/lenovo-yoga-920-13ikb.Brewfile`), weitere Programme im Home-Verzeichnis (Tabelle im Steckbrief).
   - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11, 94 % → 91 %, Gerät kalt) und Lauf 2 (2026-12-11 → 2026-12-12, ohne Ladegerät 80 % → 79 %) sauber ausgeschaltet. 2 Läufe, 0 Hänger, noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
 - **Chatprotokoll dieser Sitzung:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` liegt im Eingang der Poststelle (`../00-Poststelle/eingang/`). Es enthält persönliche Angaben und gehört deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle wird es ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach wird das Protokoll in der Poststelle archiviert.
@@ -20,6 +20,7 @@
 ## Nächste Schritte
 
 0. **Yoga: Flatpak-Timer nach dem nächsten Start prüfen.** `flatpak-auto-update.timer` ist seit 2026-12-12 aktiv, Probelauf erfolgreich. Noch offen: Holt er den Lauf nach dem Start nach, und wiederholt er ihn, solange das WLAN aus ist? Lesen mit `journalctl -b -u flatpak-auto-update.service`.
+0. **Yoga: Befunde zu Homebrew und Home-Verzeichnis besprechen** (Logbuch 2026-12-12): `brew upgrade`, eigene Yazi-Skripte sichern, `agy` (Antigravity CLI) behalten oder entfernen.
 0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Befunde 1–3 und 5–7 sind erledigt. Befund 4 (Bildschirme an drei Stellen konfiguriert) erst im Büro: dort mit angeschlossenen Monitoren `swaymsg -t get_outputs` auslesen und alles in kanshi zusammenführen. Befund 5 im Betrieb prüfen: sperrt nach 5 min, schläft auf Akku nach 30 min, am Netzteil nicht. Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
@@ -47,6 +48,11 @@
 5. **Lizenz festlegen** (Vorschlag: MIT für Skripte und Image, CC BY 4.0 für Dokumentation).
 6. Erste Runbooks unter `docs/runbooks/` schreiben: Update, Rollback, Pinning.
 
+## Entscheidungen des Nutzers
+
+- **Terminal (2026-12-12):** Rio soll langfristig auf allen Plattformen das Standardterminal werden. Auf dem Yoga seit 2026-12-12 umgestellt (`$mod+Shift+Return` öffnet weiterhin `foot`). Offen: Verteilung (eigenes Image, Flatpak oder cargo) und gemeinsame Konfiguration.
+- **KI-Agenten (2026-12-12):** opencode wird neben Claude Code für agentisches Programmieren benutzt. `AGENTS.md` gilt für beide.
+
 ## Offene Entscheidungen
 
 - **Image-Build:** einfaches Containerfile mit eigenem Workflow oder BlueBuild-Rezept?
@@ -66,7 +72,7 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 |---|---|---|
 | – | – | – |
 
-Weitere Kandidaten (keine Pakete): `flatpak-auto-update.service` und `.timer` aus `config/systemd/system/` für alle Rechner mit Sway Atomic. Bluefin aktualisiert Flatpaks selbst.
+Weitere Kandidaten (nicht gelayert): Rio als Standardterminal und die Schrift JetBrainsMono Nerd Font (auf dem Yoga über cargo bzw. Homebrew installiert); `flatpak-auto-update.service` und `.timer` aus `config/systemd/system/` für alle Rechner mit Sway Atomic. Bluefin aktualisiert Flatpaks selbst.
 
 ## Bekannte Probleme
 
@@ -74,6 +80,10 @@ Weitere Kandidaten (keine Pakete): `flatpak-auto-update.service` und `.timer` au
 
 ## Verlauf
 
+- **2026-12-12** – Yoga: Rio ist Standardterminal in Sway, Noctalia und Thunar.
+- **2026-12-12** – Yoga: Rio mit JetBrainsMono Nerd Font, Schriftgröße wie foot und eigenem Symbol.
+- **2026-12-12** – Yoga: Starter für Rio angelegt. Entschieden: Rio langfristig Standardterminal, opencode neben Claude Code.
+- **2026-12-12** – Yoga: Homebrew und Programme im Home-Verzeichnis erfasst.
 - **2026-12-12** – Yoga: `foot` startet aus Noctalia, vom Nutzer bestätigt.
 - **2026-12-12** – Yoga: Timer für tägliche Flatpak-Updates eingerichtet, Probelauf erfolgreich.
 - **2026-12-12** – `scripts/collect-desktop-config.sh` erfasst jetzt auch Flatpak-Overrides und Standardprogramme; Yoga neu erfasst.

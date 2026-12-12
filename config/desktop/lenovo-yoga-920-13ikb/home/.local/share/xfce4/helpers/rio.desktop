@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=X-XFCE-Helper
+Name=Rio
+Icon=rio
+X-XFCE-Category=TerminalEmulator
+X-XFCE-Commands=/home/<user>/.cargo/bin/rio;
+X-XFCE-CommandsWithParameter=/home/<user>/.cargo/bin/rio -e %s;

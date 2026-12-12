@@ -10,6 +10,7 @@
 /usr/share/sway/config.d/60-bindings-media.conf
 /usr/share/sway/config.d/60-bindings-screenshot.conf
 /usr/share/sway/config.d/60-bindings-volume.conf
+/home/<user>/.config/sway/config.d/60-terminal.conf
 /usr/share/sway/config.d/65-mode-passthrough.conf
 /etc/sway/config.d/70-output.conf
 /usr/share/sway/config.d/90-bar.conf

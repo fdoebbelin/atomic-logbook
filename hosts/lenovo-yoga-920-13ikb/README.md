@@ -52,9 +52,33 @@ ostree=/ostree/boot.0/fedora/<checksum>/0 rhgb quiet root=UUID=<uuid> vconsole.k
 
 Liste in [`config/flatpak/lenovo-yoga-920-13ikb.list`](../../config/flatpak/lenovo-yoga-920-13ikb.list): 17 Apps, alle von Flathub, systemweit installiert (Stand 2026-12-12). Updates laufen täglich über `flatpak-auto-update.timer` in `/etc/systemd/system/` (Quelle: [`config/systemd/system/`](../../config/systemd/system/)).
 
+## Homebrew
+
+Homebrew liegt unter `/var/home/linuxbrew/.linuxbrew`. 19 bewusst installierte Programme, Liste in [`config/brew/lenovo-yoga-920-13ikb.Brewfile`](../../config/brew/lenovo-yoga-920-13ikb.Brewfile), mit Abhängigkeiten 80 Pakete (Stand 2026-12-12). Dazu ein Cask für die Schrift JetBrainsMono Nerd Font (liegt in `~/.local/share/fonts/`). Keine zusätzlichen Taps. Updates von Hand: `brew upgrade`.
+
+## Programme im Home-Verzeichnis
+
+Stand 2026-12-12. Keine Paketverwaltung hält diese Programme gemeinsam aktuell.
+
+| Programm | Version | Ort | Herkunft |
+|---|---|---|---|
+| Claude Code | 2.1.346 | `~/.local/bin/claude` | eigener Installer |
+| opencode (neben Claude Code für agentisches Programmieren) | 2.1.2 | `~/.opencode/bin/` | _unbestätigt_ |
+| `agy` (Antigravity CLI, KI-Agent von Google) | 1.1.19 | `~/.local/bin/` | _unbestätigt_ |
+| Nushell | 0.116.0 | `~/.local/share/nushell/`, Link in `~/.local/bin/nu` | _unbestätigt_ |
+| Starship | 1.26.0 | `~/.local/bin/` | _unbestätigt_ |
+| Go | 1.27.3 | `~/.local/opt/go` | vermutlich `webi` (_unbestätigt_) |
+| `webi` | – | `~/.local/bin/` | Installationshelfer von webinstall.dev |
+| `bootdev` | 1.32.6 | `~/go/bin/` | `go install` |
+| Rust (stable) | rustup 1.29.0 | `~/.cargo`, `~/.rustup` | rustup |
+| Rio (Standardterminal, Reserve `foot`) | 0.5.28 | `~/.cargo/bin/rio`, Starter `~/.local/share/applications/com.rioterm.Rio.desktop` | cargo (`rioterm`) |
+| Tauri CLI | 2.11.4 | `~/.cargo/bin/cargo-tauri` | cargo (`tauri-cli`) |
+| `obsidian` | – | `~/.local/bin/` | Kommandozeilenzugriff auf das laufende Obsidian |
+| `mermaid-view`, `ofm-preview` | – | `~/.local/bin/` | Nushell-Skripte für die Vorschau in Yazi, nicht im Repository |
+
 ## Container (Toolbx / Distrobox)
 
-Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist nicht installiert. Homebrew ist installiert (`/var/home/linuxbrew/.linuxbrew`).
+Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist nicht installiert.
 
 | Name | Image | Zweck |
 |---|---|---|
@@ -71,7 +95,7 @@ Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.
 | Schicht | Eigene Dateien |
 |---|---|
 | `/etc/sway/config.d/` | `50-keyboard.conf` (Tastatur, Touchpad), `70-output.conf` (eDP-1, kanshi-Start) |
-| `~/.config/sway/` | `config` (bindet `/etc/sway/config` ein), `config.d/50-obsidian-floating.conf`, `config.d/outputs.conf` |
+| `~/.config/sway/` | `config` (bindet `/etc/sway/config` ein), `config.d/50-obsidian-floating.conf`, `config.d/60-terminal.conf` (Rio), `config.d/outputs.conf` |
 | `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `dock` |
 | Noctalia | Abweichungen vom Standard in `noctalia-settings-vs-default.txt` |
 | Flatpak-Overrides | `~/.local/share/flatpak/overrides/md.obsidian.Obsidian` (`sockets=wayland`, derzeit wirkungslos) |
