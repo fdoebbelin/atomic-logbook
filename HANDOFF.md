@@ -80,6 +80,7 @@ Weitere Kandidaten (nicht gelayert): Rio als Standardterminal und die Schrift Je
 
 ## Verlauf
 
+- **2026-12-12** – Nushell- und Starship-Konfiguration in `config/nushell/` aufgenommen, ohne private Verweise.
 - **2026-12-12** – Yazi-Konfiguration und eigene Vorschau-Skripte in `config/yazi/` aufgenommen.
 - **2026-12-12** – Yoga: Antigravity CLI (`agy`) entfernt.
 - **2026-12-12** – Yoga: Rio ist Standardterminal in Sway, Noctalia und Thunar.

@@ -50,6 +50,7 @@ atomic-logbook/
 ├── config/flatpak/           Flatpak list per machine
 ├── config/brew/              Homebrew list (Brewfile) per machine
 ├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak overrides, default apps per machine
+├── config/nushell/           Nushell and Starship prompt config
 ├── config/yazi/              Yazi file manager with preview scripts
 ├── config/systemd/system/    systemd units, e.g. Flatpak update timer
 ├── config/                   dotfiles, Distrobox, ujust recipes    (planned)

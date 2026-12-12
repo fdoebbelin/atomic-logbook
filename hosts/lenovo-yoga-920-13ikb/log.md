@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Nushell- und Starship-Konfiguration gesichert
+
+- **Anlass:** Die Shell-Konfiguration soll auf anderen Rechnern wiederverwendbar sein.
+- **Änderung:** keine am System. `env.nu`, `config.nu` und `starship.toml` nach `config/nushell/` kopiert, mit Anleitung. Weggelassen: Befehlsverlauf und Verweise auf private Projekte.
+- **Ergebnis:** Die Fassung aus dem Repository lädt auf diesem Rechner ohne Fehler. `config.nu` setzt das `noctarow`-Modul und Rust voraus, fehlt eines davon, scheitert das Laden (steht in der Anleitung). Einrichten auf einem frischen Rechner _unbestätigt_.
+- **Rückweg:** entfällt.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Yazi-Konfiguration und Skripte gesichert
 
 - **Anlass:** `mermaid-view` und `ofm-preview` lagen nur in `~/.local/bin/` (Befund 3 im Eintrag zu Homebrew).

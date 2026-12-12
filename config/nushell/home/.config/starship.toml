@@ -1,0 +1,63 @@
+# ~/.config/starship.toml
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ── Globale Einstellungen ────────────────────────────────────────────
+add_newline = true       # Leerzeile vor jedem Prompt
+command_timeout = 1000   # ms, großzügig für langsame Git-Repos
+scan_timeout = 30        # ms für das Scannen des Arbeitsverzeichnisses
+
+format = """
+[╭─](bold green)\
+$container\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status
+[╰─](bold green)$character"""
+
+[container]
+format = '[ ⬢ $name ]($style) '
+style = 'fg:black bg:purple'
+
+[git_branch]
+symbol = ' '
+format = '[$symbol$branch]($style) '
+style = 'fg:green'
+
+[git_commit]
+commit_hash_length = 7
+tag_disabled = false
+format = '[($hash$tag)]($style) '
+style = 'fg:green'
+
+[git_state]
+format = '[\($state( $progress_current/$progress_total)\)]($style) '
+style = 'fg:red'
+
+[git_status]
+conflicted = '='
+ahead = '⇡${count}'
+behind = '⇣${count}'
+diverged = '⇕⇡${ahead_count}⇣${behind_count}'
+untracked = '?${count}'
+stashed = '\$${count}'
+modified = '!${count}'
+staged = '+${count}'
+renamed = '»${count}'
+deleted = '✘${count}'
+format = '([$all_status$ahead_behind]($style) )'
+style = 'fg:red'
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+format = '[$path]($style)[$read_only]($read_only_style) '
+style = 'bold'
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[✗](bold red)'

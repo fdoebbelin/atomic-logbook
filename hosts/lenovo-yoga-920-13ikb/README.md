@@ -64,7 +64,7 @@ Stand 2026-12-12. Keine Paketverwaltung hält diese Programme gemeinsam aktuell.
 |---|---|---|---|
 | Claude Code | 2.1.346 | `~/.local/bin/claude` | eigener Installer |
 | opencode (neben Claude Code für agentisches Programmieren) | 2.1.2 | `~/.opencode/bin/` | _unbestätigt_ |
-| Nushell | 0.116.0 | `~/.local/share/nushell/`, Link in `~/.local/bin/nu` | _unbestätigt_ |
+| Nushell (Konfiguration in [`config/nushell/`](../../config/nushell/)) | 0.116.0 | `~/.local/share/nushell/`, Link in `~/.local/bin/nu` | _unbestätigt_ |
 | Starship | 1.26.0 | `~/.local/bin/` | _unbestätigt_ |
 | Go | 1.27.3 | `~/.local/opt/go` | vermutlich `webi` (_unbestätigt_) |
 | `webi` | – | `~/.local/bin/` | Installationshelfer von webinstall.dev |
