@@ -2,6 +2,18 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Flatpak-Override und Standardprogramme erfasst
+
+- **Anlass:** Lokale Anpassungen der Flatpaks waren nur teilweise im Repository (Sway-Regel für Obsidian und Noctalia-Starter ja, Override und Standardprogramme nein).
+- **Änderung:** Keine am System. `scripts/collect-desktop-config.sh` sammelt jetzt auch `~/.config/mimeapps.list` und Flatpak-Overrides (systemweit und pro Benutzer). Umgebungsvariablen in Overrides, die nach Geheimnissen aussehen, werden geschwärzt. `flatpak permissions` bleibt bewusst außen vor, weil die Ausgabe private Dateipfade enthält.
+- **Ergebnis:**
+  - Ein Override: `md.obsidian.Obsidian` mit `sockets=wayland` (Datei vom 2026-08-13). Der Grund ist nicht festgehalten. Er ist derzeit wirkungslos: Das Manifest der installierten Obsidian-Version erlaubt `wayland` bereits selbst, die wirksamen Rechte sind mit und ohne Override gleich. Nicht entfernt.
+  - Standardprogramme: Markdown öffnet Obsidian. Firefox ist für PDF als Zuordnung eingetragen, aber nicht ausdrücklich als Standard gesetzt; tatsächlich öffnet Chrome die PDFs (`xdg-mime query default application/pdf`).
+  - Keine systemweiten Overrides, keine Flag-Dateien, keine angepassten Starter für Flatpaks.
+  - `shellcheck` ohne Befund, Skript auf diesem Rechner gelaufen.
+- **Rückweg:** entfällt. Den Override selbst entfernt `flatpak override --user --reset md.obsidian.Obsidian`.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Noctalia: Terminal auf foot umgestellt
 
 - **Anlass:** Noctalia rief für Terminal-Programme `alacritty -e` auf (Standardwert von Noctalia). Alacritty ist nicht installiert, das Image bringt `foot` mit.

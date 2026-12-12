@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Collect the desktop configuration (sway, kanshi, noctalia) of this machine
-# into config/desktop/<id>/ so that machines can be compared with diff.
+# Collect the desktop configuration (sway, kanshi, noctalia, flatpak overrides,
+# default applications) of this machine into config/desktop/<id>/ so that machines can be compared with diff.
 #
 # Sway on Fedora Atomic is configured in three layers; a file in a later
 # layer replaces a file with the same name in an earlier one:
@@ -10,7 +10,9 @@
 # All three layers are copied, plus the list of files that actually win.
 #
 # Privacy: the home path and the user name are replaced by /home/<user> and
-# <user>; secrets in noctalia's settings.json are replaced by <redacted>.
+# <user>; secrets in noctalia's settings.json and in flatpak overrides are
+# replaced by <redacted>. `flatpak permissions` is left out on purpose, it
+# lists private file paths.
 # The script prints remaining hits for user and host name at the end.
 # Always review the result before committing.
 #
@@ -52,6 +54,12 @@ copy_glob home/.config/sway "$cfg/sway/config" "$cfg/sway/environment"
 copy_glob home/.config/sway/config.d "$cfg"/sway/config.d/*
 copy_glob home/.config/kanshi "$cfg/kanshi/config"
 copy_glob home/.config/noctalia "$cfg"/noctalia/*.json
+# Default applications
+copy_glob home/.config "$cfg/mimeapps.list"
+# Flatpak overrides: system-wide and per user
+copy_glob var/lib/flatpak/overrides /var/lib/flatpak/overrides/*
+copy_glob home/.local/share/flatpak/overrides \
+  "${XDG_DATA_HOME:-$HOME/.local/share}"/flatpak/overrides/*
 
 # Extra files in the user's sway dir (e.g. backups) are listed, not copied.
 if [[ -d "$cfg/sway" ]]; then
@@ -131,6 +139,13 @@ if os.path.isfile(default_path):
         f.write("\n".join(lines) + "\n")
 EOF
 fi
+
+# Flatpak overrides: redact environment variables that look like secrets.
+for dir in "$tmp/var/lib/flatpak/overrides" "$tmp/home/.local/share/flatpak/overrides"; do
+  [[ -d "$dir" ]] || continue
+  find "$dir" -type f -exec sed -i -E \
+    's/^([^=]*(api_?key|token|password|secret)[^=]*)=.*/\1=<redacted>/I' {} +
+done
 
 # Redact home path and user name in all collected text files.
 home_real="$(readlink -f "$HOME")"

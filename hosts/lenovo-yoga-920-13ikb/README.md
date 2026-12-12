@@ -66,7 +66,7 @@ Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist n
 
 ## Desktop
 
-Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.9.0. Die vollständige Konfiguration aller drei Schichten (Image, `/etc`, Home) liegt in [`config/desktop/lenovo-yoga-920-13ikb/`](../../config/desktop/lenovo-yoga-920-13ikb/) (Stand 2026-12-11).
+Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.9.0. Die vollständige Konfiguration aller drei Schichten (Image, `/etc`, Home) liegt in [`config/desktop/lenovo-yoga-920-13ikb/`](../../config/desktop/lenovo-yoga-920-13ikb/) (Stand 2026-12-12).
 
 | Schicht | Eigene Dateien |
 |---|---|
@@ -74,6 +74,8 @@ Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.
 | `~/.config/sway/` | `config` (bindet `/etc/sway/config` ein), `config.d/50-obsidian-floating.conf`, `config.d/outputs.conf` |
 | `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `dock` |
 | Noctalia | Abweichungen vom Standard in `noctalia-settings-vs-default.txt` |
+| Flatpak-Overrides | `~/.local/share/flatpak/overrides/md.obsidian.Obsidian` (`sockets=wayland`, derzeit wirkungslos) |
+| `~/.config/mimeapps.list` | Markdown öffnet Obsidian |
 
 Befunde (Auflösung und Tastenwiederholung – erledigt, doppelte Drop-ins, fehlende Bildschirmsperre) im [Logbuch](log.md) vom 2026-12-11.
 

@@ -48,7 +48,7 @@ atomic-logbook/
 ├── docs/runbooks/            Update, Rollback, Rebase, …          (geplant)
 ├── docs/decisions/           Architekturentscheidungen (ADRs)     (geplant)
 ├── config/flatpak/           Flatpak-Liste je Rechner
-├── config/desktop/<id>/      Sway-, kanshi- und Noctalia-Konfiguration je Rechner
+├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme je Rechner
 ├── config/                   Dotfiles, Distrobox, ujust-Rezepte    (geplant)
 ├── image/                    Containerfile / Rezept fürs Image    (geplant)
 └── .github/workflows/        Image-Build und Signierung           (geplant)

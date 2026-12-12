@@ -1,0 +1,7 @@
+[Added Associations]
+application/pdf=org.mozilla.firefox.desktop;
+text/markdown=org.gnome.TextEditor.desktop;md.obsidian.Obsidian.desktop;
+
+[Default Applications]
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+text/markdown=md.obsidian.Obsidian.desktop
