@@ -32,7 +32,7 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
 
 - **Anlass:** Noctalia rief für Terminal-Programme `alacritty -e` auf (Standardwert von Noctalia). Alacritty ist nicht installiert, das Image bringt `foot` mit.
 - **Änderung:** In `~/.config/noctalia/settings.json` `appLauncher.terminalCommand` auf `foot -e` gesetzt (Sicherung `settings.json.bak-2026-12-12`). `foot` nimmt `-e` aus Kompatibilitätsgründen an und ignoriert es.
-- **Ergebnis:** Wert bleibt in der Datei erhalten, gültiges JSON. Start eines Terminal-Programms aus Noctalia noch _unbestätigt_. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt.
+- **Ergebnis:** Wert bleibt in der Datei erhalten, gültiges JSON. Laut Nutzer startet `foot` aus Noctalia. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt.
 - **Rückweg:** `terminalCommand` wieder auf `alacritty -e` setzen.
 - **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
 
