@@ -13,7 +13,7 @@
   - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 6 Toolbx-Container (Pakete im Steckbrief, bleiben alle), 19 Homebrew-Programme (`config/brew/lenovo-yoga-920-13ikb.Brewfile`), weitere Programme im Home-Verzeichnis (Tabelle im Steckbrief).
   - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11, 94 % → 91 %, Gerät kalt) und Lauf 2 (2026-12-11 → 2026-12-12, ohne Ladegerät 80 % → 79 %) sauber ausgeschaltet. 2 Läufe, 0 Hänger, noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
-- **Chatprotokoll dieser Sitzung:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` liegt im Eingang der Poststelle (`../00-Poststelle/eingang/`). Es enthält persönliche Angaben und gehört deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle wird es ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach wird das Protokoll in der Poststelle archiviert.
+- **Chatprotokolle:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` und `2026-12-12 Atomic-Logbook Yoga 920 Software erfasst.md` liegen im Eingang der Poststelle (`../00-Poststelle/eingang/`). Chatprotokolle können persönliche Angaben enthalten und gehören deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle werden sie ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach werden die Protokolle in der Poststelle archiviert.
 - **Hinweis für Agenten: Befehle für den Nutzer in nushell-Syntax** (seit 2026-12-11), nicht in Bash: keine `&&`, keine Heredocs, `$env.HOME` statt `$HOME`. Skripte in `scripts/` bleiben Bash. `sudo` braucht ein eigenes Terminal, über das `!`-Präfix von Claude Code funktioniert es nicht.
 - **Hinweis für Agenten:** Der Agent lief in dieser Sitzung direkt auf `lenovo-yoga-920-13ikb` und hat lesende Befehle selbst ausgeführt. Vorher mit `hostnamectl` prüfen, ob das noch zutrifft. Auf anderen Rechnern gibt der Nutzer die Ausgaben weiter.
 
@@ -79,6 +79,7 @@ Weitere Kandidaten (nicht gelayert): Rio als Standardterminal und die Schrift Je
 
 ## Verlauf
 
+- **2026-12-12** – Sitzungsende: Chatprotokoll in die Poststelle eingeworfen. Nächster Schritt: WLAN-Test Lauf 3 und Flatpak-Timer am Morgen des 2026-12-13 auswerten.
 - **2026-12-12** – Yoga: Homebrew aktualisiert, Mermaid-Vorschau danach repariert.
 - **2026-12-12** – Yoga: Toolbx-Container und Herkunft der lokalen Programme erfasst; `scripts/build-rio.sh` baut Rio. Tastenkürzel für Rio und foot bestätigt.
 - **2026-12-12** – Nushell- und Starship-Konfiguration in `config/nushell/` aufgenommen, ohne private Verweise.
