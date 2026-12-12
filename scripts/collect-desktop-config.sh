@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Collect the desktop configuration (sway, kanshi, noctalia, flatpak overrides,
-# default applications) of this machine into config/desktop/<id>/ so that machines can be compared with diff.
+# Collect the desktop configuration (sway, kanshi, noctalia, rio, flatpak
+# overrides, default applications) of this machine into config/desktop/<id>/ so that machines can be compared with diff.
 #
 # Sway on Fedora Atomic is configured in three layers; a file in a later
 # layer replaces a file with the same name in an earlier one:
@@ -54,12 +54,18 @@ copy_glob home/.config/sway "$cfg/sway/config" "$cfg/sway/environment"
 copy_glob home/.config/sway/config.d "$cfg"/sway/config.d/*
 copy_glob home/.config/kanshi "$cfg/kanshi/config"
 copy_glob home/.config/noctalia "$cfg"/noctalia/*.json
+# Rio terminal: config, launcher, Thunar ("open terminal here") helper
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+copy_glob home/.config/rio "$cfg/rio/config.toml"
+copy_glob home/.config/xfce4 "$cfg/xfce4/helpers.rc"
+copy_glob home/.local/share/applications "$data/applications/com.rioterm.Rio.desktop"
+copy_glob home/.local/share/xfce4/helpers "$data/xfce4/helpers/rio.desktop"
 # Default applications
 copy_glob home/.config "$cfg/mimeapps.list"
 # Flatpak overrides: system-wide and per user
 copy_glob var/lib/flatpak/overrides /var/lib/flatpak/overrides/*
 copy_glob home/.local/share/flatpak/overrides \
-  "${XDG_DATA_HOME:-$HOME/.local/share}"/flatpak/overrides/*
+  "$data"/flatpak/overrides/*
 
 # Extra files in the user's sway dir (e.g. backups) are listed, not copied.
 if [[ -d "$cfg/sway" ]]; then
