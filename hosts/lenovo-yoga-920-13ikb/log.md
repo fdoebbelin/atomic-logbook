@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – WLAN-Test beim Shutdown, Lauf 2: sauber ausgeschaltet
+
+- **Anlass:** Zweiter Lauf des WLAN-Tests (siehe Lauf 1 vom 2026-12-11).
+- **Änderung:** Heruntergefahren mit `nmcli radio wifi off; systemctl poweroff`. Im Journal belegt: 2026-12-11 08:09:40 `radio-control … wireless-enabled:off`, danach Poweroff; Journal endet wie bisher bei `systemd-journald: Journal stopped`. Anders als im HANDOFF geplant geschah das am Morgen, nicht am Abend.
+- **Ergebnis:** Akku zuletzt 80 % (2026-12-11 08:07, `discharging`, ohne Ladegerät), beim Start am 2026-12-12 06:36 nach rund 22,5 Stunden 79 %, Ladegerät weiterhin nicht angeschlossen. Laut Nutzer war das Gerät komplett aus. Damit 2 Läufe, 0 Hänger. Der Akkustand ohne Ladegerät belegt diesmal eindeutig, dass das Gerät aus war. WLAN beim Start aus (Zustand bleibt erhalten), vom Nutzer um 06:37 wieder eingeschaltet.
+- **Rückweg:** `nmcli radio wifi on`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-11 – Noctalia: Wetter abgeschaltet
 
 - **Anlass:** Nebenbefund vom selben Tag: Noctalia schrieb alle 20 s `Location Cannot fetch weather without coordinates` ins Journal, weil kein Ort eingetragen ist (`location.name` leer, `autoLocate: false`). Der Nutzer braucht das Wetter nicht.
@@ -106,7 +114,7 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
 - **Anlass:** Den Verdacht prüfen, dass die WLAN-Firmware (`ath10k`) das Ausschalten blockiert (siehe Eintrag vom 2026-12-10).
 - **Änderung:** Heruntergefahren mit `nmcli radio wifi off && systemctl poweroff`. Im Journal belegt: 2026-12-10 08:41:59 `radio-control … wireless-enabled:off`, danach Poweroff; Journal endet wie bisher bei `systemd-shutdown: Sending SIGTERM to remaining processes...`.
 - **Ergebnis:** Akku beim Herunterfahren 94 % (Ladegerät angeschlossen, Status `charging`), beim Start am 2026-12-11 06:48 nach rund 22 Stunden 91 %. Laut Nutzer war das Gerät am Morgen kalt. Es war also wirklich ausgeschaltet; bei den Hängern wurde es warm. Ob das Ladegerät über Nacht angeschlossen blieb, ist _unbestätigt_, für dieses Ergebnis aber unerheblich, weil das kalte Gerät den Ausschluss belegt. Ein Lauf allein belegt den Verdacht nicht, der Fehler trat auch vorher nur manchmal auf.
-- **Rückweg:** `nmcli radio wifi on` (beim Start ist WLAN wieder an).
+- **Rückweg:** `nmcli radio wifi on` (der Zustand bleibt über den Neustart erhalten, siehe Lauf 2).
 - **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
 
 ### 2026-12-10 – Diagnose: Gerät schaltet sich nach dem Herunterfahren nicht aus
