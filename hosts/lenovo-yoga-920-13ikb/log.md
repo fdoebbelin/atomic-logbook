@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Timer für Flatpak-Updates eingerichtet
+
+- **Anlass:** Flatpaks wurden monatelang nicht aktualisiert, weil es keinen Timer gab (siehe Eintrag zum Aufräumen vom selben Tag).
+- **Änderung:** `flatpak-auto-update.service` und `flatpak-auto-update.timer` aus `config/systemd/system/` nach `/etc/systemd/system/` kopiert und den Timer eingeschaltet (vom Nutzer mit `sudo` ausgeführt). Läuft täglich und holt verpasste Läufe nach dem Start nach (`Persistent=true`). Ohne Netz neuer Versuch alle 10 min, höchstens sechs Versuche.
+- **Ergebnis:** Dateien in `/etc` stimmen mit dem Repository überein, Timer `enabled` und `active`. Probelauf um 07:13 erfolgreich (`Result=success`, 6 s), keine ausstehenden Updates. Nachholen nach dem Start und Wiederholung ohne Netz sind noch _unbestätigt_.
+  - Nebenbefund: Der Probelauf hat `org.freedesktop.Platform.codecs-extra` 25.08-extra wieder installiert, das `flatpak uninstall --unused` kurz vorher entfernt hatte. Jetzt 20 statt 19 Runtimes. Harmlos.
+- **Rückweg:**
+  ```bash
+  sudo systemctl disable --now flatpak-auto-update.timer
+  sudo rm /etc/systemd/system/flatpak-auto-update.service /etc/systemd/system/flatpak-auto-update.timer
+  sudo systemctl daemon-reload
+  ```
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Flatpak-Override und Standardprogramme erfasst
 
 - **Anlass:** Lokale Anpassungen der Flatpaks waren nur teilweise im Repository (Sway-Regel für Obsidian und Noctalia-Starter ja, Override und Standardprogramme nein).

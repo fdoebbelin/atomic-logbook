@@ -1,0 +1,11 @@
+[Unit]
+Description=Update system-wide Flatpaks daily
+
+[Timer]
+OnCalendar=daily
+# Catch up after boot if the machine was off at midnight.
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

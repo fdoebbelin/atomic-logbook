@@ -1,0 +1,21 @@
+# Update all system-wide Flatpaks. Started by flatpak-auto-update.timer.
+# Not needed on Bluefin, which updates Flatpaks on its own.
+[Unit]
+Description=Update system-wide Flatpaks
+Documentation=man:flatpak-update(1)
+Wants=network-online.target
+After=network-online.target
+# Together with Restart= below: retry for about an hour, then give up
+# until the next timer run.
+StartLimitIntervalSec=3h
+StartLimitBurst=6
+
+[Service]
+Type=oneshot
+# Fails while offline (e.g. wifi switched off at boot), which triggers a retry.
+ExecStartPre=/usr/bin/nm-online -q -t 60
+ExecStart=/usr/bin/flatpak update --system --noninteractive --assumeyes
+Restart=on-failure
+RestartSec=10min
+Nice=10
+IOSchedulingClass=idle

@@ -49,6 +49,7 @@ atomic-logbook/
 ├── docs/decisions/           Architekturentscheidungen (ADRs)     (geplant)
 ├── config/flatpak/           Flatpak-Liste je Rechner
 ├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme je Rechner
+├── config/systemd/system/    systemd-Units, z. B. Timer für Flatpak-Updates
 ├── config/                   Dotfiles, Distrobox, ujust-Rezepte    (geplant)
 ├── image/                    Containerfile / Rezept fürs Image    (geplant)
 └── .github/workflows/        Image-Build und Signierung           (geplant)

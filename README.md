@@ -49,6 +49,7 @@ atomic-logbook/
 ├── docs/decisions/           architecture decision records        (planned)
 ├── config/flatpak/           Flatpak list per machine
 ├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak overrides, default apps per machine
+├── config/systemd/system/    systemd units, e.g. Flatpak update timer
 ├── config/                   dotfiles, Distrobox, ujust recipes    (planned)
 ├── image/                    Containerfile / recipe for own image  (planned)
 └── .github/workflows/        image build and signing               (planned)

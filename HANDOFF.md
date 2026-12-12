@@ -19,7 +19,7 @@
 
 ## Nächste Schritte
 
-0. **Yoga: Flatpak-Updates automatisieren?** Flatpaks sind durchgesehen (2026-12-12), aber es gibt keinen Update-Timer. Vorschlag: systemd-Timer, später im eigenen Image für alle Rechner. Noch nicht entschieden. Außerdem prüfen, ob Noctalia Terminal-Programme mit `foot` startet.
+0. **Yoga: Flatpak-Timer nach dem nächsten Start prüfen.** `flatpak-auto-update.timer` ist seit 2026-12-12 aktiv, Probelauf erfolgreich. Noch offen: Holt er den Lauf nach dem Start nach, und wiederholt er ihn, solange das WLAN aus ist? Lesen mit `journalctl -b -u flatpak-auto-update.service`. Außerdem prüfen, ob Noctalia Terminal-Programme mit `foot` startet.
 0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Befunde 1–3 und 5–7 sind erledigt. Befund 4 (Bildschirme an drei Stellen konfiguriert) erst im Büro: dort mit angeschlossenen Monitoren `swaymsg -t get_outputs` auslesen und alles in kanshi zusammenführen. Befund 5 im Betrieb prüfen: sperrt nach 5 min, schläft auf Akku nach 30 min, am Netzteil nicht. Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
@@ -66,12 +66,15 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 |---|---|---|
 | – | – | – |
 
+Weitere Kandidaten (keine Pakete): `flatpak-auto-update.service` und `.timer` aus `config/systemd/system/` für alle Rechner mit Sway Atomic. Bluefin aktualisiert Flatpaks selbst.
+
 ## Bekannte Probleme
 
 - **`lenovo-yoga-920-13ikb` schaltet sich nach dem Shutdown manchmal nicht aus.** Er läuft dann die Nacht durch, bis der Akku leer ist, und wird warm. Das Journal endet sauber bei `systemd-shutdown`, der Hänger liegt also danach. Belegt für die Nacht vom 2026-12-09 auf den 2026-12-10 (77 % → 6 %). Verdacht (_unbestätigt_): WLAN-Firmware `ath10k` (QCA6174). Details im Logbuch des Rechners.
 
 ## Verlauf
 
+- **2026-12-12** – Yoga: Timer für tägliche Flatpak-Updates eingerichtet, Probelauf erfolgreich.
 - **2026-12-12** – `scripts/collect-desktop-config.sh` erfasst jetzt auch Flatpak-Overrides und Standardprogramme; Yoga neu erfasst.
 - **2026-12-12** – Yoga: Flatpaks aktualisiert, drei entfernt (jetzt 17), Noctalia-Terminal auf `foot` umgestellt.
 - **2026-12-12** – Yoga: WLAN-Test Lauf 2 ausgewertet, sauber ausgeschaltet (80 % → 79 % ohne Ladegerät).
