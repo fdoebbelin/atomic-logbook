@@ -10,7 +10,7 @@
 - **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
   - Desktop-Konfiguration (Sway, kanshi, Noctalia) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Befund 1 (Display Full HD statt 4K, Skalierung bleibt 1.5) und Befund 2 (Tastenwiederholung) sind behoben und nach einem Neustart bestätigt. Befund 3 war ein Fehlalarm (Sway lädt nichts doppelt), die überflüssige Zeile ist entfernt. Befund 5 (Bildschirmsperre) ist über Noctalia eingerichtet, Wirkung im Betrieb noch _unbestätigt_. Befund 4 ist zurückgestellt, bis der Nutzer im Büro ist (Monitore dort auslesen). Befunde 6 (Telemetrie aus) und 7 (alte Sicherung gelöscht) erledigt. Offen nur noch 4.
-  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 20 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden.
+  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, Homebrew vorhanden.
   - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11, 94 % → 91 %, Gerät kalt) und Lauf 2 (2026-12-11 → 2026-12-12, ohne Ladegerät 80 % → 79 %) sauber ausgeschaltet. 2 Läufe, 0 Hänger, noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
 - **Chatprotokoll dieser Sitzung:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` liegt im Eingang der Poststelle (`../00-Poststelle/eingang/`). Es enthält persönliche Angaben und gehört deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle wird es ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach wird das Protokoll in der Poststelle archiviert.
@@ -19,7 +19,7 @@
 
 ## Nächste Schritte
 
-0. **Yoga: Flatpaks durchgehen** (`config/flatpak/lenovo-yoga-920-13ikb.list`, 20 Stück). WLAN-Test Lauf 2 ist ausgewertet (2026-12-12).
+0. **Yoga: Flatpak-Updates automatisieren?** Flatpaks sind durchgesehen (2026-12-12), aber es gibt keinen Update-Timer. Vorschlag: systemd-Timer, später im eigenen Image für alle Rechner. Noch nicht entschieden. Außerdem prüfen, ob Noctalia Terminal-Programme mit `foot` startet.
 0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Befunde 1–3 und 5–7 sind erledigt. Befund 4 (Bildschirme an drei Stellen konfiguriert) erst im Büro: dort mit angeschlossenen Monitoren `swaymsg -t get_outputs` auslesen und alles in kanshi zusammenführen. Befund 5 im Betrieb prüfen: sperrt nach 5 min, schläft auf Akku nach 30 min, am Netzteil nicht. Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
@@ -72,6 +72,7 @@ Pakete, die auf einem oder mehreren Rechnern per `rpm-ostree install` gelayert s
 
 ## Verlauf
 
+- **2026-12-12** – Yoga: Flatpaks aktualisiert, drei entfernt (jetzt 17), Noctalia-Terminal auf `foot` umgestellt.
 - **2026-12-12** – Yoga: WLAN-Test Lauf 2 ausgewertet, sauber ausgeschaltet (80 % → 79 % ohne Ladegerät).
 - **2026-12-11** – Sitzungsende: Befunde 1–3 und 5–7 erledigt, Befund 4 bis zum Büro zurückgestellt; nächste Sitzung Flatpaks.
 - **2026-12-11** – Yoga: Wetter in Noctalia abgeschaltet (Journal-Lärm ohne Standort).

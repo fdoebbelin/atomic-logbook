@@ -2,6 +2,26 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Noctalia: Terminal auf foot umgestellt
+
+- **Anlass:** Noctalia rief für Terminal-Programme `alacritty -e` auf (Standardwert von Noctalia). Alacritty ist nicht installiert, das Image bringt `foot` mit.
+- **Änderung:** In `~/.config/noctalia/settings.json` `appLauncher.terminalCommand` auf `foot -e` gesetzt (Sicherung `settings.json.bak-2026-12-12`). `foot` nimmt `-e` aus Kompatibilitätsgründen an und ignoriert es.
+- **Ergebnis:** Wert bleibt in der Datei erhalten, gültiges JSON. Start eines Terminal-Programms aus Noctalia noch _unbestätigt_. `config/desktop/lenovo-yoga-920-13ikb/` neu erzeugt.
+- **Rückweg:** `terminalCommand` wieder auf `alacritty -e` setzen.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-12 – Flatpaks aktualisiert und aufgeräumt
+
+- **Anlass:** Durchsicht der 20 Flatpaks. 28 Updates standen aus, die meisten Apps waren auf dem Stand von Juli 2026. Es gibt keinen Timer für Flatpak-Updates.
+- **Änderung:**
+  - Alle Flatpaks aktualisiert (vom Nutzer ausgeführt).
+  - Entfernt: `app.devsuite.Ptyxis` (Sway benutzt `foot`), `com.github.Murmele.Gittyup` (nicht mehr gebraucht), `io.github.flattool.Warehouse` (Bazaar und die Kommandozeile reichen, hielt als einzige App GNOME 49 fest).
+  - Danach `flatpak uninstall --unused`: unter anderem KDE 6.10 entfernt. GNOME 49 verschwand schon mit Warehouse.
+  - Der erste Versuch des Nutzers hatte nicht gegriffen, die Apps waren danach noch installiert (Ursache unbekannt). Der Agent hat die Befehle deshalb selbst ausgeführt.
+- **Ergebnis:** 17 Apps, 19 Runtimes (vorher 25), keine ausstehenden Updates. `config/flatpak/lenovo-yoga-920-13ikb.list` stimmt mit `flatpak list` überein.
+- **Rückweg:** `flatpak install flathub <app-id>`. Die App-Daten unter `~/.var/app/` wurden nicht gelöscht.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – WLAN-Test beim Shutdown, Lauf 2: sauber ausgeschaltet
 
 - **Anlass:** Zweiter Lauf des WLAN-Tests (siehe Lauf 1 vom 2026-12-11).

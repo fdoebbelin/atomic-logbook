@@ -50,7 +50,7 @@ ostree=/ostree/boot.0/fedora/<checksum>/0 rhgb quiet root=UUID=<uuid> vconsole.k
 
 ## Flatpaks
 
-Liste in [`config/flatpak/lenovo-yoga-920-13ikb.list`](../../config/flatpak/lenovo-yoga-920-13ikb.list): 20 Apps, alle von Flathub, systemweit installiert (Stand 2026-12-10).
+Liste in [`config/flatpak/lenovo-yoga-920-13ikb.list`](../../config/flatpak/lenovo-yoga-920-13ikb.list): 17 Apps, alle von Flathub, systemweit installiert (Stand 2026-12-12). Updates laufen nicht automatisch: `flatpak update` von Hand.
 
 ## Container (Toolbx / Distrobox)
 

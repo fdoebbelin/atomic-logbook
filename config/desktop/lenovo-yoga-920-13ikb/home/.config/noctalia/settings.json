@@ -33,7 +33,7 @@
         "showCategories": true,
         "showIconBackground": false,
         "sortByMostUsed": true,
-        "terminalCommand": "alacritty -e",
+        "terminalCommand": "foot -e",
         "viewMode": "grid"
     },
     "audio": {
