@@ -62,15 +62,15 @@ Stand 2026-12-12. Keine Paketverwaltung hält diese Programme gemeinsam aktuell.
 
 | Programm | Version | Ort | Herkunft |
 |---|---|---|---|
-| Claude Code | 2.1.346 | `~/.local/bin/claude` | eigener Installer |
-| opencode (neben Claude Code für agentisches Programmieren) | 2.1.2 | `~/.opencode/bin/` | _unbestätigt_ |
-| Nushell (Konfiguration in [`config/nushell/`](../../config/nushell/)) | 0.116.0 | `~/.local/share/nushell/`, Link in `~/.local/bin/nu` | _unbestätigt_ |
-| Starship | 1.26.0 | `~/.local/bin/` | _unbestätigt_ |
-| Go | 1.27.3 | `~/.local/opt/go` | vermutlich `webi` (_unbestätigt_) |
+| Claude Code | 2.1.346 | `~/.local/bin/claude` | Shellskript `https://claude.ai/install.sh` |
+| opencode (neben Claude Code für agentisches Programmieren) | 2.1.2 | `~/.opencode/bin/` | Shellskript `https://opencode.ai/v2/install` |
+| Nushell (Konfiguration in [`config/nushell/`](../../config/nushell/)) | 0.116.0 | `~/.local/share/nushell/`, Link in `~/.local/bin/nu` | Archiv von den GitHub-Releases |
+| Starship | 1.26.0 | `~/.local/bin/` | Shellskript `https://starship.rs/install.sh` |
+| Go | 1.27.3 | `~/.local/opt/go` | Shellskript `https://webi.sh/golang` |
 | `webi` | – | `~/.local/bin/` | Installationshelfer von webinstall.dev |
 | `bootdev` | 1.32.6 | `~/go/bin/` | `go install` |
 | Rust (stable) | rustup 1.29.0 | `~/.cargo`, `~/.rustup` | rustup |
-| Rio (Standardterminal, Reserve `foot`) | 0.5.28 | `~/.cargo/bin/rio`, Starter `~/.local/share/applications/com.rioterm.Rio.desktop` | cargo (`rioterm`) |
+| Rio (Standardterminal, Reserve `foot`) | 0.5.28 | `~/.cargo/bin/rio`, Starter `~/.local/share/applications/com.rioterm.Rio.desktop` | im Container `rio-build` mit cargo gebaut: [`scripts/build-rio.sh`](../../scripts/build-rio.sh) |
 | Tauri CLI | 2.11.4 | `~/.cargo/bin/cargo-tauri` | cargo (`tauri-cli`) |
 | `obsidian` | – | `~/.local/bin/` | Kommandozeilenzugriff auf das laufende Obsidian |
 | `mermaid-view`, `ofm-preview` | – | `~/.local/bin/` | Nushell-Skripte für die Vorschau in Yazi, gesichert in [`config/yazi/`](../../config/yazi/) |
@@ -79,13 +79,16 @@ Stand 2026-12-12. Keine Paketverwaltung hält diese Programme gemeinsam aktuell.
 
 Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist nicht installiert.
 
-| Name | Image | Zweck |
+Alle sechs Container werden gebraucht und bleiben. Bis auf `rio-build` gehören sie zu Entwicklungsarbeiten außerhalb dieses Repositorys; hier steht nur, was zusätzlich zum Basis-Image installiert wurde (laut `dnf history`, Stand 2026-12-12).
+
+| Name | Zweck | Mit `dnf install` ergänzt |
 |---|---|---|
-| `glas` | `fedora-toolbox:44` | _unbestätigt_ |
-| `qemu` | `fedora-toolbox:44` | _unbestätigt_ |
-| `rescue` | `fedora-toolbox:44` | _unbestätigt_ |
-| `rio-build` | `fedora-toolbox:44` | _unbestätigt_ |
-| `tauri-dev` | `fedora-toolbox:44` | _unbestätigt_ |
+| `rio-build` | baut Rio | `cargo gcc-c++ cmake freetype-devel fontconfig-devel libxkbcommon-devel glslang` |
+| `tauri-dev` | lokale Entwicklung (Tauri) | `webkit2gtk4.1-devel gtk3-devel glib2-devel gcc gcc-c++ make pkg-config openssl-devel curl wget xdg-utils file patchelf desktop-file-utils squashfs-tools smartmontools ddrescue` |
+| `glas` | lokale Entwicklung (PHP, MariaDB) | `php-cli php-mbstring php-xml php-pdo php-mysqlnd php-intl php-zip php-bcmath php-process php-gd php-sodium php-pecl-pcov composer nodejs npm mariadb-server unzip chromium chromedriver` |
+| `qemu` | virtuelle Maschinen | `qemu-system-x86 qemu-img qemu-ui-gtk qemu-audio-pipewire xorriso` |
+| `rescue` | Datenrettung | `ddrescue` |
+| `hwtools` | Hardware auslesen | `edid-decode` |
 
 ## Desktop
 

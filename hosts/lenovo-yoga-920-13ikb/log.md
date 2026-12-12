@@ -2,6 +2,18 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Toolbx-Container und Herkunft der lokalen Programme erfasst
+
+- **Anlass:** Im Steckbrief fehlten Zweck und Inhalt der Container und die Herkunft mehrerer Programme im Home-Verzeichnis.
+- **Änderung:** keine am System, die Container wurden nur zum Auslesen kurz gestartet. Neu: `scripts/build-rio.sh` legt den Container `rio-build` an, installiert die Abhängigkeiten und baut Rio mit derselben cargo-Zeile wie bisher (nur Wayland).
+- **Ergebnis:**
+  - Sechs Container statt der bisher notierten fünf, `hwtools` kam am 2026-12-11 dazu. Laut Nutzer müssen die Container bleiben, sie dienen lokalen Entwicklungen außerhalb dieses Repositorys.
+  - Claude Code und opencode sind laut Nutzer per Shellskript installiert. Der Shell-Verlauf bestätigt das und nennt die Quellen für Nushell, Starship und Go.
+  - `build-rio.sh`: `shellcheck` ohne Befund. Lauf auf diesem Rechner erkennt die vorhandene Version und ändert nichts. Ein vollständiger Bau aus dem Nichts ist _unbestätigt_.
+  - Der Ordner `~/.cache/rio-build` (1,2 GB) enthält nur Zwischenergebnisse und darf gelöscht werden.
+- **Rückweg:** entfällt.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Nushell- und Starship-Konfiguration gesichert
 
 - **Anlass:** Die Shell-Konfiguration soll auf anderen Rechnern wiederverwendbar sein.
@@ -34,7 +46,7 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
   - Noctalia: `terminalCommand` auf `/home/<user>/.cargo/bin/rio -e`.
   - Thunar („Terminal hier öffnen“): `~/.config/xfce4/helpers.rc` und `~/.local/share/xfce4/helpers/rio.desktop` neu. Vorher war kein Terminal hinterlegt.
   - `scripts/collect-desktop-config.sh` erfasst jetzt auch die Rio-Dateien.
-- **Ergebnis:** `sway -C` ohne Fehler, neu geladen, Skalierung weiterhin 1.5. Sway startet Rio mit dem Befehl aus dem Drop-in; `exo-open` (Thunar) öffnet Rio im übergebenen Ordner. Tastenkürzel und Terminal-Programme aus Noctalia noch _unbestätigt_.
+- **Ergebnis:** `sway -C` ohne Fehler, neu geladen, Skalierung weiterhin 1.5. Sway startet Rio mit dem Befehl aus dem Drop-in; `exo-open` (Thunar) öffnet Rio im übergebenen Ordner. Beide Tastenkürzel vom Nutzer bestätigt. Terminal-Programme aus Noctalia mit Rio noch _unbestätigt_.
 - **Rückweg:** `rm ~/.config/sway/config.d/60-terminal.conf ~/.config/xfce4/helpers.rc ~/.local/share/xfce4/helpers/rio.desktop`, `terminalCommand` wieder auf `foot -e`, dann `swaymsg reload`
 - **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
 

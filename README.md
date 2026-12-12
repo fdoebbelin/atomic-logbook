@@ -44,7 +44,7 @@ atomic-logbook/
 ├── HANDOFF.md                current state and next steps between sessions
 ├── hosts/<id>/               profile and log for each machine
 ├── scripts/                  helper scripts (machine-id.sh,
-│                             collect-desktop-config.sh, …)
+│                             collect-desktop-config.sh, build-rio.sh, …)
 ├── docs/runbooks/            update, rollback, rebase, …          (planned)
 ├── docs/decisions/           architecture decision records        (planned)
 ├── config/flatpak/           Flatpak list per machine

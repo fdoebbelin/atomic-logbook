@@ -10,7 +10,7 @@
 - **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
   - Desktop-Konfiguration (Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Befund 1 (Display Full HD statt 4K, Skalierung bleibt 1.5) und Befund 2 (Tastenwiederholung) sind behoben und nach einem Neustart bestätigt. Befund 3 war ein Fehlalarm (Sway lädt nichts doppelt), die überflüssige Zeile ist entfernt. Befund 5 (Bildschirmsperre) ist über Noctalia eingerichtet, Wirkung im Betrieb noch _unbestätigt_. Befund 4 ist zurückgestellt, bis der Nutzer im Büro ist (Monitore dort auslesen). Befunde 6 (Telemetrie aus) und 7 (alte Sicherung gelöscht) erledigt. Offen nur noch 4.
-  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 5 Toolbx-Container, 19 Homebrew-Programme (`config/brew/lenovo-yoga-920-13ikb.Brewfile`), weitere Programme im Home-Verzeichnis (Tabelle im Steckbrief).
+  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 6 Toolbx-Container (Pakete im Steckbrief, bleiben alle), 19 Homebrew-Programme (`config/brew/lenovo-yoga-920-13ikb.Brewfile`), weitere Programme im Home-Verzeichnis (Tabelle im Steckbrief).
   - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11, 94 % → 91 %, Gerät kalt) und Lauf 2 (2026-12-11 → 2026-12-12, ohne Ladegerät 80 % → 79 %) sauber ausgeschaltet. 2 Läufe, 0 Hänger, noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
 - **Chatprotokoll dieser Sitzung:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` liegt im Eingang der Poststelle (`../00-Poststelle/eingang/`). Es enthält persönliche Angaben und gehört deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle wird es ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach wird das Protokoll in der Poststelle archiviert.
@@ -44,7 +44,7 @@
 
    Daraus `hosts/<id>/README.md` und `hosts/<id>/log.md` aus den Vorlagen anlegen und den Rechner in die Tabellen beider READMEs eintragen. Danach Repository klonen und `scripts/collect-desktop-config.sh` ausführen, Ergebnis mit `diff -r config/desktop/lenovo-yoga-920-13ikb config/desktop/<id>` vergleichen.
 3. **KI-PC erfassen** (gleiche Befehle).
-4. **`lenovo-yoga-920-13ikb` vervollständigen:** wie wird `noctarow` aktualisiert (`podman pull` + `rpm-ostree upgrade`?); wofür sind die Toolbx-Container (`glas`, `qemu`, `rescue`, `rio-build`, `tauri-dev`)?
+4. **`lenovo-yoga-920-13ikb` vervollständigen:** wie wird `noctarow` aktualisiert (`podman pull` + `rpm-ostree upgrade`?)?
 5. **Lizenz festlegen** (Vorschlag: MIT für Skripte und Image, CC BY 4.0 für Dokumentation).
 6. Erste Runbooks unter `docs/runbooks/` schreiben: Update, Rollback, Pinning.
 
@@ -80,6 +80,7 @@ Weitere Kandidaten (nicht gelayert): Rio als Standardterminal und die Schrift Je
 
 ## Verlauf
 
+- **2026-12-12** – Yoga: Toolbx-Container und Herkunft der lokalen Programme erfasst; `scripts/build-rio.sh` baut Rio. Tastenkürzel für Rio und foot bestätigt.
 - **2026-12-12** – Nushell- und Starship-Konfiguration in `config/nushell/` aufgenommen, ohne private Verweise.
 - **2026-12-12** – Yazi-Konfiguration und eigene Vorschau-Skripte in `config/yazi/` aufgenommen.
 - **2026-12-12** – Yoga: Antigravity CLI (`agy`) entfernt.

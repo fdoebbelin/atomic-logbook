@@ -44,7 +44,7 @@ atomic-logbook/
 ├── HANDOFF.md                aktueller Stand und nächste Schritte
 ├── hosts/<id>/               Steckbrief und Logbuch je Rechner
 ├── scripts/                  Hilfsskripte (machine-id.sh,
-│                             collect-desktop-config.sh, …)
+│                             collect-desktop-config.sh, build-rio.sh, …)
 ├── docs/runbooks/            Update, Rollback, Rebase, …          (geplant)
 ├── docs/decisions/           Architekturentscheidungen (ADRs)     (geplant)
 ├── config/flatpak/           Flatpak-Liste je Rechner
