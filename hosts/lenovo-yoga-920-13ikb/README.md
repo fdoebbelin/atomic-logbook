@@ -54,7 +54,7 @@ Liste in [`config/flatpak/lenovo-yoga-920-13ikb.list`](../../config/flatpak/leno
 
 ## Homebrew
 
-Homebrew liegt unter `/var/home/linuxbrew/.linuxbrew`. 19 bewusst installierte Programme, Liste in [`config/brew/lenovo-yoga-920-13ikb.Brewfile`](../../config/brew/lenovo-yoga-920-13ikb.Brewfile), mit Abhängigkeiten 80 Pakete (Stand 2026-12-12). Dazu ein Cask für die Schrift JetBrainsMono Nerd Font (liegt in `~/.local/share/fonts/`). Keine zusätzlichen Taps. Updates von Hand: `brew upgrade`.
+Homebrew liegt unter `/var/home/linuxbrew/.linuxbrew`. 19 bewusst installierte Programme, Liste in [`config/brew/lenovo-yoga-920-13ikb.Brewfile`](../../config/brew/lenovo-yoga-920-13ikb.Brewfile), mit Abhängigkeiten 81 Pakete (Stand 2026-12-12). Dazu ein Cask für die Schrift JetBrainsMono Nerd Font (liegt in `~/.local/share/fonts/`). Keine zusätzlichen Taps. Updates von Hand: `brew upgrade`.
 
 ## Programme im Home-Verzeichnis
 

@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Homebrew aktualisiert, Mermaid repariert
+
+- **Anlass:** 46 von 80 Homebrew-Paketen waren veraltet (Befund 1 im Eintrag zu Homebrew).
+- **Änderung:**
+  - `brew upgrade` (vom Nutzer ausgeführt).
+  - Danach scheiterte `mmdc` mit `Could not find chrome-headless-shell (ver. 156.0.8078.47)`: Das neue `mermaid-cli` 12.2.0 braucht eine neuere Version des eingebetteten Browsers, im Cache lag nur 154. Passende Version nachgeladen (vom Agenten ausgeführt):
+    ```bash
+    cd "$(brew --prefix mermaid-cli)/libexec/lib/node_modules/@mermaid-js/mermaid-cli/node_modules"
+    node .bin/browsers install chrome-headless-shell@156.0.8078.47 --path ~/.cache/puppeteer
+    ```
+- **Ergebnis:** Keine veralteten Pakete, 81 Pakete insgesamt, die 19 bewusst installierten unverändert und alle starten. `mmdc` rendert ein Testdiagramm, `ofm-preview` funktioniert. Das kann nach jedem größeren Update von `mermaid-cli` wieder nötig sein; die passende Version nennt die Fehlermeldung.
+- **Rückweg:** Für Homebrew keiner, der einfach wäre. Browser: `~/.cache/puppeteer/chrome-headless-shell/linux-156.0.8078.47` löschen. Die alte Version 154 (263 MB) liegt noch daneben und wird nicht mehr gebraucht.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Toolbx-Container und Herkunft der lokalen Programme erfasst
 
 - **Anlass:** Im Steckbrief fehlten Zweck und Inhalt der Container und die Herkunft mehrerer Programme im Home-Verzeichnis.

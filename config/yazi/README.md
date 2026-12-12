@@ -17,6 +17,12 @@ Das Farbschema ist von [peterfication/solarized.yazi](https://github.com/peterfi
 - `~/.local/bin` im `PATH`
 - aus Homebrew: `yazi glow mermaid-cli rich-cli ouch eza helix`
 - `git`, weil `ya pkg` die Plugins damit lädt
+- für Mermaid zusätzlich der Browser, den `mmdc` verlangt. Fehlt er oder ist er nach `brew upgrade` veraltet, nennt die Fehlermeldung die Version:
+
+  ```nu
+  cd $"(brew --prefix mermaid-cli)/libexec/lib/node_modules/@mermaid-js/mermaid-cli/node_modules"
+  node .bin/browsers install chrome-headless-shell@<version> --path ~/.cache/puppeteer
+  ```
 
 ## Einrichten
 
