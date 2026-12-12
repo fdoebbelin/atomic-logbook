@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-12 – Antigravity CLI (`agy`) entfernt
+
+- **Anlass:** Für agentisches Programmieren sind Claude Code und opencode gesetzt, ein dritter KI-Agent wird nicht gebraucht.
+- **Änderung:** `rm ~/.local/bin/agy` (Version 1.1.19, rund 200 MB, vom Nutzer ausgeführt).
+- **Ergebnis:** Programm ist weg. Die Daten in `~/.gemini/` sind noch vorhanden.
+- **Rückweg:** Antigravity CLI neu installieren.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Rio als Standardterminal
 
 - **Anlass:** Rio soll auf dem Yoga `foot` als Standardterminal ablösen (Entscheidung des Nutzers).
