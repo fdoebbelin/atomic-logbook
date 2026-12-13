@@ -2,7 +2,7 @@
 
 Übergabe zwischen Sitzungen. Wird **am Ende jeder Sitzung** aktualisiert: „Aktueller Stand“ und „Nächste Schritte“ werden überschrieben, der „Verlauf“ bekommt oben eine Zeile dazu.
 
-**Letzte Aktualisierung:** 2026-12-12
+**Letzte Aktualisierung:** 2026-12-13
 
 ## Aktueller Stand
 
@@ -11,15 +11,15 @@
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
   - Desktop-Konfiguration (Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Befund 1 (Display Full HD statt 4K, Skalierung bleibt 1.5) und Befund 2 (Tastenwiederholung) sind behoben und nach einem Neustart bestätigt. Befund 3 war ein Fehlalarm (Sway lädt nichts doppelt), die überflüssige Zeile ist entfernt. Befund 5 (Bildschirmsperre) ist über Noctalia eingerichtet, Wirkung im Betrieb noch _unbestätigt_. Befund 4 ist zurückgestellt, bis der Nutzer im Büro ist (Monitore dort auslesen). Befunde 6 (Telemetrie aus) und 7 (alte Sicherung gelöscht) erledigt. Offen nur noch 4.
   - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 6 Toolbx-Container (Pakete im Steckbrief, bleiben alle), 19 Homebrew-Programme (`config/brew/lenovo-yoga-920-13ikb.Brewfile`), weitere Programme im Home-Verzeichnis (Tabelle im Steckbrief).
-  - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11, 94 % → 91 %, Gerät kalt) und Lauf 2 (2026-12-11 → 2026-12-12, ohne Ladegerät 80 % → 79 %) sauber ausgeschaltet. 2 Läufe, 0 Hänger, noch nicht aussagekräftig.
+  - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11, 94 % → 91 %, Gerät kalt), Lauf 2 (2026-12-11 → 2026-12-12, ohne Ladegerät 80 % → 79 %) und Lauf 3 (2026-12-12 → 2026-12-13, ohne Ladegerät 65 % → 64 % in 36 Stunden) sauber ausgeschaltet. 3 Läufe, 0 Hänger, noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
-- **Chatprotokolle:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` und `2026-12-12 Atomic-Logbook Yoga 920 Software erfasst.md` liegen im Eingang der Poststelle (`../00-Poststelle/eingang/`). Chatprotokolle können persönliche Angaben enthalten und gehören deshalb nicht in dieses öffentliche Repository. Nach der Regel der Poststelle werden sie ausgewertet: Erkenntnisse gehen als Zettel ohne persönliche Angaben an `knowledge`, danach werden die Protokolle in der Poststelle archiviert.
+- **Chatprotokolle:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` und `2026-12-12 Atomic-Logbook Yoga 920 Software erfasst.md` sind ausgewertet und liegen im Archiv der Poststelle (`../00-Poststelle/archiv/chat-protokolle/`). Chatprotokolle können persönliche Angaben enthalten und gehören deshalb nicht in dieses öffentliche Repository. Erkenntnisse daraus stehen als Zettel ohne persönliche Angaben in `knowledge`.
 - **Hinweis für Agenten: Befehle für den Nutzer in nushell-Syntax** (seit 2026-12-11), nicht in Bash: keine `&&`, keine Heredocs, `$env.HOME` statt `$HOME`. Skripte in `scripts/` bleiben Bash. `sudo` braucht ein eigenes Terminal, über das `!`-Präfix von Claude Code funktioniert es nicht.
 - **Hinweis für Agenten:** Der Agent lief in dieser Sitzung direkt auf `lenovo-yoga-920-13ikb` und hat lesende Befehle selbst ausgeführt. Vorher mit `hostnamectl` prüfen, ob das noch zutrifft. Auf anderen Rechnern gibt der Nutzer die Ausgaben weiter.
 
 ## Nächste Schritte
 
-0. **Yoga: Flatpak-Timer nach dem nächsten Start prüfen.** `flatpak-auto-update.timer` ist seit 2026-12-12 aktiv, Probelauf erfolgreich. Noch offen: Holt er den Lauf nach dem Start nach, und wiederholt er ihn, solange das WLAN aus ist? Lesen mit `journalctl -b -u flatpak-auto-update.service`.
+0. **Yoga: Flatpak-Timer ohne Netz prüfen (nebenbei).** Das Nachholen nach dem Start ist bestätigt (2026-12-13). Noch offen: Wiederholt er den Lauf, solange das WLAN aus ist? Dazu nach dem ersten Start eines Tages das WLAN mindestens zehn Minuten aus lassen, dann lesen mit `journalctl -b -u flatpak-auto-update.service`.
 0. **Desktop-Befunde am Yoga beheben:** mit dem Nutzer einzeln durchgehen (Logbuch 2026-12-11), Befunde 1–3 und 5–7 sind erledigt. Befund 4 (Bildschirme an drei Stellen konfiguriert) erst im Büro: dort mit angeschlossenen Monitoren `swaymsg -t get_outputs` auslesen und alles in kanshi zusammenführen. Befund 5 im Betrieb prüfen: sperrt nach 5 min, schläft auf Akku nach 30 min, am Netzteil nicht. Jede Änderung mit Rückweg ins Logbuch, danach `scripts/collect-desktop-config.sh` erneut ausführen. `shellcheck` ist jetzt über Homebrew installiert.
 1. **`lenovo-yoga-920-13ikb`: WLAN-Verdacht beim Shutdown-Hänger testen.** Der Nutzer fährt über einige Abende so herunter:
 
@@ -27,7 +27,7 @@
    nmcli radio wifi off && systemctl poweroff
    ```
 
-   Bisher: 2 Läufe ausgewertet, 0 Hänger. Achtung: Das Ausschalten des WLANs bleibt über den Neustart erhalten, nach dem Start `nmcli radio wifi on`. Befehl in nushell: `nmcli radio wifi off; systemctl poweroff`. Am besten ohne Ladegerät, sonst ist ein Hänger am Akkustand nicht erkennbar (Wärme ist dann das einzige Zeichen).
+   Bisher: 3 Läufe ausgewertet, 0 Hänger. Achtung: Das Ausschalten des WLANs bleibt über den Neustart erhalten, nach dem Start `nmcli radio wifi on`. Befehl in nushell: `nmcli radio wifi off; systemctl poweroff`. Am besten ohne Ladegerät, sonst ist ein Hänger am Akkustand nicht erkennbar (Wärme ist dann das einzige Zeichen).
    Beim Plymouth-Logo `Esc` drücken, um die Textausgabe zu sehen. Hängt er, ein Foto der letzten Zeilen machen. Rückweg: `nmcli radio wifi on`.
    Auswerten: Akkustand vor dem Shutdown und beim nächsten Start aus `/var/lib/upower/history-charge-*.dat` lesen (Spalte 1 Unix-Zeit, Spalte 2 Prozent; die Zeile `0 unknown` beim Boot ignorieren). Ergebnis jeder Nacht ins Logbuch eintragen, auch wenn nichts auffällt.
    Hält der Verdacht, sind weitere Ideen (alle _unbestätigt_): `ath10k_pci` per systemd-Unit vor dem Shutdown entladen; Vergleich mit dem Rollback-Deployment (Standard-Image, im GRUB wählbar).
@@ -79,6 +79,7 @@ Weitere Kandidaten (nicht gelayert): Rio als Standardterminal und die Schrift Je
 
 ## Verlauf
 
+- **2026-12-13** – Yoga: WLAN-Test Lauf 3 ausgewertet, sauber ausgeschaltet (65 % → 64 % in 36 Stunden). Flatpak-Timer hat den Lauf nach dem Start nachgeholt; Wiederholung ohne Netz noch offen.
 - **2026-12-12** – Sitzungsende: Chatprotokoll in die Poststelle eingeworfen. Nächster Schritt: WLAN-Test Lauf 3 und Flatpak-Timer am Morgen des 2026-12-13 auswerten.
 - **2026-12-12** – Yoga: Homebrew aktualisiert, Mermaid-Vorschau danach repariert.
 - **2026-12-12** – Yoga: Toolbx-Container und Herkunft der lokalen Programme erfasst; `scripts/build-rio.sh` baut Rio. Tastenkürzel für Rio und foot bestätigt.

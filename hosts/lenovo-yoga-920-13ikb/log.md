@@ -2,6 +2,24 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-13 – Flatpak-Timer: erster Lauf nach dem Start nachgeholt
+
+- **Anlass:** Beim Einrichten am 2026-12-12 war offen, ob der Timer verpasste Läufe nachholt und ob er sie ohne Netz wiederholt.
+- **Änderung:** keine, nur lesend: `systemctl list-timers flatpak-auto-update.timer`, `journalctl -u flatpak-auto-update.service`.
+- **Ergebnis:**
+  - Nachholen bestätigt: Das Gerät war um Mitternacht aus. Nach dem Start um 20:20:40 lief der Dienst um 20:29:26 und endete nach 21 s erfolgreich. Aktualisiert wurden Bazaar und die GNOME-51-Runtime samt Sprachpaketen. Der nächste Lauf ist für 2026-12-14 kurz nach Mitternacht geplant.
+  - Wiederholung ohne Netz weiterhin _unbestätigt_: Das WLAN war beim Start aus, wurde aber um 20:21:49 eingeschaltet, also vor dem Lauf. Zum Prüfen müsste es nach dem Start mindestens zehn Minuten ausgeschaltet bleiben (`RandomizedDelaySec=10min`).
+- **Rückweg:** entfällt.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
+### 2026-12-13 – WLAN-Test beim Shutdown, Lauf 3: sauber ausgeschaltet
+
+- **Anlass:** Dritter Lauf des WLAN-Tests (siehe Lauf 1 vom 2026-12-11 und Lauf 2 vom 2026-12-12).
+- **Änderung:** WLAN ausgeschaltet und heruntergefahren. Im Journal belegt: 2026-12-12 08:03:18 `radio-control … wireless-enabled:off`, danach Poweroff; Journal endet um 08:03:22 wie bisher bei `systemd-journald: Journal stopped`.
+- **Ergebnis:** Akku zuletzt 65 % (2026-12-12 08:00, `discharging`, ohne Ladegerät), beim Start am 2026-12-13 20:20 nach rund 36 Stunden 64 %, weiterhin ohne Ladegerät. Das Gerät war also aus. Damit 3 Läufe, 0 Hänger. Das stützt den Verdacht gegen die WLAN-Firmware, beweist ihn aber nicht: Der Fehler trat auch mit eingeschaltetem WLAN nur manchmal auf. WLAN nach dem Start um 20:21 wieder eingeschaltet.
+- **Rückweg:** `nmcli radio wifi on`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-12 – Homebrew aktualisiert, Mermaid repariert
 
 - **Anlass:** 46 von 80 Homebrew-Paketen waren veraltet (Befund 1 im Eintrag zu Homebrew).
