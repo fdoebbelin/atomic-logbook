@@ -2,7 +2,7 @@
 
 Übergabe zwischen Sitzungen. Wird **am Ende jeder Sitzung** aktualisiert: „Aktueller Stand“ und „Nächste Schritte“ werden überschrieben, der „Verlauf“ bekommt oben eine Zeile dazu.
 
-**Letzte Aktualisierung:** 2026-12-13
+**Letzte Aktualisierung:** 2026-12-14
 
 ## Aktueller Stand
 
@@ -10,7 +10,7 @@
 - **Erfasst (1 von 4): `lenovo-yoga-920-13ikb`** – Linux-Entwicklungssystem.
   - Fedora Sway Atomic auf dem eigenen Image `quay.io/metarow/noctarow:44-amd64` (Version 44.20260714.0), geladen aus `containers-storage` ohne Signaturprüfung. `noctarow` ist ein eigenes Projekt des Nutzers (Firmen-Account `metarow`). Rollback-Deployment: Fedora-Standard-Image `sway-atomic:44` (44.20260724.0).
   - Desktop-Konfiguration (Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme) erfasst in `config/desktop/lenovo-yoga-920-13ikb/`, mit sieben Befunden im Logbuch vom 2026-12-11. Befund 1 (Display Full HD statt 4K, Skalierung bleibt 1.5) und Befund 2 (Tastenwiederholung) sind behoben und nach einem Neustart bestätigt. Befund 3 war ein Fehlalarm (Sway lädt nichts doppelt), die überflüssige Zeile ist entfernt. Befund 5 (Bildschirmsperre) ist über Noctalia eingerichtet, Wirkung im Betrieb noch _unbestätigt_. Befund 4 ist zurückgestellt, bis der Nutzer im Büro ist (Monitore dort auslesen). Befunde 6 (Telemetrie aus) und 7 (alte Sicherung gelöscht) erledigt. Offen nur noch 4.
-  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 6 Toolbx-Container (Pakete im Steckbrief, bleiben alle), 19 Homebrew-Programme (`config/brew/lenovo-yoga-920-13ikb.Brewfile`), weitere Programme im Home-Verzeichnis (Tabelle im Steckbrief).
+  - Keine gelayerten Pakete, keine eigenen Kernel-Argumente, 17 Flatpaks (`config/flatpak/lenovo-yoga-920-13ikb.list`), 7 Toolbx-Container (Pakete im Steckbrief; Zweck von `codekasten` noch _unbestätigt_, die übrigen sechs bleiben), 19 Homebrew-Programme (`config/brew/lenovo-yoga-920-13ikb.Brewfile`), weitere Programme im Home-Verzeichnis (Tabelle im Steckbrief).
   - **Offenes Problem:** schaltet sich nach dem Shutdown manchmal nicht aus (siehe Bekannte Probleme). WLAN-Test läuft: Lauf 1 (2026-12-10 → 2026-12-11, 94 % → 91 %, Gerät kalt), Lauf 2 (2026-12-11 → 2026-12-12, ohne Ladegerät 80 % → 79 %) und Lauf 3 (2026-12-12 → 2026-12-13, ohne Ladegerät 65 % → 64 % in 36 Stunden) sauber ausgeschaltet. 3 Läufe, 0 Hänger, noch nicht aussagekräftig.
 - **Noch nicht erfasst (3):** zwei Dozentenrechner (Nutzung endet Ende Dezember 2026) und ein KI-PC mit NVIDIA-Grafikkarte. Basis jeweils Fedora Sway Atomic oder Bluefin, _unbestätigt_ welche.
 - **Chatprotokolle:** `2026-12-10 Atomic-Logbook Yoga 920 erfasst.md` und `2026-12-12 Atomic-Logbook Yoga 920 Software erfasst.md` sind ausgewertet und liegen im Archiv der Poststelle (`../00-Poststelle/archiv/chat-protokolle/`). Chatprotokolle können persönliche Angaben enthalten und gehören deshalb nicht in dieses öffentliche Repository. Erkenntnisse daraus stehen als Zettel ohne persönliche Angaben in `knowledge`.
@@ -79,6 +79,7 @@ Weitere Kandidaten (nicht gelayert): Rio als Standardterminal und die Schrift Je
 
 ## Verlauf
 
+- **2026-12-14** – Yoga: Homebrew-Programme (u. a. `zoxide`) in der Toolbox `codekasten` per Symlink verfügbar gemacht.
 - **2026-12-13** – Yoga: WLAN-Test Lauf 3 ausgewertet, sauber ausgeschaltet (65 % → 64 % in 36 Stunden). Flatpak-Timer hat den Lauf nach dem Start nachgeholt; Wiederholung ohne Netz noch offen.
 - **2026-12-12** – Sitzungsende: Chatprotokoll in die Poststelle eingeworfen. Nächster Schritt: WLAN-Test Lauf 3 und Flatpak-Timer am Morgen des 2026-12-13 auswerten.
 - **2026-12-12** – Yoga: Homebrew aktualisiert, Mermaid-Vorschau danach repariert.

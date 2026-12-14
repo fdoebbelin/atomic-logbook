@@ -79,7 +79,7 @@ Stand 2026-12-12. Keine Paketverwaltung hält diese Programme gemeinsam aktuell.
 
 Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist nicht installiert.
 
-Alle sechs Container werden gebraucht und bleiben. Bis auf `rio-build` gehören sie zu Entwicklungsarbeiten außerhalb dieses Repositorys; hier steht nur, was zusätzlich zum Basis-Image installiert wurde (laut `dnf history`, Stand 2026-12-12).
+Die sechs am 2026-12-12 erfassten Container werden gebraucht und bleiben; `codekasten` kam am 2026-12-14 dazu. Bis auf `rio-build` gehören sie zu Entwicklungsarbeiten außerhalb dieses Repositorys; hier steht nur, was zusätzlich zum Basis-Image installiert wurde (laut `dnf history`, Stand 2026-12-12, `codekasten` 2026-12-14).
 
 | Name | Zweck | Mit `dnf install` ergänzt |
 |---|---|---|
@@ -89,6 +89,9 @@ Alle sechs Container werden gebraucht und bleiben. Bis auf `rio-build` gehören 
 | `qemu` | virtuelle Maschinen | `qemu-system-x86 qemu-img qemu-ui-gtk qemu-audio-pipewire xorriso` |
 | `rescue` | Datenrettung | `ddrescue` |
 | `hwtools` | Hardware auslesen | `edid-decode` |
+| `codekasten` | _unbestätigt_ | `git gh uv rustup gcc` |
+
+Homebrew ist in Toolbx-Containern nicht sichtbar. In `codekasten` macht ein Symlink `/home/linuxbrew` → `/run/host/var/home/linuxbrew` die Programme verfügbar (siehe [Logbuch](log.md) vom 2026-12-14). Nach dem Neuanlegen des Containers muss er wieder angelegt werden.
 
 ## Desktop
 

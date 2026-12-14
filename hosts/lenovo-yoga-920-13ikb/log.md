@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-14 – Homebrew-Programme in der Toolbox `codekasten` verfügbar
+
+- **Anlass:** `zoxide` fehlte in der Toolbox. Ursache: Toolbx bindet nur `/var/home/<user>` ein, nicht `/var/home/linuxbrew`. Der PATH aus dem Home verweist trotzdem dorthin. Der direkte Aufruf über `/run/host/…` scheitert ebenfalls, weil die Programme ihren Lader unter `/home/linuxbrew/.linuxbrew/lib/ld.so` erwarten. Betroffen sind alle Homebrew-Programme, auch `hx` (`$EDITOR`) und `yazi`.
+- **Änderung:** Symlink im Container angelegt (vom Agenten ausgeführt), der Host ist unverändert:
+  ```bash
+  toolbox run -c codekasten sudo ln -sT /run/host/var/home/linuxbrew /home/linuxbrew
+  ```
+- **Ergebnis:** Im Container starten `zoxide` 0.11.0, `hx` 25.07.1 und `yazi`. `z` springt in Nushell in das erwartete Verzeichnis (geprüft mit einer Testdatenbank). Der Symlink gilt nur für diesen Container und muss nach dem Neuanlegen wiederholt werden. Homebrew steht im PATH vor `/usr/bin` und verdeckt gleichnamige Programme der Toolbox; für Build-Container wie `tauri-dev` und `rio-build` ist deshalb `sudo dnf install zoxide` im Container die bessere Wahl (dort nicht ausgeführt).
+- **Rückweg:** `toolbox run -c codekasten sudo rm /home/linuxbrew`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-13 – Flatpak-Timer: erster Lauf nach dem Start nachgeholt
 
 - **Anlass:** Beim Einrichten am 2026-12-12 war offen, ob der Timer verpasste Läufe nachholt und ob er sie ohne Netz wiederholt.
