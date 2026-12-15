@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-15 – `agy` und doppelte Bazaar-Installation entfernt
+
+- **Anlass:** Befunde 4 und 5 der Erfassung. Ein dritter KI-Agent neben Claude Code und opencode wird nicht gebraucht (wie auf dem Yoga am 2026-12-12). Bazaar war systemweit und für den Benutzer installiert, beide in Version 0.9.7.
+- **Änderung:** vom Agenten ausgeführt:
+  ```bash
+  rm ~/.local/bin/agy                    # Antigravity CLI 1.1.14, 198 MB
+  rmdir ~/.cache/antigravity             # leerer Cache-Ordner
+  flatpak uninstall --user -y io.github.kolunmi.Bazaar
+  ```
+  Die systemweite Installation von Bazaar bleibt (wie auf dem Yoga). `~/.gemini/` (18 MB) bleibt ebenfalls, wie auf dem Yoga.
+- **Ergebnis:** `~/.local/bin/agy` und `~/.cache/antigravity` gibt es nicht mehr. `flatpak list --app` zeigt Bazaar nur noch als `system`. Die Daten in `~/.var/app/io.github.kolunmi.Bazaar/` sind unverändert, weil beide Installationen sie gemeinsam nutzen.
+- **Rückweg:** `flatpak install --user flathub io.github.kolunmi.Bazaar`; Antigravity CLI neu installieren.
+- **Image-Stand:** `localhost/noctarow-displaylink:44`, Version 44.20260908.0, keine gelayerten Pakete
+
 ### 2026-12-15 – Reste von `wezterm` entfernt
 
 - **Anlass:** Nach dem Entfernen von `wezterm` waren die Copr-Paketquelle und die Konfiguration übrig. Der Nutzer wollte beides weg haben.

@@ -20,7 +20,7 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen. Erfasst si
 **Den zweiten Dozentenrechner erfassen**, solange er verfügbar ist (Nutzung endet Ende Dezember 2026). Auf dem Rechner: `hostnamectl`, `rpm-ostree status`, dann `hosts/<id>/` aus `hosts/_template/` anlegen, Repository klonen, `scripts/collect-desktop-config.sh` ausführen, Flatpak-Liste und Brewfile wie bei `p8b75-v` erzeugen, Tabellen in beiden READMEs ergänzen.
 
 Weitere offene Punkte:
-- `p8b75-v`: Das Image-Update „hängt noch“ (Aussage des Nutzers), Stand seit 2026-09-08, Ursache ungeklärt. Reste von `wezterm` (Copr-Datei, `~/.config/wezterm/`) sind ebenfalls entfernt. Weitere kleine Befunde (Bazaar doppelt, `agy`) im Logbuch vom 2026-12-15.
+- `p8b75-v`: Das Image-Update „hängt noch“ (Aussage des Nutzers), Stand seit 2026-09-08, Ursache ungeklärt. Reste von `wezterm` (Copr-Datei, `~/.config/wezterm/`) sind ebenfalls entfernt. `agy` und die doppelte Bazaar-Installation sind auch entfernt. Übrige Befunde im Logbuch vom 2026-12-15.
 - Yoga (`lenovo-yoga-920-13ikb`): WLAN-Test beim Shutdown-Hänger (3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz, Desktop-Befund 4 im Büro; Details in dessen `log.md`.
 - KI-PC (NVIDIA) erfassen.
 

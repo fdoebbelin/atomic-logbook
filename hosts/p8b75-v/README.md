@@ -57,11 +57,10 @@ ostree=/ostree/boot.1/fedora/<checksum>/0 rhgb quiet root=UUID=<uuid> vconsole.k
 
 ## Flatpaks
 
-Liste in [`config/flatpak/p8b75-v.list`](../../config/flatpak/p8b75-v.list): 19 Apps (Stand 2026-12-15). Bis auf drei alle von Flathub, systemweit installiert. Abweichungen:
+Liste in [`config/flatpak/p8b75-v.list`](../../config/flatpak/p8b75-v.list): 19 Apps (Stand 2026-12-15). Bis auf zwei alle von Flathub, systemweit installiert. Abweichungen:
 
 - `de.metarow.Notizblock`: Benutzerinstallation aus dem lokalen Remote `metarow-lokal` (eigene App).
 - `org.flatpak.Builder`: Benutzerinstallation von Flathub.
-- `io.github.kolunmi.Bazaar`: doppelt installiert, systemweit **und** für den Benutzer.
 
 Kein Timer für automatische Flatpak-Updates (anders als auf dem Yoga).
 
@@ -82,7 +81,6 @@ Stand 2026-12-15, Inhalt von `~/.local/bin/`. Herkunft _unbestätigt_, wo nicht 
 | Starship | 1.26.0 | `~/.local/bin/` |
 | zoxide | 0.10.0 | `~/.local/bin/` (dieselbe Version zusätzlich über Homebrew) |
 | herdr | 0.9.5 | `~/.local/bin/` |
-| `agy` (Antigravity CLI) | 1.1.14 | `~/.local/bin/` (auf dem Yoga am 2026-12-12 entfernt) |
 | `flatpak-builder` | – | `~/.local/bin/`, Shellskript (vermutlich Aufruf des Flatpaks `org.flatpak.Builder`) |
 | `mermaid-view`, `ofm-preview` | – | `~/.local/bin/`, Nushell-Skripte für Yazi |
 
@@ -145,4 +143,3 @@ Folgen:
 - Update des Images `noctarow-displaylink` hängt (Stand seit 2026-09-08); Ursache offen
 - Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen
 - Zweck der Toolbx-Container nachtragen
-- Doppelte Bazaar-Installation (System und Benutzer) bereinigen?
