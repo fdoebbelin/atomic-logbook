@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-15 – `wezterm` entfernt, `shellcheck` installiert
+
+- **Anlass:** Befund 1 der Erfassung: `wezterm` war gelayert und wird nicht mehr gebraucht (Rio ist vorhanden). `shellcheck` fehlte für die Prüfung vor dem Commit (AGENTS.md, Abschnitt 10).
+- **Änderung:** vom Nutzer in einem eigenen Terminal ausgeführt:
+  ```bash
+  rpm-ostree uninstall wezterm
+  systemctl reboot
+  brew install shellcheck
+  ```
+  Laut Journal lief die Transaktion `PkgChange` von 08:00:47 bis 08:01:20 erfolgreich, Neustart um 08:06.
+- **Ergebnis:** `rpm-ostree status`: Das gebootete Deployment hat keine `LayeredPackages` mehr, das Rollback-Deployment enthält noch `wezterm`. `rpm -q wezterm` meldet „nicht installiert“. `shellcheck` 0.12.0 läuft, `shellcheck scripts/*.sh` ohne Befund. Übrig bleiben die Copr-Datei `wezterm-nightly` in `/etc/yum.repos.d/` und `~/.config/wezterm/`.
+- **Rückweg:** `rpm-ostree rollback` und neu starten (bringt `wezterm` zurück); `brew uninstall shellcheck`.
+- **Image-Stand:** `localhost/noctarow-displaylink:44`, Version 44.20260908.0, keine gelayerten Pakete
+
 ### 2026-12-15 – Befunde der Erfassung mit dem Nutzer geklärt
 
 - **Anlass:** Fragen aus der Erfassung (Eintrag darunter).

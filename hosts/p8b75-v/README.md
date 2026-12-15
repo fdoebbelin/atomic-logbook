@@ -16,7 +16,7 @@ Steckbrief: beschreibt den **aktuellen** Zustand des Rechners. Der Verlauf steht
 
 ## Deployment
 
-Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-15:
+Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-15 nach dem Entfernen von `wezterm`:
 
 ```text
 State: idle
@@ -24,25 +24,26 @@ Deployments:
 ● ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:44
                    Digest: sha256:6b765f6b27a1eeee9a1f7dbde373407bb6f4765654dbf4f60ae2c35c5c3fb689
                   Version: 44.20260908.0 (2026-09-08T10:30:38Z)
-          LayeredPackages: wezterm
 
   ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:44
                    Digest: sha256:6b765f6b27a1eeee9a1f7dbde373407bb6f4765654dbf4f60ae2c35c5c3fb689
                   Version: 44.20260908.0 (2026-09-08T10:30:38Z)
+          LayeredPackages: wezterm
 ```
 
 Auffällig:
 
 - **`localhost/…`:** Das Image hat den Namen `localhost/noctarow-displaylink:44`, wurde also lokal gebaut oder umbenannt. Im Podman-Speicher liegen außerdem `quay.io/metarow/noctarow-displaylink:44-amd64`, `quay.io/metarow/noctarow:44-amd64`, `localhost/noctarow:44` und `quay.io/fedora-ostree-desktops/sway-atomic:44`, alle rund drei Monate alt. Wie das Image auf diesem Rechner aktualisiert wird, ist _unbestätigt_.
 - **`ostree-unverified-image`:** keine Signaturprüfung, wie auf dem Yoga.
-- **Rollback-Deployment:** dasselbe Image ohne das gelayerte `wezterm`. Ein Fedora-Standard-Image ist nicht als Rückweg im Bootmenü.
+- **Rollback-Deployment:** dasselbe Image mit dem früher gelayerten `wezterm` (Stand vor dem 2026-12-15). Ein Fedora-Standard-Image ist nicht als Rückweg im Bootmenü.
 - Das Image ist seit 2026-09-08 nicht aktualisiert worden. Kein Update-Timer außer `rpm-ostree-countme.timer`.
 
 ## Gelayerte Pakete
 
+Keine: `rpm-ostree status` zeigt für das gebootete Deployment keine `LayeredPackages`. Bis 2026-12-15 war `wezterm` (Nightly `20261005` aus dem Copr `wezfurlong/wezterm-nightly`, seit 2026-10-06) gelayert; es wurde entfernt, weil es nicht mehr gebraucht wird (siehe Logbuch).
+
 | Paket | Seit | Grund |
 |---|---|---|
-| `wezterm` (Nightly `20261005`, aus dem Copr `wezfurlong/wezterm-nightly`) | 2026-10-06 | wird nicht mehr gebraucht, Entfernen am 2026-12-15 beschlossen (siehe Logbuch) |
 
 Im Image sind außerdem diese Paketquellen eingetragen (`/etc/yum.repos.d/`): Copr `crashdummy/Displaylink`, `phracek/PyCharm`, `wezfurlong/wezterm-nightly`, `google-chrome`, RPM Fusion `nvidia-driver` und `steam`, `terra`. Ob sie aus dem Image stammen oder von Hand ergänzt wurden, ist _unbestätigt_.
 
@@ -66,7 +67,7 @@ Kein Timer für automatische Flatpak-Updates (anders als auf dem Yoga).
 
 ## Homebrew
 
-Homebrew liegt unter `/var/home/linuxbrew/.linuxbrew`. 17 bewusst installierte Programme und ein Cask (`blockbench`), Liste in [`config/brew/p8b75-v.Brewfile`](../../config/brew/p8b75-v.Brewfile), mit Abhängigkeiten 78 Formeln (Stand 2026-12-15).
+Homebrew liegt unter `/var/home/linuxbrew/.linuxbrew`. 18 bewusst installierte Programme und ein Cask (`blockbench`), Liste in [`config/brew/p8b75-v.Brewfile`](../../config/brew/p8b75-v.Brewfile), mit Abhängigkeiten 80 Formeln (Stand 2026-12-15).
 
 ## Programme im Home-Verzeichnis
 
@@ -85,7 +86,7 @@ Stand 2026-12-15, Inhalt von `~/.local/bin/`. Herkunft _unbestätigt_, wo nicht 
 | `flatpak-builder` | – | `~/.local/bin/`, Shellskript (vermutlich Aufruf des Flatpaks `org.flatpak.Builder`) |
 | `mermaid-view`, `ofm-preview` | – | `~/.local/bin/`, Nushell-Skripte für Yazi |
 
-Konfiguriert sind außerdem opencode, WezTerm, Yazi, Helix und Nushell (Ordner in `~/.config/`).
+Konfiguriert sind außerdem opencode, Yazi, Helix und Nushell (Ordner in `~/.config/`). Der Ordner `~/.config/wezterm/` ist nach dem Entfernen von `wezterm` übrig geblieben.
 
 ## Container (Toolbx / Distrobox)
 
@@ -141,7 +142,7 @@ Folgen:
 
 ## Offene Punkte
 
-- `wezterm` entfernen (beschlossen 2026-12-15)
+- Copr-Datei `wezterm-nightly` in `/etc/yum.repos.d/` entfernen? (wird nach dem Entfernen von `wezterm` nicht mehr gebraucht)
 - Update des Images `noctarow-displaylink` hängt (Stand seit 2026-09-08); Ursache offen
 - Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen
 - Zweck der Toolbx-Container nachtragen
