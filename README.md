@@ -29,7 +29,7 @@ The script reads `hostnamectl | grep -i "hardware model"` and turns the result i
 |---|---|---|---|
 | [`lenovo-yoga-920-13ikb`](hosts/lenovo-yoga-920-13ikb/) | Fedora Sway Atomic (`noctarow` image) | Linux development system | recorded |
 | [`p8b75-v`](hosts/p8b75-v/) | Fedora Sway Atomic (`noctarow-displaylink` image) | Lecturer desktop (until end of December 2026) | recorded |
-| _tbd_ | | | not yet recorded |
+| [`vivobook-asuslaptop-x515ja-r565ja`](hosts/vivobook-asuslaptop-x515ja-r565ja/) | Fedora Sway Atomic (`noctarow` image) | Second lecturer machine; prepares teaching projects | recorded |
 | _tbd_ | | | not yet recorded |
 
 Each machine gets a folder `hosts/<id>/` with a profile (`README.md`, current state) and a log (`log.md`, history). Templates are in [`hosts/_template/`](hosts/_template/).
@@ -44,8 +44,9 @@ atomic-logbook/
 ├── HANDOFF.md                current state and next steps between sessions
 ├── hosts/<id>/               profile and log for each machine
 ├── scripts/                  helper scripts (machine-id.sh,
-│                             collect-desktop-config.sh, build-rio.sh, …)
-├── docs/runbooks/            update, rollback, rebase, …          (planned)
+│                             collect-desktop-config.sh, build-rio.sh,
+│                             create-tauri-dev.sh, start-winpe.sh, …)
+├── docs/runbooks/            step-by-step guides, e.g. Windows VM (more planned)
 ├── docs/decisions/           architecture decision records        (planned)
 ├── config/flatpak/           Flatpak list per machine
 ├── config/brew/              Homebrew list (Brewfile) per machine
@@ -53,7 +54,8 @@ atomic-logbook/
 ├── config/nushell/           Nushell and Starship prompt config
 ├── config/yazi/              Yazi file manager with preview scripts
 ├── config/systemd/system/    systemd units, e.g. Flatpak update timer
-├── config/                   dotfiles, Distrobox, ujust recipes    (planned)
+├── config/distrobox/         Toolbx/Distrobox containers: purpose and how to rebuild
+├── config/                   dotfiles, ujust recipes              (planned)
 ├── image/                    Containerfile / recipe for own image  (planned)
 └── .github/workflows/        image build and signing               (planned)
 ```

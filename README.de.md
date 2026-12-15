@@ -29,7 +29,7 @@ Das Skript liest `hostnamectl | grep -i "hardware model"` und macht daraus einen
 |---|---|---|---|
 | [`lenovo-yoga-920-13ikb`](hosts/lenovo-yoga-920-13ikb/) | Fedora Sway Atomic (Image `noctarow`) | Linux-Entwicklungssystem | erfasst |
 | [`p8b75-v`](hosts/p8b75-v/) | Fedora Sway Atomic (Image `noctarow-displaylink`) | Dozentendesktop (bis Ende Dezember 2026) | erfasst |
-| _offen_ | | | noch nicht erfasst |
+| [`vivobook-asuslaptop-x515ja-r565ja`](hosts/vivobook-asuslaptop-x515ja-r565ja/) | Fedora Sway Atomic (Image `noctarow`) | Zweiter Dozentenrechner; bereitet Lehrprojekte vor | erfasst |
 | _offen_ | | | noch nicht erfasst |
 
 Jeder Rechner bekommt einen Ordner `hosts/<id>/` mit Steckbrief (`README.md`, aktueller Zustand) und Logbuch (`log.md`, Verlauf). Vorlagen liegen in [`hosts/_template/`](hosts/_template/).
@@ -44,8 +44,9 @@ atomic-logbook/
 ├── HANDOFF.md                aktueller Stand und nächste Schritte
 ├── hosts/<id>/               Steckbrief und Logbuch je Rechner
 ├── scripts/                  Hilfsskripte (machine-id.sh,
-│                             collect-desktop-config.sh, build-rio.sh, …)
-├── docs/runbooks/            Update, Rollback, Rebase, …          (geplant)
+│                             collect-desktop-config.sh, build-rio.sh,
+│                             create-tauri-dev.sh, start-winpe.sh, …)
+├── docs/runbooks/            Schritt-für-Schritt-Anleitungen, z. B. Windows-VM (weitere geplant)
 ├── docs/decisions/           Architekturentscheidungen (ADRs)     (geplant)
 ├── config/flatpak/           Flatpak-Liste je Rechner
 ├── config/brew/              Homebrew-Liste (Brewfile) je Rechner
@@ -53,7 +54,8 @@ atomic-logbook/
 ├── config/nushell/           Konfiguration für Nushell und Starship
 ├── config/yazi/              Dateimanager Yazi mit Vorschau-Skripten
 ├── config/systemd/system/    systemd-Units, z. B. Timer für Flatpak-Updates
-├── config/                   Dotfiles, Distrobox, ujust-Rezepte    (geplant)
+├── config/distrobox/         Toolbx-/Distrobox-Container: Zweck und Nachbau
+├── config/                   Dotfiles, ujust-Rezepte               (geplant)
 ├── image/                    Containerfile / Rezept fürs Image    (geplant)
 └── .github/workflows/        Image-Build und Signierung           (geplant)
 ```
