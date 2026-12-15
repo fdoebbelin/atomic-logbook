@@ -57,7 +57,7 @@ if ("/run/.toolboxenv" | path exists) {
 }
 ```
 
-Die Fassung in [`config/nushell/`](../nushell/) (vom Yoga) enthält diesen Block noch nicht.
+Die Fassung in [`config/nushell/`](../nushell/) enthält diesen Block (Abschnitt `toolbox`).
 
 Nachbauen, auf dem Host:
 

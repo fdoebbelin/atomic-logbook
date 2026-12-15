@@ -4,7 +4,7 @@ Konfiguration für die Shell [Nushell](https://www.nushell.sh/) mit dem Prompt [
 
 | Datei | Zweck |
 |---|---|
-| `.config/nushell/env.nu` | Pfade für Homebrew, Editor, Ablage der Registry-Anmeldung, Suchpfad für das `noctarow`-Modul |
+| `.config/nushell/env.nu` | Pfade für Homebrew, Editor, Ablage der Registry-Anmeldung, Suchpfad für das `noctarow`-Modul; in Toolbx-Containern eigenes Rust je Container und Prompt mit Containername |
 | `.config/nushell/config.nu` | Farben, Einstellungen, Funktion `y` (Yazi starten und danach in den zuletzt geöffneten Ordner wechseln) |
 | `.config/starship.toml` | Aufbau des Prompts |
 

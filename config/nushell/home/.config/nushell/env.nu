@@ -22,3 +22,23 @@ $env.REGISTRY_AUTH_FILE = ($nu.home-dir | path join ".config/containers/auth.jso
 # noctarow-Modul von ueberall importierbar
 $env.NU_LIB_DIRS = ($env.NU_LIB_DIRS | append ($nu.home-dir | path join "Projekte/NoctaRow/"))
 # <<< noctarow <<<
+
+# >>> toolbox >>>
+# Inside a toolbox: Rust per container in ~/.local/share/toolbox/<name>/,
+# so containers and host do not share ~/.cargo (see config/distrobox/README.md).
+# The prompt shows the container name.
+if ("/run/.toolboxenv" | path exists) {
+    let box = (open /run/.containerenv | from toml | get name)
+
+    $env.CARGO_HOME = ($env.HOME | path join ".local/share/toolbox" $box "cargo")
+    $env.RUSTUP_HOME = ($env.HOME | path join ".local/share/toolbox" $box "rustup")
+    $env.PATH = ($env.PATH | prepend ($env.CARGO_HOME | path join "bin"))
+
+    $env.PROMPT_COMMAND = {||
+        let dir = ($env.PWD | str replace $env.HOME "~")
+        $"(ansi { fg: '#ffffff', bg: '#8a4b12', attr: b }) ⬢ ($box) (ansi reset)(ansi yellow_bold) ($dir)(ansi reset)"
+    }
+    $env.PROMPT_INDICATOR = {|| $"(ansi yellow_bold) ❯ (ansi reset)" }
+    $env.PROMPT_COMMAND_RIGHT = {|| "" }
+}
+# <<< toolbox <<<
