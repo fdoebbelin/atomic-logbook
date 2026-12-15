@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-15 – Reste von `wezterm` entfernt
+
+- **Anlass:** Nach dem Entfernen von `wezterm` waren die Copr-Paketquelle und die Konfiguration übrig. Der Nutzer wollte beides weg haben.
+- **Änderung:**
+  - `~/.config/wezterm/` (nur `wezterm.lua`, 11 Zeilen: ohne Fensterrahmen und Tableiste, Farbschema Solarized Light, Nushell als Shell) mit `gio trash ~/.config/wezterm` in den Papierkorb verschoben (vom Agenten ausgeführt).
+  - `/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:wezfurlong:wezterm-nightly.repo` mit `sudo rm` gelöscht (vom Nutzer ausgeführt). Die Datei gehörte zu keinem Paket (`rpm -qf`) und lag nicht im Image, war also am 2026-10-06 von Hand angelegt worden. Die vorgeschlagene Sicherung nach `~/wezterm-nightly.repo.bak` existiert nicht.
+- **Ergebnis:** In `/etc/yum.repos.d/` und `~/.config/` gibt es keinen Eintrag mit `wezterm` mehr. Der Ordner liegt in `~/.local/share/Trash/files/wezterm`.
+- **Rückweg:**
+  - Konfiguration: `mv ~/.local/share/Trash/files/wezterm ~/.config/wezterm` (solange der Papierkorb nicht geleert ist).
+  - Paketquelle: neu von Copr laden (_unbestätigt_, ob der Inhalt genau der alten Datei entspricht):
+    ```bash
+    sudo curl -o "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:wezfurlong:wezterm-nightly.repo" \
+      https://copr.fedorainfracloud.org/coprs/wezfurlong/wezterm-nightly/repo/fedora-44/wezfurlong-wezterm-nightly-fedora-44.repo
+    ```
+- **Image-Stand:** `localhost/noctarow-displaylink:44`, Version 44.20260908.0, keine gelayerten Pakete
+
 ### 2026-12-15 – `wezterm` entfernt, `shellcheck` installiert
 
 - **Anlass:** Befund 1 der Erfassung: `wezterm` war gelayert und wird nicht mehr gebraucht (Rio ist vorhanden). `shellcheck` fehlte für die Prüfung vor dem Commit (AGENTS.md, Abschnitt 10).

@@ -45,7 +45,7 @@ Keine: `rpm-ostree status` zeigt für das gebootete Deployment keine `LayeredPac
 | Paket | Seit | Grund |
 |---|---|---|
 
-Im Image sind außerdem diese Paketquellen eingetragen (`/etc/yum.repos.d/`): Copr `crashdummy/Displaylink`, `phracek/PyCharm`, `wezfurlong/wezterm-nightly`, `google-chrome`, RPM Fusion `nvidia-driver` und `steam`, `terra`. Ob sie aus dem Image stammen oder von Hand ergänzt wurden, ist _unbestätigt_.
+Außerdem sind diese Paketquellen eingetragen (`/etc/yum.repos.d/`): Copr `crashdummy/Displaylink`, `phracek/PyCharm`, `google-chrome`, RPM Fusion `nvidia-driver` und `steam`, `terra`. Ob sie aus dem Image stammen oder von Hand ergänzt wurden, ist _unbestätigt_. Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt (keinem Paket zugeordnet) und ist seit 2026-12-15 entfernt.
 
 ## Kernel-Argumente
 
@@ -86,7 +86,7 @@ Stand 2026-12-15, Inhalt von `~/.local/bin/`. Herkunft _unbestätigt_, wo nicht 
 | `flatpak-builder` | – | `~/.local/bin/`, Shellskript (vermutlich Aufruf des Flatpaks `org.flatpak.Builder`) |
 | `mermaid-view`, `ofm-preview` | – | `~/.local/bin/`, Nushell-Skripte für Yazi |
 
-Konfiguriert sind außerdem opencode, Yazi, Helix und Nushell (Ordner in `~/.config/`). Der Ordner `~/.config/wezterm/` ist nach dem Entfernen von `wezterm` übrig geblieben.
+Konfiguriert sind außerdem opencode, Yazi, Helix und Nushell (Ordner in `~/.config/`).
 
 ## Container (Toolbx / Distrobox)
 
@@ -142,7 +142,6 @@ Folgen:
 
 ## Offene Punkte
 
-- Copr-Datei `wezterm-nightly` in `/etc/yum.repos.d/` entfernen? (wird nach dem Entfernen von `wezterm` nicht mehr gebraucht)
 - Update des Images `noctarow-displaylink` hängt (Stand seit 2026-09-08); Ursache offen
 - Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen
 - Zweck der Toolbx-Container nachtragen
