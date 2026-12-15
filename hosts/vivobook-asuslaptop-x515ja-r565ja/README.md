@@ -90,7 +90,7 @@ Stand 2026-12-15, Inhalt von `~/.local/bin/`. Herkunft _unbestätigt_, wo nicht 
 | Starship | 1.27.0 | `~/.local/bin/` |
 | `flatpak-builder` | – | `~/.local/bin/`, Shellskript: `exec flatpak run org.flatpak.Builder "$@"` |
 | `mermaid-view`, `ofm-preview` | – | `~/.local/bin/`, Nushell-Skripte für Yazi |
-| `start-winpe` | – | `~/.local/bin/`, Bash-Skript für die Windows-VM (siehe „Gelayerte Pakete“) |
+| `start-winpe` | – | `~/.local/bin/`, Kopie von `scripts/start-winpe.sh` (seit 2026-12-15; die alte Fassung liegt in `~/.local/share/winpe/start-winpe.orig`) |
 
 `zoxide` (0.10.0) kommt hier nur über Homebrew. Rio ist nicht installiert, als Terminal dient `foot` aus dem Image.
 
@@ -131,5 +131,4 @@ Die Kommentare in `/etc/sway/config.d/` verweisen auf „docs/22“, ein Dokumen
 ## Offene Punkte
 
 - Image vom 2026-08-25: Aktualisieren gewollt?
-- `~/.local/bin/start-winpe` durch `scripts/start-winpe.sh` ersetzen? (Nutzerentscheidung)
 - kanshi wird doppelt gestartet (`kanshi.conf` und `70-output.conf`)

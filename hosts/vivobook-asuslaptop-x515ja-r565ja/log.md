@@ -2,6 +2,21 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-15 – `start-winpe` durch die Fassung aus dem Repository ersetzt, Toolbx-Block in `config/nushell/`
+
+- **Anlass:** Der Nutzer hat beiden offenen Punkten aus dem Eintrag darunter zugestimmt.
+- **Änderung:**
+  - Auf dem Rechner (vom Agenten ausgeführt):
+    ```bash
+    mkdir -p ~/.local/share/winpe
+    mv ~/.local/bin/start-winpe ~/.local/share/winpe/start-winpe.orig
+    install -m 755 scripts/start-winpe.sh ~/.local/bin/start-winpe
+    ```
+  - Im Repository: Der Toolbx-Block aus `~/.config/nushell/env.nu` dieses Rechners (Rust je Container, Prompt mit Containername) steht jetzt auch in `config/nushell/home/.config/nushell/env.nu`, Abschnitt `toolbox`. Die lokale `env.nu` ist unverändert.
+- **Ergebnis:** `start-winpe` ohne Argumente zeigt die Hilfe. Die Repository-Fassung von `env.nu` lässt sich mit `nu -c 'source …/env.nu'` fehlerfrei laden. Wichtig: Der Aufruf ist jetzt `start-winpe <datenträger> [<iso>]`, nicht mehr ohne Argumente.
+- **Rückweg:** `mv ~/.local/share/winpe/start-winpe.orig ~/.local/bin/start-winpe`; Repository per `git revert`.
+- **Image-Stand:** `localhost/noctarow:44`, Version 44.20260825.0, `LayeredPackages: edk2-ovmf qemu-kvm`
+
 ### 2026-12-15 – Befunde geklärt, VM und Container nachbaubar dokumentiert, `shellcheck` installiert
 
 - **Anlass:** Fragen aus der Erfassung (Eintrag darunter).
