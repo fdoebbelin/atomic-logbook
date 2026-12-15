@@ -13,6 +13,7 @@
 # <user>; secrets in noctalia's settings.json and in flatpak overrides are
 # replaced by <redacted>. `flatpak permissions` is left out on purpose, it
 # lists private file paths.
+# Monitor serial numbers in kanshi and sway output names become <serial>.
 # The script prints remaining hits for user and host name at the end.
 # Always review the result before committing.
 #
@@ -166,6 +167,14 @@ for dir in "$tmp/var/lib/flatpak/overrides" "$tmp/home/.local/share/flatpak/over
   [[ -d "$dir" ]] || continue
   find "$dir" -type f -exec sed -i -E \
     's/^([^=]*(api_?key|token|password|secret)[^=]*)=.*/\1=<redacted>/I' {} +
+done
+
+# Monitor names in kanshi and sway ("<make> <model> <serial>"): the last
+# word is the monitor's serial number, replace it.
+for dir in "$tmp/home/.config/kanshi" "$tmp/home/.config/sway"; do
+  [[ -d "$dir" ]] || continue
+  find "$dir" -type f -exec sed -i -E \
+    's/(output[[:space:]]+"[^"]* )[^" ]+"/\1<serial>"/g' {} +
 done
 
 # Redact home path and user name in all collected text files.
