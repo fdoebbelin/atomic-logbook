@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-15 – Image-Update gescheitert: `noctalia-legacy` nicht mehr in Terra
+
+- **Anlass:** Der Nutzer möchte das Image vom 2026-08-25 aktualisieren. Es wird lokal aus dem Projekt NoctaRow gebaut (`localhost/noctarow:44`); der Weg laut NoctaRow ist `noctarow build` → `noctarow to-root` → Upgrade → Neustart.
+- **Änderung:** nur Build-Versuch ohne Root-Rechte, am System nichts (vom Agenten ausgeführt):
+  ```bash
+  podman pull quay.io/fedora-ostree-desktops/sway-atomic:44   # jetzt 44.20261215.0
+  cd ~/Projekte/NoctaRow
+  nu -c 'use scripts/noctarow.nu *; noctarow build'
+  ```
+- **Ergebnis:** Der Build bricht bei `dnf install -y noctalia-legacy` ab: „No match for argument: noctalia-legacy“. Terra führt die v4-Linie nicht mehr. Stand 2026-12-15 gibt es dort nur `noctalia` 5.0.0~beta.9, `noctalia-nightly` 5.8.0 und `noctalia-greeter` 1.7.3. Ein Update geht deshalb nur mit einem Wechsel auf Noctalia 5. Das ist der offene Punkt „v4 (`-legacy`) vs. v5-Track“ im Projekt NoctaRow und braucht eine Entscheidung des Nutzers. `localhost/noctarow:44` im Speicher des Benutzers ist unverändert (44.20260825.0). Neu im Speicher ist das Basis-Image `sway-atomic:44` mit 44.20261215.0.
+  Hinweis: `noctarow build` holt das Basis-Image nicht selbst neu (kein `--pull`). Ohne vorheriges `podman pull` würde ein Neubau den alten Stand verwenden.
+- **Rückweg:** entfällt. Speicher freigeben, falls gewünscht: `podman image prune`.
+- **Image-Stand:** `localhost/noctarow:44`, Version 44.20260825.0, `LayeredPackages: edk2-ovmf qemu-kvm`
+
 ### 2026-12-15 – `start-winpe` durch die Fassung aus dem Repository ersetzt, Toolbx-Block in `config/nushell/`
 
 - **Anlass:** Der Nutzer hat beiden offenen Punkten aus dem Eintrag darunter zugestimmt.

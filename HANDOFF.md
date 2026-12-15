@@ -24,7 +24,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
 
 Weitere offene Punkte:
-- VivoBook: Image-Update vom Nutzer gewünscht (2026-12-15), siehe Logbuch. kanshi wird doppelt gestartet.
+- VivoBook: Image-Update gewünscht, aber gescheitert: Terra hat `noctalia-legacy` (v4) entfernt, nur noch Noctalia 5 (beta/nightly). Entscheidung v4 vs. v5 im Projekt NoctaRow nötig, betrifft auch den Yoga und `noctarow-displaylink`. kanshi wird doppelt gestartet.
 - `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.
 - `p8b75-v`: bis zur Rückgabe Ende Dezember 2026 nichts Dringendes, SSD `sdb` vorher ausbauen.
 

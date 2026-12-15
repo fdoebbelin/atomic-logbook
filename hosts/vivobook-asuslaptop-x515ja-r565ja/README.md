@@ -130,5 +130,5 @@ Die Kommentare in `/etc/sway/config.d/` verweisen auf „docs/22“, ein Dokumen
 
 ## Offene Punkte
 
-- Image vom 2026-08-25: Aktualisieren gewollt?
+- Image vom 2026-08-25: Update gewünscht, braucht Entscheidung Noctalia v4/v5 (siehe Logbuch 2026-12-15)
 - kanshi wird doppelt gestartet (`kanshi.conf` und `70-output.conf`)
