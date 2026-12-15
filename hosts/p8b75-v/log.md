@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-15 – Image-Update bewusst ausgesetzt
+
+- **Anlass:** Befund 2 der Erfassung (Image seit 2026-09-08 nicht aktualisiert). Im Eintrag „Befunde der Erfassung mit dem Nutzer geklärt“ stand dazu „hängt noch, Ursache offen“.
+- **Änderung:** keine. Klarstellung des Nutzers: Es gibt kein technisches Problem. Er hat das Image nur nicht weiter aktualisiert, weil auf diesem System alles läuft. Der Rechner wird Ende Dezember 2026 zurückgegeben.
+- **Ergebnis:** Befund 2 ist erledigt. Bis zur Rückgabe wird das Image nicht aktualisiert.
+- **Rückweg:** entfällt.
+- **Image-Stand:** `localhost/noctarow-displaylink:44`, Version 44.20260908.0, keine gelayerten Pakete
+
 ### 2026-12-15 – `agy` und doppelte Bazaar-Installation entfernt
 
 - **Anlass:** Befunde 4 und 5 der Erfassung. Ein dritter KI-Agent neben Claude Code und opencode wird nicht gebraucht (wie auf dem Yoga am 2026-12-12). Bazaar war systemweit und für den Benutzer installiert, beide in Version 0.9.7.

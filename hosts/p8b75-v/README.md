@@ -36,7 +36,7 @@ Auffällig:
 - **`localhost/…`:** Das Image hat den Namen `localhost/noctarow-displaylink:44`, wurde also lokal gebaut oder umbenannt. Im Podman-Speicher liegen außerdem `quay.io/metarow/noctarow-displaylink:44-amd64`, `quay.io/metarow/noctarow:44-amd64`, `localhost/noctarow:44` und `quay.io/fedora-ostree-desktops/sway-atomic:44`, alle rund drei Monate alt. Wie das Image auf diesem Rechner aktualisiert wird, ist _unbestätigt_.
 - **`ostree-unverified-image`:** keine Signaturprüfung, wie auf dem Yoga.
 - **Rollback-Deployment:** dasselbe Image mit dem früher gelayerten `wezterm` (Stand vor dem 2026-12-15). Ein Fedora-Standard-Image ist nicht als Rückweg im Bootmenü.
-- Das Image ist seit 2026-09-08 nicht aktualisiert worden. Kein Update-Timer außer `rpm-ostree-countme.timer`.
+- Das Image ist seit 2026-09-08 nicht aktualisiert worden, und das ist so gewollt: Das System läuft, und der Rechner wird Ende Dezember 2026 zurückgegeben (Aussage des Nutzers, 2026-12-15). Kein Update-Timer außer `rpm-ostree-countme.timer`.
 
 ## Gelayerte Pakete
 
@@ -140,6 +140,5 @@ Folgen:
 
 ## Offene Punkte
 
-- Update des Images `noctarow-displaylink` hängt (Stand seit 2026-09-08); Ursache offen
 - Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen
 - Zweck der Toolbx-Container nachtragen
