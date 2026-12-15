@@ -17,7 +17,7 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen. Gerade: `p
 - Vom Nutzer beschlossen: `wezterm` kommt weg. Befehl ausgegeben: `rpm-ostree uninstall wezterm`, dann `systemctl reboot`. Ob das schon ausgeführt wurde, ist ungeklärt.
 
 ## Nächster Schritt
-**Notiz von Fritz-Rainer:** „für neustart nach rpm-ostree uninstall wezterm“
+**Notiz des Nutzers:** „für neustart nach rpm-ostree uninstall wezterm“
 
 1. Mit `hostnamectl` prüfen, dass der Agent auf `p8b75-v` läuft. Dann `rpm-ostree status`: Das gebootete Deployment darf keine `LayeredPackages: wezterm` mehr zeigen.
 2. Ergebnis als neuen Eintrag oben in `hosts/p8b75-v/log.md` (Format AGENTS.md, Abschnitt 7; Rückweg `rpm-ostree rollback`). Im Steckbrief `hosts/p8b75-v/README.md` die Tabelle „Gelayerte Pakete“ und die Deployment-Ausgabe aktualisieren und den offenen Punkt „`wezterm` entfernen“ streichen.
