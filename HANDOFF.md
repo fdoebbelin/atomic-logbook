@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-15 |
+| Stand | 2026-12-15 10:15 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` (zweiter Dozentenrechner) |
-| Branch | `main`, Commits dieser Session lokal, noch nicht gepusht |
-| Uncommittet | nein |
+| Branch | `main` @ `3fddd17` (= `origin/main`) |
+| Uncommittet | nur diese Datei, bis sie committet und gepusht ist |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
@@ -17,6 +17,10 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen
 - Container dokumentiert in `config/distrobox/README.md` (`kistenschieber`, `tauri-dev`, `rio-build`); neu `scripts/create-tauri-dev.sh`.
 - `scripts/collect-desktop-config.sh` schwärzt jetzt Monitor-Seriennummern in kanshi- und Sway-Dateien (`<serial>`).
 - `shellcheck` 0.12.0 auf dem VivoBook über Homebrew installiert.
+- Toolbx-Block (Rust je Container, Prompt) in `config/nushell/home/.config/nushell/env.nu` übernommen.
+- `~/.local/bin/start-winpe` auf dem VivoBook durch `scripts/start-winpe.sh` ersetzt (Aufruf jetzt mit Argumenten).
+- Image-Update des VivoBooks versucht: `noctarow build` scheitert, weil Terra `noctalia-legacy` nicht mehr führt. Nutzer bleibt bei Noctalia v4, Image bleibt auf 44.20260825.0.
+- Alle Commits gepusht.
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
@@ -61,5 +65,7 @@ Weitere offene Punkte:
 
 ## Nicht in Git
 - `shellcheck`: auf allen drei erfassten Rechnern über Homebrew installiert.
+- VivoBook: alte Fassung von `start-winpe` in `~/.local/share/winpe/start-winpe.orig`.
+- VivoBook, Podman-Speicher des Benutzers: neues Basis-Image `quay.io/fedora-ostree-desktops/sway-atomic:44` (44.20261215.0) und Zwischenschichten des gescheiterten Builds; freigeben mit `podman image prune`.
 - VivoBook: Podman-Image `docker.io/koalaman/shellcheck:stable` (Notlösung vor `brew install`, kann mit `podman rmi` weg).
 - Skill `/handoff` liegt unter `~/.claude/skills/handoff/`, nicht im Repo. Auf dem VivoBook schreibt er noch den Vornamen des Nutzers statt „Notiz des Nutzers“; die Änderung von `p8b75-v` ist hier nicht angekommen.
