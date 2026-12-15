@@ -13,6 +13,7 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
   ```
 - **Ergebnis:** Der Build bricht bei `dnf install -y noctalia-legacy` ab: „No match for argument: noctalia-legacy“. Terra führt die v4-Linie nicht mehr. Stand 2026-12-15 gibt es dort nur `noctalia` 5.0.0~beta.9, `noctalia-nightly` 5.8.0 und `noctalia-greeter` 1.7.3. Ein Update geht deshalb nur mit einem Wechsel auf Noctalia 5. Das ist der offene Punkt „v4 (`-legacy`) vs. v5-Track“ im Projekt NoctaRow und braucht eine Entscheidung des Nutzers. `localhost/noctarow:44` im Speicher des Benutzers ist unverändert (44.20260825.0). Neu im Speicher ist das Basis-Image `sway-atomic:44` mit 44.20261215.0.
   Hinweis: `noctarow build` holt das Basis-Image nicht selbst neu (kein `--pull`). Ohne vorheriges `podman pull` würde ein Neubau den alten Stand verwenden.
+- **Entscheidung (Nutzer, 2026-12-15):** Noctalia bleibt bei v4. Kein Umstieg auf Noctalia 5. Das Image bleibt deshalb vorerst auf 44.20260825.0.
 - **Rückweg:** entfällt. Speicher freigeben, falls gewünscht: `podman image prune`.
 - **Image-Stand:** `localhost/noctarow:44`, Version 44.20260825.0, `LayeredPackages: edk2-ovmf qemu-kvm`
 

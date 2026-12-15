@@ -24,7 +24,8 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
 
 Weitere offene Punkte:
-- VivoBook: Image-Update gewünscht, aber gescheitert: Terra hat `noctalia-legacy` (v4) entfernt, nur noch Noctalia 5 (beta/nightly). Entscheidung v4 vs. v5 im Projekt NoctaRow nötig, betrifft auch den Yoga und `noctarow-displaylink`. kanshi wird doppelt gestartet.
+- VivoBook: kanshi wird doppelt gestartet.
+- `noctarow`-Images lassen sich zurzeit nicht neu bauen (Terra ohne `noctalia-legacy`). Wenn wieder Updates nötig sind: v4-Paket anders beschaffen (z. B. RPM aus dem alten Image oder eigener Build von `noctalia-legacy`/`noctalia-qs`) oder die Entscheidung für v4 neu prüfen.
 - `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.
 - `p8b75-v`: bis zur Rückgabe Ende Dezember 2026 nichts Dringendes, SSD `sdb` vorher ausbauen.
 
@@ -38,6 +39,7 @@ Weitere offene Punkte:
 ## Entscheidungen
 - `qemu-kvm` und `edk2-ovmf` bleiben auf dem VivoBook gelayert – die VM braucht ein rohes Blockgerät mit Root-Rechten (verworfen: GNOME Boxes als Flatpak; QEMU in Toolbx nicht ausprobiert).
 - Lehrprojekte bringen ihre Container-Definition selbst mit (z. B. `Containerfile` im Kistenschieber); `config/distrobox/README.md` verweist nur darauf. `tauri-dev` hat keine eigene Projektdefinition, deshalb das Skript hier.
+- Noctalia bleibt bei v4 (`noctalia-legacy`), Entscheidung des Nutzers vom 2026-12-15 (verworfen: Umstieg auf Noctalia 5, dort nur Beta/Nightly). Folge: Die `noctarow`-Images bleiben auf ihrem Stand, bis es wieder eine Bezugsquelle für v4 gibt; das VivoBook bleibt auf 44.20260825.0.
 - GitHub-Projekte werden als `github.com/<github-user>/<projekt>` genannt (Datenschutzregel: keine Benutzernamen).
 - Befehle für den Nutzer in nushell-Syntax (keine `&&`, keine Heredocs). `sudo` und Neustarts führt der Nutzer in einem eigenen Terminal aus.
 - Push nur auf ausdrücklichen Auftrag des Nutzers; Commits erst nach den Prüfungen aus AGENTS.md, Abschnitt 10.
