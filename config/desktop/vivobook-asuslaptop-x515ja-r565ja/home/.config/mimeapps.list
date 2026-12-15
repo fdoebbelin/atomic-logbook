@@ -1,0 +1,12 @@
+[Default Applications]
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+application/x-nuscript=org.gnome.TextEditor.desktop
+text/markdown=md.obsidian.Obsidian.desktop
+
+[Added Associations]
+image/png=com.google.Chrome.desktop;
+application/x-nuscript=gcr-viewer.desktop;org.gnome.TextEditor.desktop;
+application/pdf=com.google.Chrome.desktop;
+text/markdown=org.gnome.TextEditor.desktop;md.obsidian.Obsidian.desktop;
+application/schema+json=org.gnome.TextEditor.desktop;
+text/html=org.gnome.TextEditor.desktop;

@@ -1,0 +1,8 @@
+profile mobil {
+    output eDP-1 enable mode 1920x1080 scale 1.3 position 0,0
+}
+
+profile schreibtisch {
+    output "Dell Inc. DELL P1911 <serial>" enable mode 1440x900 scale 1 position 0,0
+    output eDP-1 enable mode 1920x1080 scale 1.3 position 0,900
+}
