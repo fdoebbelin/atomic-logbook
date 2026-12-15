@@ -52,6 +52,8 @@ copy_glob etc/sway/config.d /etc/sway/config.d/*.conf
 # Layer 3: user
 copy_glob home/.config/sway "$cfg/sway/config" "$cfg/sway/environment"
 copy_glob home/.config/sway/config.d "$cfg"/sway/config.d/*
+# Helper scripts called from the sway config (e.g. exec nu ~/.config/sway/scripts/…)
+copy_glob home/.config/sway/scripts "$cfg"/sway/scripts/*
 copy_glob home/.config/kanshi "$cfg/kanshi/config"
 copy_glob home/.config/noctalia "$cfg"/noctalia/*.json
 # Rio terminal: config, launcher, Thunar ("open terminal here") helper
@@ -70,7 +72,7 @@ copy_glob home/.local/share/flatpak/overrides \
 # Extra files in the user's sway dir (e.g. backups) are listed, not copied.
 if [[ -d "$cfg/sway" ]]; then
   find "$cfg/sway" -mindepth 1 -maxdepth 1 ! -name config ! -name config.d \
-    ! -name environment -printf '%f\n' | sort >"$tmp/sway-user-extra-entries.txt"
+    ! -name environment ! -name scripts -printf '%f\n' | sort >"$tmp/sway-user-extra-entries.txt"
   [[ -s "$tmp/sway-user-extra-entries.txt" ]] || rm -f "$tmp/sway-user-extra-entries.txt"
 fi
 
@@ -82,11 +84,24 @@ if [[ -x "$layered" ]]; then
   sed -E "s/^include '(.*)'$/\1/" "$gen" >"$tmp/sway-effective-includes.txt"
 fi
 
+# rpm_version <package...>: print the first installed package, or "not installed".
+rpm_version() {
+  local p
+  for p in "$@"; do
+    if rpm -q "$p" >/dev/null 2>&1; then
+      rpm -q "$p"
+      return
+    fi
+  done
+  echo 'not installed'
+}
+
 # Versions
 {
   printf 'sway: %s\n' "$(sway --version 2>/dev/null || echo 'not installed')"
-  printf 'kanshi: %s\n' "$(rpm -q kanshi 2>/dev/null || echo 'not installed')"
-  printf 'noctalia-shell: %s\n' "$(rpm -q noctalia-shell 2>/dev/null || echo 'not installed')"
+  printf 'kanshi: %s\n' "$(rpm_version kanshi)"
+  # The noctalia package name differs between images (noctalia-shell, noctalia-legacy).
+  printf 'noctalia: %s\n' "$(rpm_version noctalia-shell noctalia-legacy)"
 } >"$tmp/versions.txt"
 
 # Noctalia: redact secrets, then list deviations from the shipped defaults.

@@ -1,0 +1,33 @@
+# Logbuch: p8b75-v
+
+Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
+
+### 2026-12-15 – Befunde der Erfassung mit dem Nutzer geklärt
+
+- **Anlass:** Fragen aus der Erfassung (Eintrag darunter).
+- **Änderung:** nur Dokumentation und Repository, am Rechner nichts:
+  - **Rolle:** Dozentendesktop. Von Interesse ist vor allem der Anschluss des dritten Monitors. Dazu lesend ausgewertet: `systemctl status displaylink-driver.service`, `lsusb -t`, `lsusb -v`, `modinfo evdi`, `rpm -qi displaylink`, `journalctl -b`. Ergebnis im Steckbrief unter „Dritter Monitor über DisplayLink“.
+  - **`wezterm`:** wird nicht mehr gebraucht und soll entfernt werden (Befund 1). Der Befehl liegt beim Nutzer, Eintrag folgt.
+  - **Image-Update:** hängt noch, Ursache offen (Befund 2).
+  - **Erste SSD (`sda`):** enthält das System, mit dem der Rechner übergeben wird. Die zweite SSD (`sdb`, Fedora Sway Atomic) baut der Nutzer bei der Rückgabe aus.
+  - **Sammelskript (Befund 6) behoben:** `scripts/collect-desktop-config.sh` erkennt jetzt auch das Paket `noctalia-legacy` (`versions.txt`, Zeile `noctalia:` statt `noctalia-shell:`) und kopiert `~/.config/sway/scripts/`. Danach neu gesammelt, `collabora-start.nu` liegt jetzt in `config/desktop/p8b75-v/`.
+- **Ergebnis:** `versions.txt` zeigt `noctalia-legacy-4.7.7-3.fc44.x86_64`; `sway-user-extra-entries.txt` entfällt, weil `scripts` jetzt mitkopiert wird.
+- **Rückweg:** `git revert` des Commits.
+- **Image-Stand:** `localhost/noctarow-displaylink:44`, Version 44.20260908.0, `LayeredPackages: wezterm`
+
+### 2026-12-15 – Erfassung
+
+- **Anlass:** Rechner ins Repository aufgenommen. Der Agent lief direkt auf diesem Rechner und hat die lesenden Befehle selbst ausgeführt.
+- **Änderung:** keine am Rechner, nur Bestandsaufnahme:
+  `hostnamectl`, `rpm-ostree status -v`, `rpm-ostree kargs`, `lspci`, `lsusb`, `lsblk`, `lscpu`, `free`, `mokutil --sb-state`, `flatpak list --app`, `toolbox list`, `podman images`, `brew bundle dump`, `swaymsg -t get_outputs`, `rpm -qi wezterm`, `systemctl list-timers`.
+  Danach `scripts/collect-desktop-config.sh` → `config/desktop/p8b75-v/`; Flatpak-Liste und Brewfile nach `config/`.
+- **Ergebnis:** Steckbrief angelegt. Befunde:
+  1. **Gelayertes Paket `wezterm`** (Nightly aus Copr, seit 2026-10-06), Grund _unbestätigt_. Widerspricht der Reihenfolge in AGENTS.md, Abschnitt 5, solange keine Begründung vorliegt.
+  2. **Image seit 2026-09-08 nicht aktualisiert**, Name `localhost/noctarow-displaylink:44`. Kein Update-Timer für Image oder Flatpaks.
+  3. **Rollback-Deployment** ist dasselbe Image ohne `wezterm`, kein Fedora-Standard-Image als Rückweg.
+  4. **Bazaar doppelt** installiert (System und Benutzer).
+  5. **`agy`** liegt noch in `~/.local/bin/` (auf dem Yoga entfernt), `zoxide` doppelt (0.10.0 in `~/.local/bin/` und über Homebrew).
+  6. **Sammelskript:** `versions.txt` meldet Noctalia als „nicht installiert“, weil das Paket hier `noctalia-legacy` heißt; `~/.config/sway/scripts/` wird nicht mitkopiert.
+  7. **kanshi** installiert, aber ohne Konfiguration; die Monitoranordnung steht fest in `~/.config/sway/config.d/outputs.conf`.
+- **Rückweg:** entfällt.
+- **Image-Stand:** `localhost/noctarow-displaylink:44`, Version 44.20260908.0, `LayeredPackages: wezterm`

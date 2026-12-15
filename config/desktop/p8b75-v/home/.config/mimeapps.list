@@ -1,0 +1,7 @@
+[Default Applications]
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+video/quicktime=com.google.Chrome.desktop
+
+[Added Associations]
+video/quicktime=com.google.Chrome.desktop;
+application/vnd.oasis.opendocument.spreadsheet=org.onlyoffice.desktopeditors.desktop;
