@@ -4,7 +4,7 @@
 |---|---|
 | Stand | 2026-12-16 10:05 |
 | Von Rechner | `lenovo-yoga-920-13ikb` |
-| Branch | `main`, lokal ein Commit vor `origin/main` (nicht gepusht) |
+| Branch | `main` = `origin/main` (alles gepusht) |
 | Uncommittet | nichts |
 
 ## Ziel
@@ -12,7 +12,7 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen
 
 ## Erledigt in dieser Session
 - Yoga: zweiter Monitor (ASUS MX299, 2560×1080) über dem Laptop eingerichtet, kanshi-Profil `schreibtisch` in `~/.config/kanshi/config` und `config/desktop/lenovo-yoga-920-13ikb/home/.config/kanshi/config`. Ursache der schwarzen Noctalia-Menüs war die Überlappung beider Ausgaben auf `0,0`; behoben, vom Nutzer bestätigt. Details im Logbuch vom 2026-12-16.
-- Commit lokal, Push steht aus (nur auf Auftrag).
+- Commit `191efc7` gepusht.
 
 Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:HANDOFF.md`.
 
