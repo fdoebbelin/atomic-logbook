@@ -2,10 +2,24 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-16 – `outputs.conf` entfernt, Noctalia-Menüs auf dem richtigen Monitor
+
+- **Anlass:** `~/.config/sway/config.d/outputs.conf` setzte Positionen für `DP-1` und `eDP-1` zusätzlich zu kanshi und hat die Überlappung im Eintrag darunter mitverursacht. Außerdem öffneten sich alle Noctalia-Menüs auf `eDP-1`, auch beim Klick in die Statusleiste auf dem ASUS.
+- **Änderung:**
+  - Datei aus `config.d` verschoben (vom Agenten ausgeführt), danach `swaymsg reload`:
+    ```nu
+    mv ~/.config/sway/config.d/outputs.conf ~/.config/sway/outputs.conf.bak-2026-12-16
+    ```
+    Die Skalierung 1.5 für `eDP-1` steht weiterhin in `/etc/sway/config.d/70-output.conf`, die Positionen setzt nur noch kanshi.
+  - Noctalia neu gestartet (vom Nutzer ausgeführt): `pkill -x qs; swaymsg exec 'qs -p /etc/xdg/quickshell/noctalia-shell/shell.qml'`. Der laufende Prozess stammte vom Login, 15 s vor dem Einstecken des Monitors. Noctalia legt Menüs pro Bildschirm an und weicht auf einen anderen Bildschirm aus, wenn für den geklickten keins registriert ist (`PanelService.getPanel`). Vermutlich wurden die Menüs für `DP-1` während der Überlappung nicht angelegt; aus dem Journal nicht belegbar.
+- **Ergebnis:** Nach dem Reload wendet kanshi `schreibtisch` an, Layout unverändert (`DP-1` `0,0`, `eDP-1` `640,1080`). Nach dem Neustart von Noctalia öffnen sich die Menüs auf dem Monitor, auf dem geklickt wurde (vom Nutzer bestätigt). Erkenntnis: Bleiben Noctalia-Menüs nach einer Monitoränderung auf dem falschen Bildschirm, Noctalia neu starten.
+- **Rückweg:** `mv ~/.config/sway/outputs.conf.bak-2026-12-16 ~/.config/sway/config.d/outputs.conf; swaymsg reload`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-16 – Zweiter Monitor über dem Laptop (kanshi-Profil `schreibtisch`)
 
 - **Anlass:** Externer Monitor ASUS MX299 (2560×1080, über USB-C als `DP-1`) angeschlossen, physisch über dem Laptop. Die Anzeige soll erweitert werden. Gleichzeitig öffneten alle Noctalia-Menüs nur eine schwarze Fläche.
-- **Befund:** `swaymsg -t get_outputs` zeigte beide Ausgaben auf Position `0,0`, sie überlappten sich. kanshi hatte kein Profil für die Kombination `eDP-1` + MX299 (`dock` verlangt `eDP-1` aus, `mobil` nur `eDP-1`), also galt kein Profil. `~/.config/sway/config.d/outputs.conf` enthält zwar schon passende Positionen, wirkt aber nur beim Laden der Sway-Konfiguration. Vermutete Ursache der schwarzen Menüs: die Überlappung.
+- **Befund:** `swaymsg -t get_outputs` zeigte beide Ausgaben auf Position `0,0`, sie überlappten sich. Ablauf laut Journal: Beim Start wendet kanshi `mobil` an und setzt `eDP-1` auf `0,0`. Beim Einstecken des Monitors passt `dock` (das Profil nennt `eDP-1` und `DP-1`, `disable` gilt trotzdem als Treffer), scheitert aber mit `output 'DP-1' doesn't support mode '2560x1440…'`. Danach setzt kanshi nichts mehr, und Sway übernimmt für `DP-1` die Position `0,0` aus `~/.config/sway/config.d/outputs.conf`. So kommt die Überlappung zustande. Vermutete Ursache der schwarzen Menüs: die Überlappung.
 - **Änderung:** Neues Profil in `~/.config/kanshi/config` (vom Agenten eingetragen), danach `kanshictl reload`:
   ```
   profile schreibtisch {
