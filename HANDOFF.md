@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-16 10:20 |
+| Stand | 2026-12-16 10:25 |
 | Von Rechner | `lenovo-yoga-920-13ikb` |
 | Branch | `main` = `origin/main` (alles gepusht) |
 | Uncommittet | nichts |
@@ -14,6 +14,7 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen
 - Yoga: zweiter Monitor (ASUS MX299, 2560×1080) über dem Laptop eingerichtet, kanshi-Profil `schreibtisch` in `~/.config/kanshi/config` und `config/desktop/lenovo-yoga-920-13ikb/home/.config/kanshi/config`. Ursache der schwarzen Noctalia-Menüs war die Überlappung beider Ausgaben auf `0,0`; behoben, vom Nutzer bestätigt. Details im Logbuch vom 2026-12-16.
 - Commit `191efc7` gepusht.
 - Yoga: `~/.config/sway/config.d/outputs.conf` entfernt (Sicherung `~/.config/sway/outputs.conf.bak-2026-12-16`), Positionen nur noch über kanshi. Noctalia neu gestartet, Menüs öffnen sich jetzt auf dem richtigen Monitor. Logbuch-Befund zum kanshi-Profil `dock` anhand des Journals korrigiert.
+- Yoga: kanshi-Profil `dock` gelöscht (Monitor gibt es nicht mehr), Sicherung `~/.config/kanshi/config.bak-2026-12-16`.
 
 Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:HANDOFF.md`.
 
@@ -23,7 +24,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
 
 Weitere offene Punkte:
-- Yoga, kanshi-Profil `dock` (eDP-1 aus, `DP-1` 2560×1440): greift bei jedem Monitor an `DP-1`, also praktisch bei jedem fremden Monitor oder Beamer über USB-C; scheitert, wenn der Monitor 2560×1440 nicht kann. Nutzer fragen, ob es den Dock-Monitor noch gibt; dann an dessen Beschreibung binden, sonst löschen. Das Profil `beamer` (`HDMI-A-1`) greift am Yoga wohl nie, er hat kein HDMI.
+- Yoga, kanshi-Profil `beamer` erwartet `HDMI-A-1`; der Yoga hat kein HDMI, Beamer kommen über USB-C als `DP-1`. Beim nächsten Beamer-Einsatz Beschreibung mit `swaymsg -t get_outputs` lesen und Profil anpassen.
 - VivoBook: kanshi wird doppelt gestartet.
 - `noctarow`-Images lassen sich zurzeit nicht neu bauen (Terra ohne `noctalia-legacy`). Wenn wieder Updates nötig sind: v4-Paket anders beschaffen (z. B. RPM aus dem alten Image oder eigener Build von `noctalia-legacy`/`noctalia-qs`) oder die Entscheidung für v4 neu prüfen.
 - `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.

@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-16 – kanshi-Profil `dock` gelöscht
+
+- **Anlass:** `dock` (eDP-1 aus, `DP-1` mit 2560×1440) griff bei jedem Monitor an `DP-1`, also praktisch bei jedem fremden Monitor oder Beamer über USB-C, und scheiterte, wenn dieser 2560×1440 nicht kann (so heute mit dem ASUS MX299). Den zugehörigen Monitor gibt es laut Nutzer nicht mehr.
+- **Änderung:** Block `profile dock` aus `~/.config/kanshi/config` gelöscht (vom Agenten ausgeführt, Sicherung `~/.config/kanshi/config.bak-2026-12-16`), danach `kanshictl reload`.
+- **Ergebnis:** kanshi wendet weiterhin `schreibtisch` an. Profile jetzt: `mobil`, `beamer`, `schreibtisch`. Ein unbekannter Monitor passt zu keinem Profil; dann setzt kanshi nichts und Sway stellt ihn rechts neben das Laptop-Display, ohne Überlappung (aus dem Verhalten von Sway abgeleitet, am Yoga _unbestätigt_).
+- **Rückweg:** `mv ~/.config/kanshi/config.bak-2026-12-16 ~/.config/kanshi/config; kanshictl reload`
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-16 – `outputs.conf` entfernt, Noctalia-Menüs auf dem richtigen Monitor
 
 - **Anlass:** `~/.config/sway/config.d/outputs.conf` setzte Positionen für `DP-1` und `eDP-1` zusätzlich zu kanshi und hat die Überlappung im Eintrag darunter mitverursacht. Außerdem öffneten sich alle Noctalia-Menüs auf `eDP-1`, auch beim Klick in die Statusleiste auf dem ASUS.
