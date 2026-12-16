@@ -101,7 +101,7 @@ Sway 1.11 mit Noctalia 4.7.7 als Panel und Shell, Monitorprofile über kanshi 1.
 |---|---|
 | `/etc/sway/config.d/` | `50-keyboard.conf` (Tastatur, Touchpad), `70-output.conf` (eDP-1, kanshi-Start) |
 | `~/.config/sway/` | `config` (bindet `/etc/sway/config` ein), `config.d/50-obsidian-floating.conf`, `config.d/60-terminal.conf` (Rio), `config.d/outputs.conf` |
-| `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `dock` |
+| `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `schreibtisch` (ASUS MX299 über dem Laptop), `dock` |
 | Noctalia | Abweichungen vom Standard in `noctalia-settings-vs-default.txt` |
 | Flatpak-Overrides | `~/.local/share/flatpak/overrides/md.obsidian.Obsidian` (`sockets=wayland`, derzeit wirkungslos) |
 | `~/.config/mimeapps.list` | Markdown öffnet Obsidian |

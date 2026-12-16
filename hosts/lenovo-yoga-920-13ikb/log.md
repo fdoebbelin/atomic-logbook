@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-16 – Zweiter Monitor über dem Laptop (kanshi-Profil `schreibtisch`)
+
+- **Anlass:** Externer Monitor ASUS MX299 (2560×1080, über USB-C als `DP-1`) angeschlossen, physisch über dem Laptop. Die Anzeige soll erweitert werden. Gleichzeitig öffneten alle Noctalia-Menüs nur eine schwarze Fläche.
+- **Befund:** `swaymsg -t get_outputs` zeigte beide Ausgaben auf Position `0,0`, sie überlappten sich. kanshi hatte kein Profil für die Kombination `eDP-1` + MX299 (`dock` verlangt `eDP-1` aus, `mobil` nur `eDP-1`), also galt kein Profil. `~/.config/sway/config.d/outputs.conf` enthält zwar schon passende Positionen, wirkt aber nur beim Laden der Sway-Konfiguration. Vermutete Ursache der schwarzen Menüs: die Überlappung.
+- **Änderung:** Neues Profil in `~/.config/kanshi/config` (vom Agenten eingetragen), danach `kanshictl reload`:
+  ```
+  profile schreibtisch {
+      output "Ancor Communications Inc ASUS MX299 *" enable mode 2560x1080 position 0,0 scale 1
+      output eDP-1 enable position 640,1080 scale 1.5
+  }
+  ```
+  Der Monitor wird über die Beschreibung mit Platzhalter erkannt (unabhängig vom Anschlussnamen; die Seriennummer steht so nicht in der Datei). `eDP-1` ist logisch 1280 px breit und sitzt mittig darunter: (2560 − 1280) / 2 = 640.
+- **Ergebnis:** `DP-1` auf `0,0` (2560×1080, Skalierung 1), `eDP-1` auf `640,1080` (logisch 1280×720, Skalierung 1.5), keine Überlappung. Die Noctalia-Menüs zeigen danach wieder Inhalt (vom Nutzer bestätigt). Damit ist die Überlappung als Ursache der schwarzen Menüs belegt.
+- **Rückweg:** Block `profile schreibtisch` aus `~/.config/kanshi/config` löschen, dann `kanshictl reload`.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-14 – Homebrew-Programme in der Toolbox `codekasten` verfügbar
 
 - **Anlass:** `zoxide` fehlte in der Toolbox. Ursache: Toolbx bindet nur `/var/home/<user>` ein, nicht `/var/home/linuxbrew`. Der PATH aus dem Home verweist trotzdem dorthin. Der direkte Aufruf über `/run/host/…` scheitert ebenfalls, weil die Programme ihren Lader unter `/home/linuxbrew/.linuxbrew/lib/ld.so` erwarten. Betroffen sind alle Homebrew-Programme, auch `hx` (`$EDITOR`) und `yazi`.

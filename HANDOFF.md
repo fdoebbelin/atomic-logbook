@@ -2,25 +2,19 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-15 10:15 |
-| Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` (zweiter Dozentenrechner) |
-| Branch | `main` @ `3fddd17` (= `origin/main`) |
-| Uncommittet | nur diese Datei, bis sie committet und gepusht ist |
+| Stand | 2026-12-16 10:05 |
+| Von Rechner | `lenovo-yoga-920-13ikb` |
+| Branch | `main`, lokal ein Commit vor `origin/main` (nicht gepusht) |
+| Uncommittet | nichts |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
 
 ## Erledigt in dieser Session
-- VivoBook erfasst: `hosts/vivobook-asuslaptop-x515ja-r565ja/README.md` und `log.md`, `config/flatpak/…list`, `config/brew/…Brewfile`, `config/desktop/vivobook-asuslaptop-x515ja-r565ja/`, Zeile in `README.md` und `README.de.md`.
-- Rolle geklärt: zweiter Dozentenrechner, bereitet Lehrprojekte vor, die über GitHub-Projekte anderswo nutzbar werden sollen.
-- Gelayerte Pakete `qemu-kvm` und `edk2-ovmf` bleiben. Nachbau und Begründung in `docs/runbooks/windows-vm.md`, Skript `scripts/start-winpe.sh`.
-- Container dokumentiert in `config/distrobox/README.md` (`kistenschieber`, `tauri-dev`, `rio-build`); neu `scripts/create-tauri-dev.sh`.
-- `scripts/collect-desktop-config.sh` schwärzt jetzt Monitor-Seriennummern in kanshi- und Sway-Dateien (`<serial>`).
-- `shellcheck` 0.12.0 auf dem VivoBook über Homebrew installiert.
-- Toolbx-Block (Rust je Container, Prompt) in `config/nushell/home/.config/nushell/env.nu` übernommen.
-- `~/.local/bin/start-winpe` auf dem VivoBook durch `scripts/start-winpe.sh` ersetzt (Aufruf jetzt mit Argumenten).
-- Image-Update des VivoBooks versucht: `noctarow build` scheitert, weil Terra `noctalia-legacy` nicht mehr führt. Nutzer bleibt bei Noctalia v4, Image bleibt auf 44.20260825.0.
-- Alle Commits gepusht.
+- Yoga: zweiter Monitor (ASUS MX299, 2560×1080) über dem Laptop eingerichtet, kanshi-Profil `schreibtisch` in `~/.config/kanshi/config` und `config/desktop/lenovo-yoga-920-13ikb/home/.config/kanshi/config`. Ursache der schwarzen Noctalia-Menüs war die Überlappung beider Ausgaben auf `0,0`; behoben, vom Nutzer bestätigt. Details im Logbuch vom 2026-12-16.
+- Commit lokal, Push steht aus (nur auf Auftrag).
+
+Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:HANDOFF.md`.
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
@@ -28,6 +22,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
 
 Weitere offene Punkte:
+- Yoga: `~/.config/sway/config.d/outputs.conf` setzt Positionen für `DP-1`/`eDP-1` doppelt zu kanshi; prüfen, ob die Datei weg kann (kanshi soll allein entscheiden).
 - VivoBook: kanshi wird doppelt gestartet.
 - `noctarow`-Images lassen sich zurzeit nicht neu bauen (Terra ohne `noctalia-legacy`). Wenn wieder Updates nötig sind: v4-Paket anders beschaffen (z. B. RPM aus dem alten Image oder eigener Build von `noctalia-legacy`/`noctalia-qs`) oder die Entscheidung für v4 neu prüfen.
 - `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.
@@ -50,6 +45,7 @@ Weitere offene Punkte:
 - Ältere Entscheidungen und Grundsatzfragen: `git show ed2802b:HANDOFF.md` und `git show efe1b01:HANDOFF.md`.
 
 ## Sackgassen und Erkenntnisse
+- Schwarze Noctalia-Menüs: zuerst `swaymsg -t get_outputs` auf überlappende Ausgaben prüfen. kanshi wendet nur Profile an, deren Ausgabenmenge genau passt; sonst bleibt alles, wie es ist.
 - `toolbox run` startet die Login-Shell Nushell und scheitert ohne TTY („STDIN is not a TTY“). Für Abfragen im Container `podman start <name>` und `podman exec --user <user> -e HOME=/home/<user> <name> bash -c '…'`.
 - `swaymsg` braucht ohne Terminal-Umgebung `SWAYSOCK=/run/user/<uid>/sway-ipc.*.sock` und `-p` für lesbare Ausgabe.
 - `lscpu` gibt auf deutschem System „Modellname“ aus; `LC_ALL=C` setzen.
