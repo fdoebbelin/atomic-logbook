@@ -12,7 +12,7 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen
 
 ## Erledigt in dieser Session
 - `p8b75-v`: Image `localhost/noctarow-displaylink:45` (Fedora 45, Noctalia 5) gebaut, der Wechsel ist erfolgt. DisplayLink-Monitor blieb nach dem Aufwecken dunkel, gelöst mit `displays-on.sh`. Details im Logbuch vom 2026-12-21.
-- NoctaRow: Branch `fedora-45` durchgesehen, `oo7-daemon` im `Containerfile` eingeschaltet, Terra-Reste und `--noctalia-ref` entfernt, in `main` integriert und gepusht (`a6b643a`).
+- NoctaRow: Branch `fedora-45` durchgesehen, `oo7-daemon` im `Containerfile` eingeschaltet, Terra-Reste und `--noctalia-ref` entfernt, in `main` integriert und gepusht (`a6b643a`). README und Doku auf Fedora 45 und Noctalia 5 nachgezogen (`361fda8`).
 - `p8b75-v`: geprüft, in `~/.config/gh/hosts.yml` steht kein Token mehr.
 
 Vorige Session (Yoga):
@@ -38,7 +38,7 @@ Weitere offene Punkte:
 - `p8b75-v`: vor der Rückgabe Ende Dezember 2026 die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 ## Notiz für NoctaRow (Projekt `~/Projekte/NoctaRow`)
-Stand 2026-12-21: `fedora-45` ist per Fast-Forward in `main` integriert, beide stehen auf `a6b643a` und sind gepusht. `main` baut damit Fedora 45 mit Noctalia 5. Letzter Stand mit Fedora 44 und Noctalia 4: `936b1e9`.
+Stand 2026-12-21: `fedora-45` ist per Fast-Forward in `main` integriert (`a6b643a`), danach kam auf `main` die Doku dazu (`361fda8`); alles gepusht. `main` baut damit Fedora 45 mit Noctalia 5. Letzter Stand mit Fedora 44 und Noctalia 4: `936b1e9`.
 
 **Fertig und auf `p8b75-v` im Betrieb**
 - `Containerfile`: `ARG FEDORA_MAJOR=45`, Noctalia 5 (`noctalia`) aus den Fedora-Updates statt `noctalia-legacy` aus Terra, QML-Kopie nach `/usr/share/noctarow/noctalia-shell` entfällt, Guards auf v5 angepasst.
@@ -54,10 +54,9 @@ Stand 2026-12-21: `fedora-45` ist per Fast-Forward in `main` integriert, beide s
 **Noch zu tun**
 1. Entscheiden, ob Yoga und VivoBook auf Noctalia 5 wechseln. Sie laufen noch mit Noctalia 4 auf Fedora 44; ein Neubau aus `main` bringt ihnen Noctalia 5. Vorher je eine `noctalia.toml` in `hosts/yoga920/` und `hosts/asus-x515ja/` anlegen, sonst sind Sperre und Bildschirm-aus bei Inaktivität ausgeschaltet.
 2. `:45`-Images neu bauen (Basis, danach DisplayLink), damit `oo7-daemon` eingeschaltet ist. Das DisplayLink-Image wurde nach den letzten Commits nicht neu gebaut.
-3. README: Kopf („Fedora Sway Atomic 44“, „`noctalia-legacy` kommt per `dnf`“) und Aufgabenliste (Terra oder `noctalia-qs`, v4 oder v5) sind überholt.
-4. Doku nachziehen: `docs/README.md`, `docs/03` und `docs/04` (Tags), `docs/07`, `docs/15`, `docs/23` (`evdi` 1.15.1, Schlüsselimport, Aufweckfehler von Sway 1.12), `docs/24` Abschnitt 6 (v5 ist nicht mehr Beta). `docs/16` beschreibt nur v4 und braucht einen Hinweis darauf.
-5. **VPN:** Die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC fehlen gegenüber dem Image `:44`. Prüfen, ob ein Rechner sie braucht.
-6. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
+3. Doku-Reste: `docs/06` nennt im Umschaltbefehl `:44` und prüft mit `pgrep -a qs` (passt nur zu Noctalia 4, beim Wechsel des Yoga ändern). `docs/10`, `docs/13` und `docs/19` bis `docs/22` enthalten noch einzelne Verweise auf 44.
+4. **VPN:** Die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC fehlen gegenüber dem Image `:44`. Prüfen, ob ein Rechner sie braucht.
+5. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
 
 **Push:** Auf `p8b75-v` ist in `gh` das persönliche Konto aktiv; es darf NoctaRow nur lesen (Fehler 403). Vor dem Push mit `gh auth switch` auf das Konto wechseln, dem das Repo gehört, danach zurück. Dauerhafte Alternative: dem persönlichen Konto im Repo Schreibrecht geben.
 
