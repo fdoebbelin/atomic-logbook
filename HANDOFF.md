@@ -4,14 +4,16 @@
 |---|---|
 | Stand | 2026-12-21, nach dem Wechsel auf Fedora 45 |
 | Von Rechner | `p8b75-v` |
-| Branch | `main` = `origin/main` (alles gepusht) |
-| Uncommittet | hier nichts; im Projekt NoctaRow der lokale Branch `fedora-45` (nur auf `p8b75-v`) |
+| Branch | `main`, diese Übergabe ist lokal committet, aber noch nicht gepusht |
+| Uncommittet | nichts; NoctaRow-Branch `fedora-45` ist gepusht |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
 
 ## Erledigt in dieser Session
 - `p8b75-v`: Image `localhost/noctarow-displaylink:45` (Fedora 45, Noctalia 5) gebaut, der Wechsel ist erfolgt. DisplayLink-Monitor blieb nach dem Aufwecken dunkel, gelöst mit `displays-on.sh`. Details im Logbuch vom 2026-12-21.
+- NoctaRow: Branch `fedora-45` durchgesehen, `oo7-daemon` im `Containerfile` eingeschaltet, Terra-Reste und `--noctalia-ref` entfernt, gepusht (`a6b643a`).
+- `p8b75-v`: geprüft, in `~/.config/gh/hosts.yml` steht kein Token mehr.
 
 Vorige Session (Yoga):
 - Yoga: zweiter Monitor (ASUS MX299, 2560×1080) über dem Laptop eingerichtet, kanshi-Profil `schreibtisch` in `~/.config/kanshi/config` und `config/desktop/lenovo-yoga-920-13ikb/home/.config/kanshi/config`. Ursache der schwarzen Noctalia-Menüs war die Überlappung beider Ausgaben auf `0,0`; behoben, vom Nutzer bestätigt. Details im Logbuch vom 2026-12-16.
@@ -23,7 +25,7 @@ Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:H
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
-- **`p8b75-v`:** Konfiguration abgeschlossen, Schlüsselbund läuft. Einmal prüfen, dass in `~/.config/gh/hosts.yml` kein `access_token` mehr steht (sonst `gh` neu anmelden, siehe Logbuch vom 2026-12-21).
+- **`p8b75-v`:** Konfiguration abgeschlossen, Schlüsselbund läuft, kein Token mehr in `~/.config/gh/hosts.yml`. Offen ist nur der Ausbau der SSD vor der Rückgabe (siehe unten).
 - **NoctaRow abschließen:** siehe Abschnitt „Notiz für NoctaRow“.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf im Erfassungseintrag von `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
@@ -36,7 +38,7 @@ Weitere offene Punkte:
 - `p8b75-v`: vor der Rückgabe Ende Dezember 2026 die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 ## Notiz für NoctaRow (Projekt `~/Projekte/NoctaRow`)
-Stand 2026-12-21, liegt nur auf `p8b75-v`: lokaler Branch `fedora-45`, abgezweigt von `936b1e9`, nichts committet oder gepusht. `main` ist unverändert (Fedora 44, Noctalia 4).
+Stand 2026-12-21: Branch `fedora-45`, abgezweigt von `936b1e9`, vier Commits bis `a6b643a`, gepusht. `main` ist unverändert (Fedora 44, Noctalia 4).
 
 **Fertig und auf `p8b75-v` im Betrieb**
 - `Containerfile`: `ARG FEDORA_MAJOR=45`, Noctalia 5 (`noctalia`) aus den Fedora-Updates statt `noctalia-legacy` aus Terra, QML-Kopie nach `/usr/share/noctarow/noctalia-shell` entfällt, Guards auf v5 angepasst.
@@ -45,16 +47,19 @@ Stand 2026-12-21, liegt nur auf `p8b75-v`: lokaler Branch `fedora-45`, abgezweig
 - `scripts/noctarow.nu`: Standard-Tag 45; `apply-host` kopiert auch `noctalia.toml` und `*.sh`.
 - `hosts/dozenten-pc/`: `noctalia.toml`, `displays-on.sh`, README.
 
+**Fertig im Branch, noch nicht im laufenden Image**
+- `Containerfile`: `systemctl --global enable oo7-daemon.service`, weil Fedora 45 `gnome-keyring` durch `oo7-daemon` ersetzt, ihn aber nicht einschaltet. In einem Test-Build des Basis-Images geprüft (`enabled`). Die vorhandenen `:45`-Images enthalten das noch nicht; auf `p8b75-v` ist der Dienst von Hand eingeschaltet.
+- `terra.repo`, `terra.repo.bak`, `--noctalia-ref` und `NOCTALIA_REF` entfernt, README-Tabelle und die Warnung zu `--tag` in `docs/03` angepasst.
+
 **Noch zu tun**
-1. `git diff` durchsehen, auf `fedora-45` committen und pushen.
-2. Entscheiden, ob `fedora-45` nach `main` kommt. Yoga und VivoBook laufen noch mit Noctalia 4 auf Fedora 44; ein Neubau aus `fedora-45` bringt ihnen Noctalia 5. Deren `hosts/yoga920/` und `hosts/asus-x515ja/` haben noch keine `noctalia.toml`.
-3. `terra.repo` löschen (wird nicht mehr kopiert) und den Eintrag in der README-Tabelle entfernen.
-4. `--noctalia-ref` und `NOCTALIA_REF` aus `scripts/noctarow.nu` entfernen, ohne Wirkung.
-5. README: Kopf („Fedora Sway Atomic 44“, „`noctalia-legacy` kommt per `dnf`“) und Aufgabenliste (Terra oder `noctalia-qs`, v4 oder v5, fehlendes `ARG`) sind überholt.
-6. Doku nachziehen: `docs/README.md`, `docs/03`, `docs/04` (Tags), `docs/07`, `docs/15`, `docs/23` (`evdi` 1.15.1, Schlüsselimport, Aufweckfehler von Sway 1.12), `docs/24` Abschnitt 6 (v5 ist nicht mehr Beta). `docs/16` beschreibt nur v4 und braucht einen Hinweis darauf.
-7. **Schlüsselbund:** Fedora 45 ersetzt `gnome-keyring` durch `oo7-daemon`, der Dienst ist im Image aber nicht eingeschaltet. Auf `p8b75-v` läuft er nach dem Einschalten und hat den alten Schlüsselbund übernommen. Im `Containerfile` ergänzen: `systemctl --global enable oo7-daemon.service`.
-8. **VPN:** Die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC fehlen gegenüber dem Image `:44`. Prüfen, ob ein Rechner sie braucht.
-9. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: zwei Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
+1. Entscheiden, ob `fedora-45` nach `main` kommt. Yoga und VivoBook laufen noch mit Noctalia 4 auf Fedora 44; ein Neubau aus `fedora-45` bringt ihnen Noctalia 5. Deren `hosts/yoga920/` und `hosts/asus-x515ja/` haben noch keine `noctalia.toml`.
+2. `:45`-Images neu bauen (Basis, danach DisplayLink), damit `oo7-daemon` eingeschaltet ist. Das DisplayLink-Image wurde nach den letzten Commits nicht neu gebaut.
+3. README: Kopf („Fedora Sway Atomic 44“, „`noctalia-legacy` kommt per `dnf`“) und Aufgabenliste (Terra oder `noctalia-qs`, v4 oder v5) sind überholt.
+4. Doku nachziehen: `docs/README.md`, `docs/03` und `docs/04` (Tags), `docs/07`, `docs/15`, `docs/23` (`evdi` 1.15.1, Schlüsselimport, Aufweckfehler von Sway 1.12), `docs/24` Abschnitt 6 (v5 ist nicht mehr Beta). `docs/16` beschreibt nur v4 und braucht einen Hinweis darauf.
+5. **VPN:** Die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC fehlen gegenüber dem Image `:44`. Prüfen, ob ein Rechner sie braucht.
+6. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
+
+**Push:** Auf `p8b75-v` ist in `gh` das persönliche Konto aktiv; es darf NoctaRow nur lesen (Fehler 403). Vor dem Push mit `gh auth switch` auf das Konto wechseln, dem das Repo gehört, danach zurück. Dauerhafte Alternative: dem persönlichen Konto im Repo Schreibrecht geben.
 
 ## Kandidaten fürs eigene Image
 | Paket | Rechner | Grund |
