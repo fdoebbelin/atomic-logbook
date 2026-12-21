@@ -2,6 +2,15 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-21 – Schlüsselbund läuft unter Fedora 45 nicht (offen)
+
+- **Anlass:** `git push` scheiterte, `gh auth status` meldet „Bad credentials“. Die GitHub-Anmeldung liegt im Schlüsselbund, nicht in `~/.config/gh/hosts.yml`.
+- **Ursache:** Fedora 45 liefert statt `gnome-keyring` den Nachfolger `oo7-daemon`. PAM übergibt das Passwort bei der Anmeldung richtig, aber `oo7-daemon.service` ist nicht eingeschaltet (`disabled; preset: disabled`). Journal: „Timed out after 120s, no daemon connected“. Betroffen sind alle Programme, die den Schlüsselbund nutzen.
+- **Änderung:** noch keine. Vorschlag: `~/.local/share/keyrings/` sichern, `systemctl --user enable oo7-daemon.service`, ab- und wieder anmelden.
+- **Ergebnis:** offen. Der alte Schlüsselbund `login.keyring` ist vorhanden. Ob `oo7` ihn übernimmt, ist _unbestätigt_.
+- **Rückweg:** `systemctl --user disable oo7-daemon.service`, Sicherung zurückkopieren.
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
+
 ### 2026-12-21 – DisplayLink-Monitor bleibt nach dem Aufwecken dunkel
 
 - **Anlass:** Nach dem ersten Ruhezustand unter Fedora 45 blieb der rechte Monitor (`DVI-I-1`) aus. Unter Fedora 44 kam er nach dem Aufwachen von selbst zurück (Journal, vier Fälle).

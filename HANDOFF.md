@@ -4,7 +4,7 @@
 |---|---|
 | Stand | 2026-12-21, nach dem Wechsel auf Fedora 45 |
 | Von Rechner | `p8b75-v` |
-| Branch | `main` = `origin/main` (alles gepusht) |
+| Branch | `main`, Commits vom 2026-12-21 committet; Push siehe „Nächster Schritt“ |
 | Uncommittet | hier nichts; im Projekt NoctaRow der lokale Branch `fedora-45` (nur auf `p8b75-v`) |
 
 ## Ziel
@@ -23,7 +23,7 @@ Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:H
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
-- **`p8b75-v`:** Konfiguration abgeschlossen, keine Probleme bekannt.
+- **`p8b75-v`:** Schlüsselbund in Betrieb nehmen (`oo7-daemon.service` ist nicht eingeschaltet, siehe Logbuch vom 2026-12-21), danach `git push`. Solange er fehlt, scheitern `gh` und `git push`; mit `git status -sb` prüfen, ob noch Commits offen sind.
 - **NoctaRow abschließen:** siehe Abschnitt „Notiz für NoctaRow“.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf im Erfassungseintrag von `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
@@ -52,7 +52,9 @@ Stand 2026-12-21, liegt nur auf `p8b75-v`: lokaler Branch `fedora-45`, abgezweig
 4. `--noctalia-ref` und `NOCTALIA_REF` aus `scripts/noctarow.nu` entfernen, ohne Wirkung.
 5. README: Kopf („Fedora Sway Atomic 44“, „`noctalia-legacy` kommt per `dnf`“) und Aufgabenliste (Terra oder `noctalia-qs`, v4 oder v5, fehlendes `ARG`) sind überholt.
 6. Doku nachziehen: `docs/README.md`, `docs/03`, `docs/04` (Tags), `docs/07`, `docs/15`, `docs/23` (`evdi` 1.15.1, Schlüsselimport, Aufweckfehler von Sway 1.12), `docs/24` Abschnitt 6 (v5 ist nicht mehr Beta). `docs/16` beschreibt nur v4 und braucht einen Hinweis darauf.
-7. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: zwei Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
+7. **Schlüsselbund:** Fedora 45 ersetzt `gnome-keyring` durch `oo7-daemon`, der Dienst ist im Image aber nicht eingeschaltet. Bewährt sich die Lösung auf `p8b75-v`, im `Containerfile` ergänzen: `systemctl --global enable oo7-daemon.service`.
+8. **VPN:** Die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC fehlen gegenüber dem Image `:44`. Prüfen, ob ein Rechner sie braucht.
+9. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: zwei Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
 
 ## Kandidaten fürs eigene Image
 | Paket | Rechner | Grund |

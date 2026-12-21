@@ -143,4 +143,5 @@ Folgen:
 ## Offene Punkte
 
 - Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen. Beide SSDs haben dasselbe Modell und dieselbe Größe; unterscheiden lassen sie sich am eingerichteten Benutzer. Der Nutzer nimmt die SSD mit dem hier beschriebenen System mit.
+- Schlüsselbund (`oo7-daemon`) in Betrieb nehmen, siehe Logbuch vom 2026-12-21
 - Zweck der Toolbx-Container nachtragen
