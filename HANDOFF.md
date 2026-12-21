@@ -4,15 +4,15 @@
 |---|---|
 | Stand | 2026-12-21, nach dem Wechsel auf Fedora 45 |
 | Von Rechner | `p8b75-v` |
-| Branch | `main`, diese Übergabe ist lokal committet, aber noch nicht gepusht |
-| Uncommittet | nichts; NoctaRow-Branch `fedora-45` ist gepusht |
+| Branch | `main` = `origin/main` (alles gepusht) |
+| Uncommittet | nichts; NoctaRow ist ebenfalls gepusht (`main`) |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
 
 ## Erledigt in dieser Session
 - `p8b75-v`: Image `localhost/noctarow-displaylink:45` (Fedora 45, Noctalia 5) gebaut, der Wechsel ist erfolgt. DisplayLink-Monitor blieb nach dem Aufwecken dunkel, gelöst mit `displays-on.sh`. Details im Logbuch vom 2026-12-21.
-- NoctaRow: Branch `fedora-45` durchgesehen, `oo7-daemon` im `Containerfile` eingeschaltet, Terra-Reste und `--noctalia-ref` entfernt, gepusht (`a6b643a`).
+- NoctaRow: Branch `fedora-45` durchgesehen, `oo7-daemon` im `Containerfile` eingeschaltet, Terra-Reste und `--noctalia-ref` entfernt, in `main` integriert und gepusht (`a6b643a`).
 - `p8b75-v`: geprüft, in `~/.config/gh/hosts.yml` steht kein Token mehr.
 
 Vorige Session (Yoga):
@@ -38,7 +38,7 @@ Weitere offene Punkte:
 - `p8b75-v`: vor der Rückgabe Ende Dezember 2026 die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 ## Notiz für NoctaRow (Projekt `~/Projekte/NoctaRow`)
-Stand 2026-12-21: Branch `fedora-45`, abgezweigt von `936b1e9`, vier Commits bis `a6b643a`, gepusht. `main` ist unverändert (Fedora 44, Noctalia 4).
+Stand 2026-12-21: `fedora-45` ist per Fast-Forward in `main` integriert, beide stehen auf `a6b643a` und sind gepusht. `main` baut damit Fedora 45 mit Noctalia 5. Letzter Stand mit Fedora 44 und Noctalia 4: `936b1e9`.
 
 **Fertig und auf `p8b75-v` im Betrieb**
 - `Containerfile`: `ARG FEDORA_MAJOR=45`, Noctalia 5 (`noctalia`) aus den Fedora-Updates statt `noctalia-legacy` aus Terra, QML-Kopie nach `/usr/share/noctarow/noctalia-shell` entfällt, Guards auf v5 angepasst.
@@ -47,12 +47,12 @@ Stand 2026-12-21: Branch `fedora-45`, abgezweigt von `936b1e9`, vier Commits bis
 - `scripts/noctarow.nu`: Standard-Tag 45; `apply-host` kopiert auch `noctalia.toml` und `*.sh`.
 - `hosts/dozenten-pc/`: `noctalia.toml`, `displays-on.sh`, README.
 
-**Fertig im Branch, noch nicht im laufenden Image**
+**Fertig in `main`, noch nicht im laufenden Image**
 - `Containerfile`: `systemctl --global enable oo7-daemon.service`, weil Fedora 45 `gnome-keyring` durch `oo7-daemon` ersetzt, ihn aber nicht einschaltet. In einem Test-Build des Basis-Images geprüft (`enabled`). Die vorhandenen `:45`-Images enthalten das noch nicht; auf `p8b75-v` ist der Dienst von Hand eingeschaltet.
 - `terra.repo`, `terra.repo.bak`, `--noctalia-ref` und `NOCTALIA_REF` entfernt, README-Tabelle und die Warnung zu `--tag` in `docs/03` angepasst.
 
 **Noch zu tun**
-1. Entscheiden, ob `fedora-45` nach `main` kommt. Yoga und VivoBook laufen noch mit Noctalia 4 auf Fedora 44; ein Neubau aus `fedora-45` bringt ihnen Noctalia 5. Deren `hosts/yoga920/` und `hosts/asus-x515ja/` haben noch keine `noctalia.toml`.
+1. Entscheiden, ob Yoga und VivoBook auf Noctalia 5 wechseln. Sie laufen noch mit Noctalia 4 auf Fedora 44; ein Neubau aus `main` bringt ihnen Noctalia 5. Vorher je eine `noctalia.toml` in `hosts/yoga920/` und `hosts/asus-x515ja/` anlegen, sonst sind Sperre und Bildschirm-aus bei Inaktivität ausgeschaltet.
 2. `:45`-Images neu bauen (Basis, danach DisplayLink), damit `oo7-daemon` eingeschaltet ist. Das DisplayLink-Image wurde nach den letzten Commits nicht neu gebaut.
 3. README: Kopf („Fedora Sway Atomic 44“, „`noctalia-legacy` kommt per `dnf`“) und Aufgabenliste (Terra oder `noctalia-qs`, v4 oder v5) sind überholt.
 4. Doku nachziehen: `docs/README.md`, `docs/03` und `docs/04` (Tags), `docs/07`, `docs/15`, `docs/23` (`evdi` 1.15.1, Schlüsselimport, Aufweckfehler von Sway 1.12), `docs/24` Abschnitt 6 (v5 ist nicht mehr Beta). `docs/16` beschreibt nur v4 und braucht einen Hinweis darauf.
