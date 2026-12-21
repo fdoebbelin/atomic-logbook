@@ -2,15 +2,18 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-16 10:25 |
-| Von Rechner | `lenovo-yoga-920-13ikb` |
+| Stand | 2026-12-21, nach dem Wechsel auf Fedora 45 |
+| Von Rechner | `p8b75-v` |
 | Branch | `main` = `origin/main` (alles gepusht) |
-| Uncommittet | nichts |
+| Uncommittet | hier nichts; im Projekt NoctaRow der lokale Branch `fedora-45` (nur auf `p8b75-v`) |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
 
 ## Erledigt in dieser Session
+- `p8b75-v`: Image `localhost/noctarow-displaylink:45` (Fedora 45, Noctalia 5) gebaut, der Wechsel ist erfolgt. DisplayLink-Monitor blieb nach dem Aufwecken dunkel, gelöst mit `displays-on.sh`. Details im Logbuch vom 2026-12-21.
+
+Vorige Session (Yoga):
 - Yoga: zweiter Monitor (ASUS MX299, 2560×1080) über dem Laptop eingerichtet, kanshi-Profil `schreibtisch` in `~/.config/kanshi/config` und `config/desktop/lenovo-yoga-920-13ikb/home/.config/kanshi/config`. Ursache der schwarzen Noctalia-Menüs war die Überlappung beider Ausgaben auf `0,0`; behoben, vom Nutzer bestätigt. Details im Logbuch vom 2026-12-16.
 - Commit `191efc7` gepusht.
 - Yoga: `~/.config/sway/config.d/outputs.conf` entfernt (Sicherung `~/.config/sway/outputs.conf.bak-2026-12-16`), Positionen nur noch über kanshi. Noctalia neu gestartet, Menüs öffnen sich jetzt auf dem richtigen Monitor. Logbuch-Befund zum kanshi-Profil `dock` anhand des Journals korrigiert.
@@ -20,15 +23,36 @@ Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:H
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
+- **`p8b75-v`:** Konfiguration abgeschlossen, keine Probleme bekannt.
+- **NoctaRow abschließen:** siehe Abschnitt „Notiz für NoctaRow“.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf im Erfassungseintrag von `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
 
 Weitere offene Punkte:
 - Yoga, kanshi-Profil `beamer` erwartet `HDMI-A-1`; der Yoga hat kein HDMI, Beamer kommen über USB-C als `DP-1`. Beim nächsten Beamer-Einsatz Beschreibung mit `swaymsg -t get_outputs` lesen und Profil anpassen.
 - VivoBook: kanshi wird doppelt gestartet.
-- `noctarow`-Images lassen sich zurzeit nicht neu bauen (Terra ohne `noctalia-legacy`). Wenn wieder Updates nötig sind: v4-Paket anders beschaffen (z. B. RPM aus dem alten Image oder eigener Build von `noctalia-legacy`/`noctalia-qs`) oder die Entscheidung für v4 neu prüfen.
+- `noctarow`-Images mit Noctalia v4 (Yoga, VivoBook) lassen sich zurzeit nicht neu bauen (Terra ohne `noctalia-legacy`). Wenn wieder Updates nötig sind: v4-Paket anders beschaffen (z. B. RPM aus dem alten Image oder eigener Build von `noctalia-legacy`/`noctalia-qs`) oder die Entscheidung für v4 neu prüfen.
 - `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.
-- `p8b75-v`: bis zur Rückgabe Ende Dezember 2026 nichts Dringendes, SSD `sdb` vorher ausbauen.
+- `p8b75-v`: vor der Rückgabe Ende Dezember 2026 die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
+
+## Notiz für NoctaRow (Projekt `~/Projekte/NoctaRow`)
+Stand 2026-12-21, liegt nur auf `p8b75-v`: lokaler Branch `fedora-45`, abgezweigt von `936b1e9`, nichts committet oder gepusht. `main` ist unverändert (Fedora 44, Noctalia 4).
+
+**Fertig und auf `p8b75-v` im Betrieb**
+- `Containerfile`: `ARG FEDORA_MAJOR=45`, Noctalia 5 (`noctalia`) aus den Fedora-Updates statt `noctalia-legacy` aus Terra, QML-Kopie nach `/usr/share/noctarow/noctalia-shell` entfällt, Guards auf v5 angepasst.
+- `Containerfile.displaylink`: `evdi`-Version aus dem Paket abgeleitet, Copr-Schlüssel wird importiert.
+- `overlay/`: `95-noctalia.conf` startet `noctalia`, Kommentar in `90-swayidle.conf`.
+- `scripts/noctarow.nu`: Standard-Tag 45; `apply-host` kopiert auch `noctalia.toml` und `*.sh`.
+- `hosts/dozenten-pc/`: `noctalia.toml`, `displays-on.sh`, README.
+
+**Noch zu tun**
+1. `git diff` durchsehen, auf `fedora-45` committen und pushen.
+2. Entscheiden, ob `fedora-45` nach `main` kommt. Yoga und VivoBook laufen noch mit Noctalia 4 auf Fedora 44; ein Neubau aus `fedora-45` bringt ihnen Noctalia 5. Deren `hosts/yoga920/` und `hosts/asus-x515ja/` haben noch keine `noctalia.toml`.
+3. `terra.repo` löschen (wird nicht mehr kopiert) und den Eintrag in der README-Tabelle entfernen.
+4. `--noctalia-ref` und `NOCTALIA_REF` aus `scripts/noctarow.nu` entfernen, ohne Wirkung.
+5. README: Kopf („Fedora Sway Atomic 44“, „`noctalia-legacy` kommt per `dnf`“) und Aufgabenliste (Terra oder `noctalia-qs`, v4 oder v5, fehlendes `ARG`) sind überholt.
+6. Doku nachziehen: `docs/README.md`, `docs/03`, `docs/04` (Tags), `docs/07`, `docs/15`, `docs/23` (`evdi` 1.15.1, Schlüsselimport, Aufweckfehler von Sway 1.12), `docs/24` Abschnitt 6 (v5 ist nicht mehr Beta). `docs/16` beschreibt nur v4 und braucht einen Hinweis darauf.
+7. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: zwei Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
 
 ## Kandidaten fürs eigene Image
 | Paket | Rechner | Grund |
@@ -40,6 +64,7 @@ Weitere offene Punkte:
 ## Entscheidungen
 - `qemu-kvm` und `edk2-ovmf` bleiben auf dem VivoBook gelayert – die VM braucht ein rohes Blockgerät mit Root-Rechten (verworfen: GNOME Boxes als Flatpak; QEMU in Toolbx nicht ausprobiert).
 - Lehrprojekte bringen ihre Container-Definition selbst mit (z. B. `Containerfile` im Kistenschieber); `config/distrobox/README.md` verweist nur darauf. `tauri-dev` hat keine eigene Projektdefinition, deshalb das Skript hier.
+- `p8b75-v` wechselt auf Fedora 45 mit Noctalia 5 (Entscheidung des Nutzers vom 2026-12-21), weil 5.8.0 jetzt regulär in Fedora 45 liegt. Für Yoga und VivoBook gilt weiter der nächste Punkt, bis der Nutzer neu entscheidet.
 - Noctalia bleibt bei v4 (`noctalia-legacy`), Entscheidung des Nutzers vom 2026-12-15 (verworfen: Umstieg auf Noctalia 5, dort nur Beta/Nightly). Folge: Die `noctarow`-Images bleiben auf ihrem Stand, bis es wieder eine Bezugsquelle für v4 gibt; das VivoBook bleibt auf 44.20260825.0.
 - GitHub-Projekte werden als `github.com/<github-user>/<projekt>` genannt (Datenschutzregel: keine Benutzernamen).
 - Befehle für den Nutzer in nushell-Syntax (keine `&&`, keine Heredocs). `sudo` und Neustarts führt der Nutzer in einem eigenen Terminal aus.
@@ -47,6 +72,8 @@ Weitere offene Punkte:
 - Ältere Entscheidungen und Grundsatzfragen: `git show ed2802b:HANDOFF.md` und `git show efe1b01:HANDOFF.md`.
 
 ## Sackgassen und Erkenntnisse
+- Sway 1.12 mit DisplayLink: Nach Bildschirm-aus kommt der `evdi`-Ausgang erst beim zweiten `power on` zurück.
+- Ab Fedora 45 lehnt `rpm -i` Pakete mit unbekanntem Signaturschlüssel ab; Schlüssel vorher mit `rpm --import` laden.
 - Noctalia-Menüs auf dem falschen Monitor nach einer Monitoränderung: Noctalia neu starten.
 - Schwarze Noctalia-Menüs: zuerst `swaymsg -t get_outputs` auf überlappende Ausgaben prüfen. kanshi wendet das erste Profil an, dessen Ausgabenmenge genau passt (auch mit `disable`). Scheitert es, setzt kanshi nichts, und Sway nimmt seine eigenen Positionen.
 - `toolbox run` startet die Login-Shell Nushell und scheitert ohne TTY („STDIN is not a TTY“). Für Abfragen im Container `podman start <name>` und `podman exec --user <user> -e HOME=/home/<user> <name> bash -c '…'`.
