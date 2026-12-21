@@ -6,8 +6,8 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
 
 - **Anlass:** `git push` scheiterte, `gh auth status` meldet „Bad credentials“. Die GitHub-Anmeldung liegt im Schlüsselbund, nicht in `~/.config/gh/hosts.yml`.
 - **Ursache:** Fedora 45 liefert statt `gnome-keyring` den Nachfolger `oo7-daemon`. PAM übergibt das Passwort bei der Anmeldung richtig, aber `oo7-daemon.service` ist nicht eingeschaltet (`disabled; preset: disabled`). Journal: „Timed out after 120s, no daemon connected“. Betroffen sind alle Programme, die den Schlüsselbund nutzen.
-- **Änderung:** noch keine. Vorschlag: `~/.local/share/keyrings/` sichern, `systemctl --user enable oo7-daemon.service`, ab- und wieder anmelden.
-- **Ergebnis:** offen. Der alte Schlüsselbund `login.keyring` ist vorhanden. Ob `oo7` ihn übernimmt, ist _unbestätigt_.
+- **Änderung:** vom Nutzer ausgeführt: `~/.local/share/keyrings/` nach `~/.local/share/keyrings.bak-2026-12-21` gesichert, `systemctl --user enable oo7-daemon.service`, neue Anmeldung mit `gh auth login`.
+- **Ergebnis:** `git push` geht wieder. Der Dienst ist eingeschaltet, läuft aber erst nach der nächsten Anmeldung am Desktop, das ist noch nicht geprüft. Bis dahin liegt das GitHub-Token unverschlüsselt in `~/.config/gh/hosts.yml`. Der alte Schlüsselbund `login.keyring` ist vorhanden. Ob `oo7` ihn übernimmt, ist _unbestätigt_.
 - **Rückweg:** `systemctl --user disable oo7-daemon.service`, Sicherung zurückkopieren.
 - **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
 

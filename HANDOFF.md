@@ -4,7 +4,7 @@
 |---|---|
 | Stand | 2026-12-21, nach dem Wechsel auf Fedora 45 |
 | Von Rechner | `p8b75-v` |
-| Branch | `main`, Commits vom 2026-12-21 committet; Push siehe „Nächster Schritt“ |
+| Branch | `main` = `origin/main` (alles gepusht) |
 | Uncommittet | hier nichts; im Projekt NoctaRow der lokale Branch `fedora-45` (nur auf `p8b75-v`) |
 
 ## Ziel
@@ -23,7 +23,7 @@ Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:H
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
-- **`p8b75-v`:** Schlüsselbund in Betrieb nehmen (`oo7-daemon.service` ist nicht eingeschaltet, siehe Logbuch vom 2026-12-21), danach `git push`. Solange er fehlt, scheitern `gh` und `git push`; mit `git status -sb` prüfen, ob noch Commits offen sind.
+- **`p8b75-v`:** Nach der nächsten Anmeldung prüfen, ob `oo7-daemon` läuft (`systemctl --user is-active oo7-daemon`) und den alten Schlüsselbund übernommen hat. Dann GitHub neu anmelden (`gh auth logout`, `gh auth login`), damit das Token nicht mehr unverschlüsselt in `~/.config/gh/hosts.yml` liegt, und das alte Token bei GitHub widerrufen. Siehe Logbuch vom 2026-12-21.
 - **NoctaRow abschließen:** siehe Abschnitt „Notiz für NoctaRow“.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf im Erfassungseintrag von `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 - **`lenovo-yoga-920-13ikb`:** WLAN-Test zum Shutdown-Hänger fortsetzen (bisher 3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro.
