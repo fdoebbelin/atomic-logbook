@@ -7,36 +7,36 @@ Steckbrief: beschreibt den **aktuellen** Zustand des Rechners. Der Verlauf steht
 | ID | `p8b75-v` |
 | Hardware | `ASUSTeK COMPUTER INC.` `P8B75-V` (Desktop-Mainboard), Intel Core i5-3340 (4 Kerne), 23 GiB RAM, Intel-HD-Grafik (Ivy Bridge), keine separate Grafikkarte |
 | Basis | Fedora Sway Atomic, über das abgeleitete Image `noctarow-displaylink` (Variante von `noctarow` mit DisplayLink-Treiber) |
-| Betriebssystem | Fedora Linux 44.20260908.0 (Sway Atomic) |
-| Kernel | `7.1.13-200.fc44.x86_64` |
-| Image-Referenz | `ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:44` |
-| Image-Version | 44.20260908.0 (2026-09-08T10:30:38Z) |
+| Betriebssystem | Fedora Linux 45.20261221.0 (Sway Atomic) |
+| Kernel | `7.3.9-300.fc45.x86_64` |
+| Image-Referenz | `ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:45` |
+| Image-Version | 45.20261221.0 (2026-12-21T11:51:10Z) |
 | Rolle | Dozentendesktop (Nutzung endet Ende Dezember 2026). Von Interesse ist vor allem der Anschluss des dritten Monitors über DisplayLink. |
 | Erfasst am | 2026-12-15 |
 
 ## Deployment
 
-Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-15 nach dem Entfernen von `wezterm`:
+Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-21 nach dem Wechsel auf Fedora 45:
 
 ```text
 State: idle
 Deployments:
-● ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:44
-                   Digest: sha256:6b765f6b27a1eeee9a1f7dbde373407bb6f4765654dbf4f60ae2c35c5c3fb689
-                  Version: 44.20260908.0 (2026-09-08T10:30:38Z)
+● ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:45
+                   Digest: sha256:9226452b205a8603e165f105040f1bcffd4711b2d162e0d559eedea341a81cda
+                  Version: 45.20261221.0 (2026-12-21T11:51:10Z)
 
   ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:44
                    Digest: sha256:6b765f6b27a1eeee9a1f7dbde373407bb6f4765654dbf4f60ae2c35c5c3fb689
                   Version: 44.20260908.0 (2026-09-08T10:30:38Z)
-          LayeredPackages: wezterm
+                   Pinned: yes
 ```
 
 Auffällig:
 
-- **`localhost/…`:** Das Image hat den Namen `localhost/noctarow-displaylink:44`, wurde also lokal gebaut oder umbenannt. Im Podman-Speicher liegen außerdem `quay.io/metarow/noctarow-displaylink:44-amd64`, `quay.io/metarow/noctarow:44-amd64`, `localhost/noctarow:44` und `quay.io/fedora-ostree-desktops/sway-atomic:44`, alle rund drei Monate alt. Wie das Image auf diesem Rechner aktualisiert wird, ist _unbestätigt_.
+- **`localhost/…`:** Das Image wird lokal aus dem Projekt NoctaRow gebaut (Branch `fedora-45`), mit `noctarow to-root` in den Root-Speicher kopiert und mit `bootc switch` aktiviert.
 - **`ostree-unverified-image`:** keine Signaturprüfung, wie auf dem Yoga.
-- **Rollback-Deployment:** dasselbe Image mit dem früher gelayerten `wezterm` (Stand vor dem 2026-12-15). Ein Fedora-Standard-Image ist nicht als Rückweg im Bootmenü.
-- Das Image ist seit 2026-09-08 nicht aktualisiert worden, und das ist so gewollt: Das System läuft, und der Rechner wird Ende Dezember 2026 zurückgegeben (Aussage des Nutzers, 2026-12-15). Kein Update-Timer außer `rpm-ostree-countme.timer`.
+- **Rollback-Deployment:** Fedora 44 mit Noctalia 4 (`noctarow-displaylink:44`), gepinnt. Ein Fedora-Standard-Image ist nicht als Rückweg im Bootmenü.
+- **Updates:** nur von Hand über einen neuen Image-Build. Kein Update-Timer außer `rpm-ostree-countme.timer`.
 
 ## Gelayerte Pakete
 
@@ -45,7 +45,7 @@ Keine: `rpm-ostree status` zeigt für das gebootete Deployment keine `LayeredPac
 | Paket | Seit | Grund |
 |---|---|---|
 
-Außerdem sind diese Paketquellen eingetragen (`/etc/yum.repos.d/`): Copr `crashdummy/Displaylink`, `phracek/PyCharm`, `google-chrome`, RPM Fusion `nvidia-driver` und `steam`, `terra`. Ob sie aus dem Image stammen oder von Hand ergänzt wurden, ist _unbestätigt_. Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt (keinem Paket zugeordnet) und ist seit 2026-12-15 entfernt.
+In `/etc/yum.repos.d/` liegen seit Fedora 45 nur noch Copr `crashdummy/Displaylink` und `terra` (lokal abweichend, vom Image nicht mehr gebraucht). Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt und ist seit 2026-12-15 entfernt.
 
 ## Kernel-Argumente
 
@@ -99,13 +99,13 @@ Toolbx, alle auf `registry.fedoraproject.org/fedora-toolbox:44`. Distrobox ist n
 
 ## Desktop
 
-Sway 1.11 mit Noctalia 4.7.7 (Paket `noctalia-legacy`, Quickshell aus `noctalia-qs`) aus dem Image, kanshi 1.9.0 installiert, aber nicht konfiguriert. Die Konfiguration aller drei Schichten liegt in [`config/desktop/p8b75-v/`](../../config/desktop/p8b75-v/) (Stand 2026-12-15).
+Sway 1.12 mit Noctalia 5.8.0 (Paket `noctalia` aus Fedora) aus dem Image, kanshi 1.9.0 installiert, aber nicht konfiguriert. Die Konfiguration aller drei Schichten liegt in [`config/desktop/p8b75-v/`](../../config/desktop/p8b75-v/) (Stand 2026-12-21).
 
 | Schicht | Eigene Dateien |
 |---|---|
 | `/etc/sway/config.d/` | `50-keyboard.conf` (Layout `de`, `nodeadkeys`), `70-output.conf` (`output * scale 1.5`) |
 | `~/.config/sway/config.d/` | `30-borders.conf` (Rahmen 2 px), `60-collabora.conf` (Collabora-Startfenster in den Scratchpad, startet `~/.config/sway/scripts/collabora-start.nu`), `90-bar.conf`, `outputs.conf` (Anordnung der drei Monitore) |
-| Noctalia | Abweichungen vom Standard in `noctalia-settings-vs-default.txt` (u. a. Catppuccin, Sperre und Bildschirm aus nach 5 min) |
+| Noctalia | `~/.config/noctalia/config.toml` (Catppuccin dunkel, Sperre und Bildschirm aus nach 5 min, Ruhezustand nach 30 min); Änderungen aus der Oberfläche in `~/.local/state/noctalia/settings.toml`. Die alte `settings.json` (v4) liegt noch für den Rückweg im Ordner. |
 | Flatpak-Overrides | Collabora Office `QT_SCALE_FACTOR=0.75`, LibreOffice `GDK_DPI_SCALE=0.75` (gleicht die Skalierung 1.5 aus) |
 | `~/.config/mimeapps.list` | QuickTime-Videos öffnen Chrome, ODS-Tabellen öffnen ONLYOFFICE |
 
@@ -122,12 +122,14 @@ Stand 2026-12-15, laut `lsusb`, `systemctl status`, `modinfo` und Journal des la
 | Teil | Wert |
 |---|---|
 | Adapter | DisplayLink „USB3 to HDMI“ (USB-ID `17e9:4301`, USB 3.2, max. 504 mA) |
-| Kernelmodul | `evdi` 1.15.0, gebaut für den Kernel des Images (`/lib/modules/<kernel>/extra/evdi.ko.xz`), unsigniert |
-| Paket | `displaylink` 1.15.0 aus dem Copr `crashdummy/Displaylink`, Teil des Images `noctarow-displaylink` (installiert 2026-09-08 = Build-Datum des Images) |
+| Kernelmodul | `evdi` 1.15.1, gebaut für den Kernel des Images (`/lib/modules/<kernel>/extra/evdi.ko.xz`), unsigniert |
+| Paket | `displaylink` 1.15.1 aus dem Copr `crashdummy/Displaylink`, Teil des Images `noctarow-displaylink` (Image-Build vom 2026-12-21) |
 | Dienst | `displaylink-driver.service` (`DisplayLinkManager`), lädt vorher `evdi` per `modprobe`; läuft |
 | In Sway | Ausgang `DVI-I-1`, 1920×1080 bei 60 Hz, rechts außen (`position 2560 0` in `~/.config/sway/config.d/outputs.conf`) |
 
 Ablauf beim Start: `evdi` legt beim Boot vier virtuelle Grafikkarten an (`evdi.0`–`evdi.3`). Etwa eine Sekunde nach dem Start von Sway meldet `card1` „Connector state: connected“ und den Modus 1920×1080@60. Im Journal stehen dazu keine Fehler, nur der Hinweis, dass das Modul den Kernel als „tainted“ markiert (unsigniert, Fremdmodul).
+
+**Aufwecken:** Sway 1.12 schaltet den DisplayLink-Monitor nach Bildschirm-aus oder Ruhezustand nicht von selbst wieder ein (`Backend commit failed`), ein zweiter Versuch klappt. Noctalia ruft deshalb über `resume_command` das Skript `~/.config/sway/scripts/displays-on.sh` auf. Von Hand: `swaymsg output DVI-I-1 power on`.
 
 Folgen:
 
@@ -140,5 +142,5 @@ Folgen:
 
 ## Offene Punkte
 
-- Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen
+- Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen. Beide SSDs haben dasselbe Modell und dieselbe Größe; unterscheiden lassen sie sich am eingerichteten Benutzer. Der Nutzer nimmt die SSD mit dem hier beschriebenen System mit.
 - Zweck der Toolbx-Container nachtragen

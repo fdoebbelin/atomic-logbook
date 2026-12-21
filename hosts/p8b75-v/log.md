@@ -2,6 +2,40 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-21 – DisplayLink-Monitor bleibt nach dem Aufwecken dunkel
+
+- **Anlass:** Nach dem ersten Ruhezustand unter Fedora 45 blieb der rechte Monitor (`DVI-I-1`) aus. Unter Fedora 44 kam er nach dem Aufwachen von selbst zurück (Journal, vier Fälle).
+- **Ursache:** Schaltet Sway 1.12 alle Ausgaben zusammen ein, scheitert DisplayLink mit „Backend commit failed“. Das passiert auch ohne Ruhezustand und ohne Noctalia (`swaymsg 'output * power off'`, dann `power on`). Ein zweites `power on` klappt. Warum der erste Versuch scheitert, ist _unbestätigt_.
+- **Änderung:** vom Agenten ausgeführt:
+  - `~/.config/sway/scripts/displays-on.sh` neu: wartet nach dem Aufwecken und wiederholt `power on`, bis alle Ausgaben an sind (höchstens 20 Versuche im Sekundenabstand).
+  - `~/.config/noctalia/config.toml`: `resume_command` in `[idle.behavior.screen-off]` ruft das Skript auf.
+  - Die sechs angepinnten Programme aus v4 in `[shell.launcher]` der `config.toml` übernommen.
+  - Beides auch in NoctaRow (`hosts/dozenten-pc/`). `scripts/collect-desktop-config.sh` kennt jetzt Noctalia 5, Konfiguration neu gesammelt.
+- **Ergebnis:** Mit kurz auf 6 s gesetzter Abschaltzeit getestet: Alle drei Monitore gingen aus und nach einer Mausbewegung wieder an. Der Nutzer hat danach den Ruhezustand von Hand eingeleitet (14:44): Alle Monitore kamen beim Aufwachen zurück, laut Journal ging DisplayLink eine Sekunde später an. Der Ablauf Leerlauf, dann automatischer Ruhezustand wurde nicht noch einmal abgewartet. Wer die Monitore ohne Leerlauf abschaltet, muss das Skript selbst aufrufen.
+- **Rückweg:** Zeile `resume_command` aus der `config.toml` löschen und das Skript entfernen.
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
+
+### 2026-12-21 – Wechsel auf Fedora 45
+
+- **Anlass:** Auftrag des Nutzers, Vorbereitung siehe Eintrag darunter.
+- **Änderung:** vom Nutzer ausgeführt: altes Deployment gepinnt, Image mit `noctarow to-root` in den Root-Speicher kopiert, `sudo bootc switch --transport containers-storage localhost/noctarow-displaylink:45`, Neustart um 13:40.
+- **Ergebnis:** Fedora 45.20261221.0 mit Kernel 7.3.9 gebootet, Sway 1.12 und Noctalia 5.8.0 laufen, `displaylink-driver.service` ist aktiv, nach dem Start drei Monitore. `systemd-remount-fs.service` schlägt fehl, das war unter Fedora 44 schon so.
+- **Rückweg:** im GRUB-Menü das gepinnte Deployment 44.20260908.0 wählen oder `sudo bootc rollback` und neu starten.
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
+
+### 2026-12-21 – Image für Fedora 45 mit Noctalia 5 gebaut
+
+- **Anlass:** Der Nutzer möchte diesen Rechner vor der Rückgabe auf Fedora 45 bringen. Das ersetzt die Entscheidung vom 2026-12-15, das Image nicht mehr zu aktualisieren.
+- **Entscheidung (Nutzer):** Noctalia 5 statt v4. Version 5.8.0 liegt inzwischen regulär in den Fedora-45-Updates. `noctalia-legacy` (v4) gibt es in Terra 45 nicht, und das alte `noctalia-qs` ist an Qt 6.11 gebunden (Fedora 45: 6.12).
+- **Änderung:** vom Agenten ausgeführt, das laufende Deployment ist unverändert:
+  - Projekt NoctaRow, lokaler Branch `fedora-45` (nicht committet): Basis `sway-atomic:45`, `noctalia` aus Fedora statt Terra, Autostart `exec noctalia`, `evdi`-Version aus dem Paket abgeleitet, Copr-Schlüssel wird importiert.
+  - Gebaut mit `podman build` (ohne Root): `localhost/noctarow:45` und `localhost/noctarow-displaylink:45`.
+  - `~/.config/noctalia/config.toml` neu angelegt, von Hand aus den v4-Einstellungen übertragen (Catppuccin dunkel, Leiste, Sperre und Bildschirm aus nach 5 min, Ruhezustand nach 30 min). Nicht übertragen: Details einzelner Leistenelemente; die angepinnten Programme im Starter folgten im Eintrag darüber. v4 liest weiter `settings.json`.
+- **Ergebnis:** Image 45.20261221.0, Kernel 7.3.9-300.fc45, Sway 1.12, Noctalia 5.8.0, `displaylink` 1.15.1; `evdi` passt laut `modinfo` zum Kernel, `DisplayLinkManager` hat alle Bibliotheken, `bootc container lint` meldet zwei Warnungen, keine Fehler. Sway und Noctalia starten im Container (headless), Leiste und Starter per Screenshot geprüft. _Unbestätigt_ bis zum Neustart: dritter Monitor, Anmeldung, Sperrbildschirm.
+- **Gescheitert:** Der erste Build brach bei `rpm -i displaylink` ab („does not verify … NOKEY“). Ab Fedora 45 lehnt `rpm` Pakete mit unbekanntem Schlüssel ab. Lösung: `rpm --import` des Copr-Schlüssels, Prüfung bleibt an.
+- **Rückweg:** Images: `podman rmi localhost/noctarow-displaylink:45 localhost/noctarow:45`; Konfiguration: `rm ~/.config/noctalia/config.toml`. Nach dem Wechsel: `sudo bootc rollback` und neu starten, oder im GRUB-Menü das alte Deployment wählen.
+- **Image-Stand:** `localhost/noctarow-displaylink:44`, Version 44.20260908.0, keine gelayerten Pakete
+
 ### 2026-12-15 – Image-Update bewusst ausgesetzt
 
 - **Anlass:** Befund 2 der Erfassung (Image seit 2026-09-08 nicht aktualisiert). Im Eintrag „Befunde der Erfassung mit dem Nutzer geklärt“ stand dazu „hängt noch, Ursache offen“.

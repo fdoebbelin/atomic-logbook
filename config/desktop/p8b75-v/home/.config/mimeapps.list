@@ -5,3 +5,4 @@ video/quicktime=com.google.Chrome.desktop
 [Added Associations]
 video/quicktime=com.google.Chrome.desktop;
 application/vnd.oasis.opendocument.spreadsheet=org.onlyoffice.desktopeditors.desktop;
+application/pdf=com.google.Chrome.desktop;
