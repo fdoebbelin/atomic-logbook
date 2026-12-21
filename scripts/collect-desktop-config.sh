@@ -56,7 +56,15 @@ copy_glob home/.config/sway/config.d "$cfg"/sway/config.d/*
 # Helper scripts called from the sway config (e.g. exec nu ~/.config/sway/scripts/…)
 copy_glob home/.config/sway/scripts "$cfg"/sway/scripts/*
 copy_glob home/.config/kanshi "$cfg/kanshi/config"
-copy_glob home/.config/noctalia "$cfg"/noctalia/*.json
+# Noctalia 5 uses TOML (config plus GUI overrides in the state dir); a leftover
+# v4 settings.json is ignored there.
+if rpm -q noctalia >/dev/null 2>&1; then
+  copy_glob home/.config/noctalia "$cfg"/noctalia/*.toml
+  copy_glob home/.local/state/noctalia \
+    "${XDG_STATE_HOME:-$HOME/.local/state}/noctalia/settings.toml"
+else
+  copy_glob home/.config/noctalia "$cfg"/noctalia/*.json
+fi
 # Rio terminal: config, launcher, Thunar ("open terminal here") helper
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 copy_glob home/.config/rio "$cfg/rio/config.toml"
@@ -101,8 +109,8 @@ rpm_version() {
 {
   printf 'sway: %s\n' "$(sway --version 2>/dev/null || echo 'not installed')"
   printf 'kanshi: %s\n' "$(rpm_version kanshi)"
-  # The noctalia package name differs between images (noctalia-shell, noctalia-legacy).
-  printf 'noctalia: %s\n' "$(rpm_version noctalia-shell noctalia-legacy)"
+  # The noctalia package name differs between images (v5: noctalia; v4: noctalia-shell, noctalia-legacy).
+  printf 'noctalia: %s\n' "$(rpm_version noctalia noctalia-shell noctalia-legacy)"
 } >"$tmp/versions.txt"
 
 # Noctalia: redact secrets, then list deviations from the shipped defaults.
@@ -161,6 +169,13 @@ if os.path.isfile(default_path):
         f.write("\n".join(lines) + "\n")
 EOF
 fi
+
+# Noctalia 5: redact secrets in TOML files (string values only, not switches).
+for dir in "$tmp/home/.config/noctalia" "$tmp/home/.local/state/noctalia"; do
+  [[ -d "$dir" ]] || continue
+  find "$dir" -name '*.toml' -exec sed -i -E \
+    's/^([^=]*(api_?key|token|password|secret)[^=]*)= *".+/\1= "<redacted>"/I' {} +
+done
 
 # Flatpak overrides: redact environment variables that look like secrets.
 for dir in "$tmp/var/lib/flatpak/overrides" "$tmp/home/.local/share/flatpak/overrides"; do
