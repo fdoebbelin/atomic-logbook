@@ -138,10 +138,10 @@ Folgen:
 - **Warum DisplayLink:** Vermutlich (_unbestätigt_) kann die Ivy-Bridge-Grafik drei Monitore nur mit DisplayPort ansteuern, und das Mainboard hat keinen DisplayPort-Ausgang. Der Adapter umgeht das.
 - **Boot:** BIOS/Legacy, kein UEFI (`mokutil`: EFI-Variablen nicht unterstützt). Secure Boot entfällt damit.
 - **Datenträger:** zwei SSDs mit je 476,9 GB. Fedora Sway Atomic läuft auf der zweiten (`sdb`, Btrfs auf `sdb3`); der Nutzer baut sie aus, wenn er den Rechner zurückgibt. Die erste (`sda`, drei Partitionen: 600 MB, 2 GB, 474 GB) enthält das System, mit dem der Rechner übergeben wird, und ist hier nicht eingebunden.
+- **Schlüsselbund:** `oo7-daemon` (Nachfolger von `gnome-keyring`), im Benutzerkonto eingeschaltet mit `systemctl --user enable oo7-daemon.service`, weil das Image ihn nicht einschaltet.
 - **Netz:** nur Ethernet (Realtek RTL8111/8168), kein WLAN.
 
 ## Offene Punkte
 
 - Vor der Rückgabe Ende Dezember 2026: eigene SSD (`sdb`) ausbauen. Beide SSDs haben dasselbe Modell und dieselbe Größe; unterscheiden lassen sie sich am eingerichteten Benutzer. Der Nutzer nimmt die SSD mit dem hier beschriebenen System mit.
-- Schlüsselbund (`oo7-daemon`) in Betrieb nehmen, siehe Logbuch vom 2026-12-21
 - Zweck der Toolbx-Container nachtragen

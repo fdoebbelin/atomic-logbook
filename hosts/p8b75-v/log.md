@@ -2,13 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
-### 2026-12-21 – Schlüsselbund läuft unter Fedora 45 nicht (offen)
+### 2026-12-21 – Schlüsselbund unter Fedora 45 eingeschaltet (`oo7-daemon`)
 
 - **Anlass:** `git push` scheiterte, `gh auth status` meldet „Bad credentials“. Die GitHub-Anmeldung liegt im Schlüsselbund, nicht in `~/.config/gh/hosts.yml`.
 - **Ursache:** Fedora 45 liefert statt `gnome-keyring` den Nachfolger `oo7-daemon`. PAM übergibt das Passwort bei der Anmeldung richtig, aber `oo7-daemon.service` ist nicht eingeschaltet (`disabled; preset: disabled`). Journal: „Timed out after 120s, no daemon connected“. Betroffen sind alle Programme, die den Schlüsselbund nutzen.
 - **Änderung:** vom Nutzer ausgeführt: `~/.local/share/keyrings/` nach `~/.local/share/keyrings.bak-2026-12-21` gesichert, `systemctl --user enable oo7-daemon.service`, neue Anmeldung mit `gh auth login`.
-- **Ergebnis:** `git push` geht wieder. Der Dienst ist eingeschaltet, läuft aber erst nach der nächsten Anmeldung am Desktop, das ist noch nicht geprüft. Bis dahin liegt das GitHub-Token unverschlüsselt in `~/.config/gh/hosts.yml`. Der alte Schlüsselbund `login.keyring` ist vorhanden. Ob `oo7` ihn übernimmt, ist _unbestätigt_.
-- **Rückweg:** `systemctl --user disable oo7-daemon.service`, Sicherung zurückkopieren.
+- **Ergebnis:** Seit der Neuanmeldung am Desktop um 15:03 läuft `oo7-daemon` und hat den alten Schlüsselbund übernommen (`keyrings/v1/login.keyring`, dazu `login.keyring.migrated`; das alte `login.keyring` ist noch da). `gh` liest eine alte Anmeldung wieder aus dem Schlüsselbund und meldet sie als gültig.
+- **Nebenwirkung:** Vor der Neuanmeldung hatte `gh auth login` ein Token unverschlüsselt in `~/.config/gh/hosts.yml` abgelegt. Das Konto muss deshalb mit `gh auth logout --no-revoke` und `gh auth login` neu angemeldet werden; danach darf in der Datei kein `access_token` mehr stehen.
+- **Rückweg:** `systemctl --user disable oo7-daemon.service`, Sicherung `~/.local/share/keyrings.bak-2026-12-21` zurückkopieren.
 - **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
 
 ### 2026-12-21 – DisplayLink-Monitor bleibt nach dem Aufwecken dunkel
