@@ -2,15 +2,19 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-22 14:46 |
-| Von Rechner | `p8b75-v` |
-| Branch | `main` @ `7a32869` (vor dem Commit dieser Übergabe) |
-| Uncommittet | nein; NoctaRow ist ebenfalls gepusht (`main`, `31b09d2`) |
+| Stand | 2026-12-22 18:15 |
+| Von Rechner | `lenovo-yoga-920-13ikb` |
+| Branch | `main` @ `0beb724` (vor dem Commit dieser Übergabe) |
+| Uncommittet | nein; NoctaRow ist auf GitHub ebenfalls aktuell (`main`), der Remote `origin` war nicht erreichbar |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Offen ist nur noch der KI-PC (NVIDIA). Das gemeinsame Image entsteht im Projekt NoctaRow (`~/Projekte/NoctaRow`).
 
-## Erledigt in dieser Session
+## Erledigt auf dem Yoga (2026-12-22, abends)
+- ADR 0001: Image entsteht in NoctaRow (Soll), dieses Repository hält das Ist fest. `AGENTS.md` und READMEs angepasst.
+- Yoga: Umstieg auf Fedora 45 vorbereitet, Image gebaut und im Container getestet, Konfiguration liegt bereit. Der Neustart steht aus, Details in `hosts/lenovo-yoga-920-13ikb/log.md`.
+
+## Erledigt davor auf `p8b75-v`
 - `p8b75-v`: Nach dem Wechsel von SDDM auf den Noctalia-Greeter fehlten `~/.local/bin` und Homebrew im `PATH` („`zoxide` not found“). Behoben mit `~/.config/environment.d/10-path.conf`, vom Nutzer bestätigt (`8213b63`).
 - NoctaRow `31b09d2`: `greetd` und Noctalia-Greeter fest im Basis-Image, `greeter.toml` als Vorgabe und je Rechner, `PATH` über `/usr/lib/environment.d/`. SDDM bleibt als Rückweg installiert. `:45`-Images (Basis und DisplayLink) neu gebaut, jetzt auch mit `oo7-daemon`.
 - `p8b75-v` läuft auf dem neuen Image ohne gelayerte Pakete. Monitoranordnung, Anmeldung und `noctalia msg greeter-sync` sind in Ordnung, Testreste gelöscht. Logbuch und Steckbrief sind aktuell (`80d20eb`, `7a32869`).
@@ -22,7 +26,8 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 **`p8b75-v`, Frist Ende Dezember 2026:** vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 Danach, je nach Rechner:
-1. **Yoga und VivoBook:** entscheiden, ob sie auf Fedora 45 mit Noctalia 5 wechseln. Vorher `noctalia.toml` in `hosts/yoga920/` und `hosts/asus-x515ja/` (NoctaRow) anlegen, sonst sind Sperre und Bildschirm-aus ausgeschaltet. Der Greeter kommt mit; ihre `greeter.toml` ist ungetestet.
+1. **Yoga:** mit `rpm-ostree status` prüfen, ob Fedora 45 schon läuft. Wenn nicht, schaltet der Nutzer um (`noctarow to-root`, pinnen, `sudo bootc switch --transport containers-storage localhost/noctarow:45`). Danach die unbestätigten Punkte aus dem Logbuch prüfen, Steckbrief und `config/desktop/` nachziehen.
+   **VivoBook:** entscheiden, ob es wechselt. Vorher `noctalia.toml` in `hosts/asus-x515ja/` (NoctaRow) anlegen, sonst sind Sperre und Bildschirm-aus ausgeschaltet.
 2. **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 3. **Greeter:** Läuft er dauerhaft stabil, den Pin des Deployments mit gelayertem Greeter lösen und SDDM aus dem Image nehmen.
 4. **Yoga:** WLAN-Test zum Shutdown-Hänger fortsetzen (3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`.
@@ -40,7 +45,7 @@ Kleinere Punkte:
 ## Entscheidungen
 - Greeter ins Basis-Image statt nur auf einen Rechner; Aussehen per `noctalia msg greeter-sync` (verworfen: festes Aussehen im Image).
 - Greeter schaltet den Bildschirm nur auf den Laptops nach 5 Minuten aus – auf `p8b75-v` ist DisplayLink dabei ungetestet.
-- `p8b75-v` läuft mit Noctalia 5. Yoga und VivoBook bleiben bis zu einer neuen Entscheidung bei v4 und Fedora 44; diese Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt (letzter Repo-Stand `936b1e9`).
+- `p8b75-v` läuft mit Noctalia 5. Das Yoga folgt (Entscheidung des Nutzers vom 2026-12-22), das VivoBook bleibt bis zu einer neuen Entscheidung bei v4 und Fedora 44; diese Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt (letzter Repo-Stand `936b1e9`).
 - `qemu-kvm` und `edk2-ovmf` bleiben auf dem VivoBook gelayert – die VM braucht ein rohes Blockgerät mit Root-Rechten.
 - GitHub-Projekte als `github.com/<github-user>/<projekt>` nennen. Befehle für den Nutzer in Nushell-Syntax (keine Heredocs); `sudo` und Neustarts führt der Nutzer selbst aus. Commit und Push nur auf Auftrag.
 - Ältere Entscheidungen und Notizen: `git show 7a32869:HANDOFF.md`, `git show ed2802b:HANDOFF.md`, `git show efe1b01:HANDOFF.md`.
@@ -61,7 +66,7 @@ Kleinere Punkte:
 - NoctaRow: `Containerfile`, `overlay/`, `hosts/<name>/greeter.toml`, `docs/05-hidpi-und-monitore.md` (Login-Screen)
 
 ## Nicht in Git
-- Die `:45`-Images liegen nur im Podman-Speicher von `p8b75-v` (Registry leer). Andere Rechner müssen selbst bauen.
+- Die `:45`-Images liegen nur im Podman-Speicher von `p8b75-v` und Yoga (Registry leer). Andere Rechner müssen selbst bauen.
 - `p8b75-v`: Podman-Images ohne Namen und `:44`-Images belegen rund 6 GB je Image (`podman image prune`).
 - VivoBook: Zwischenschichten eines gescheiterten Builds, `docker.io/koalaman/shellcheck:stable`, alte Fassung `~/.local/share/winpe/start-winpe.orig`.
 - Skill `/handoff` liegt unter `~/.claude/skills/`; Quelle ist die Poststelle (`skills/LIESMICH.md`). Auf dem VivoBook ist er evtl. veraltet.
