@@ -26,7 +26,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 **`p8b75-v`, Frist Ende Dezember 2026:** vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 Danach, je nach Rechner:
-1. **Yoga:** Entsperren, Deckel und Toolbx sind bestätigt. Noch prüfen: automatischer Ruhezustand im Akkubetrieb, externer Monitor, Ausschalten. `systemd-suspend.service` meldet nach dem Aufwachen einen Fehler (`user.slice` nicht einfrierbar), der Ruhezustand klappt trotzdem: auf `p8b75-v` vergleichen, dann über den Umweg aus dem Logbuch entscheiden. `/var` ist zu 94 % voll: alte Podman-Images aufräumen. Läuft alles stabil, den Pin von Fedora 44 lösen.
+1. **Yoga:** Entsperren, Deckel und Toolbx sind bestätigt. Noch prüfen: automatischer Ruhezustand im Akkubetrieb, externer Monitor, Ausschalten. `systemd-suspend.service` meldet nach dem Aufwachen einen Fehler (`user.slice` nicht einfrierbar), der Ruhezustand klappt trotzdem: auf `p8b75-v` vergleichen, dann über den Umweg aus dem Logbuch entscheiden. `/var` ist aufgeräumt (35 GB frei); offen sind alte Images im Root-Speicher (`sudo podman images`) und der Nextcloud-Ordner (112 GB). Läuft alles stabil, den Pin von Fedora 44 lösen.
    **VivoBook:** entscheiden, ob es wechselt. Vorher `noctalia.toml` in `hosts/asus-x515ja/` (NoctaRow) anlegen, sonst sind Sperre und Bildschirm-aus ausgeschaltet.
 2. **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 3. **Greeter:** Läuft er dauerhaft stabil, den Pin des Deployments mit gelayertem Greeter lösen und SDDM aus dem Image nehmen.
