@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-22 18:15 |
+| Stand | 2026-12-22 18:50 |
 | Von Rechner | `lenovo-yoga-920-13ikb` |
-| Branch | `main` @ `0beb724` (vor dem Commit dieser Übergabe) |
+| Branch | `main` @ `a0dc1ff` (vor dem Commit dieser Übergabe) |
 | Uncommittet | nein; NoctaRow ist auf GitHub ebenfalls aktuell (`main`), der Remote `origin` war nicht erreichbar |
 
 ## Ziel
@@ -12,7 +12,7 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen
 
 ## Erledigt auf dem Yoga (2026-12-22, abends)
 - ADR 0001: Image entsteht in NoctaRow (Soll), dieses Repository hält das Ist fest. `AGENTS.md` und READMEs angepasst.
-- Yoga: Umstieg auf Fedora 45 vorbereitet, Image gebaut und im Container getestet, Konfiguration liegt bereit. Der Neustart steht aus, Details in `hosts/lenovo-yoga-920-13ikb/log.md`.
+- Yoga läuft auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter (`localhost/noctarow:45`), nach dem Neustart geprüft. Details in `hosts/lenovo-yoga-920-13ikb/log.md`.
 
 ## Erledigt davor auf `p8b75-v`
 - `p8b75-v`: Nach dem Wechsel von SDDM auf den Noctalia-Greeter fehlten `~/.local/bin` und Homebrew im `PATH` („`zoxide` not found“). Behoben mit `~/.config/environment.d/10-path.conf`, vom Nutzer bestätigt (`8213b63`).
@@ -26,11 +26,11 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 **`p8b75-v`, Frist Ende Dezember 2026:** vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 Danach, je nach Rechner:
-1. **Yoga:** mit `rpm-ostree status` prüfen, ob Fedora 45 schon läuft. Wenn nicht, schaltet der Nutzer um (`noctarow to-root`, pinnen, `sudo bootc switch --transport containers-storage localhost/noctarow:45`). Danach die unbestätigten Punkte aus dem Logbuch prüfen, Steckbrief und `config/desktop/` nachziehen.
+1. **Yoga:** unbestätigte Punkte aus dem Logbuch prüfen (Entsperren, Deckel und Ruhezustand, externer Monitor, Toolbx). `/var` ist zu 94 % voll: alte Podman-Images aufräumen. Läuft alles stabil, den Pin von Fedora 44 lösen.
    **VivoBook:** entscheiden, ob es wechselt. Vorher `noctalia.toml` in `hosts/asus-x515ja/` (NoctaRow) anlegen, sonst sind Sperre und Bildschirm-aus ausgeschaltet.
 2. **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 3. **Greeter:** Läuft er dauerhaft stabil, den Pin des Deployments mit gelayertem Greeter lösen und SDDM aus dem Image nehmen.
-4. **Yoga:** WLAN-Test zum Shutdown-Hänger fortsetzen (3 Läufe, 0 Hänger), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`.
+4. **Yoga:** WLAN-Test zum Shutdown-Hänger fortsetzen (3 Läufe, 0 Hänger unter Fedora 44; seitdem neuer Kernel), Flatpak-Timer ohne Netz prüfen, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`.
 
 Kleinere Punkte:
 - VivoBook: kanshi wird doppelt gestartet. `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.
@@ -45,7 +45,7 @@ Kleinere Punkte:
 ## Entscheidungen
 - Greeter ins Basis-Image statt nur auf einen Rechner; Aussehen per `noctalia msg greeter-sync` (verworfen: festes Aussehen im Image).
 - Greeter schaltet den Bildschirm nur auf den Laptops nach 5 Minuten aus – auf `p8b75-v` ist DisplayLink dabei ungetestet.
-- `p8b75-v` läuft mit Noctalia 5. Das Yoga folgt (Entscheidung des Nutzers vom 2026-12-22), das VivoBook bleibt bis zu einer neuen Entscheidung bei v4 und Fedora 44; diese Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt (letzter Repo-Stand `936b1e9`).
+- `p8b75-v` läuft mit Noctalia 5. Das Yoga ebenfalls (seit 2026-12-22). Das VivoBook bleibt bis zu einer neuen Entscheidung bei v4 und Fedora 44; diese Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt (letzter Repo-Stand `936b1e9`).
 - `qemu-kvm` und `edk2-ovmf` bleiben auf dem VivoBook gelayert – die VM braucht ein rohes Blockgerät mit Root-Rechten.
 - GitHub-Projekte als `github.com/<github-user>/<projekt>` nennen. Befehle für den Nutzer in Nushell-Syntax (keine Heredocs); `sudo` und Neustarts führt der Nutzer selbst aus. Commit und Push nur auf Auftrag.
 - Ältere Entscheidungen und Notizen: `git show 7a32869:HANDOFF.md`, `git show ed2802b:HANDOFF.md`, `git show efe1b01:HANDOFF.md`.
