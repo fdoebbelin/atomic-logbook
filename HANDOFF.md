@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-22, Noctalia-5-Oberfläche auf `p8b75-v` angepasst |
+| Stand | 2026-12-22, `PATH` nach Wechsel auf den Noctalia-Greeter auf `p8b75-v` korrigiert |
 | Von Rechner | `p8b75-v` |
 | Branch | `main` = `origin/main` (alles gepusht) |
 | Uncommittet | nichts; NoctaRow ist ebenfalls gepusht (`main`, `1d491d2`) |
@@ -11,6 +11,7 @@
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
 
 ## Erledigt in dieser Session
+- 2026-12-22, `p8b75-v`: Der Nutzer hat SDDM durch den Noctalia-Greeter (`greetd`) ersetzt; danach fehlten `~/.local/bin` und Homebrew im `PATH` („`zoxide` not found“). Behoben über `~/.config/environment.d/10-path.conf`, nach neuer Anmeldung noch zu bestätigen.
 - 2026-12-22, `p8b75-v`: Noctalia-5-Leiste und Dock nach Wunsch des Nutzers eingestellt (Leiste über die ganze Breite und schmaler, Rakete links, nur Eule rechts; Dock kleiner und nur mit laufenden Programmen; Kontrollzentrum oben rechts, 560 px breit; Uhr mit Wochentag und Datum; `TERMINAL=foot` über environment.d, wirkt erst nach neuer Anmeldung). Der Nutzer will Schritt für Schritt weitere Teile der Oberfläche wiederherstellen. Details stehen im Logbuch.
 - `p8b75-v`: Image `localhost/noctarow-displaylink:45` (Fedora 45, Noctalia 5) gebaut, der Wechsel ist erfolgt. DisplayLink-Monitor blieb nach dem Aufwecken dunkel, gelöst mit `displays-on.sh`. Details im Logbuch vom 2026-12-21.
 - NoctaRow: Branch `fedora-45` durchgesehen, `oo7-daemon` im `Containerfile` eingeschaltet, Terra-Reste und `--noctalia-ref` entfernt, in `main` integriert und gepusht (`a6b643a`). README und Doku auf Fedora 45 und Noctalia 5 nachgezogen (`361fda8`).
@@ -64,6 +65,7 @@ Stand 2026-12-21: `fedora-45` ist per Fast-Forward in `main` integriert (`a6b643
 ## Kandidaten fürs eigene Image
 | Paket | Rechner | Grund |
 |---|---|---|
+| `greetd`, `noctalia-greeter` | `p8b75-v` | Noctalia-Greeter statt SDDM; zurzeit gelayert |
 | `qemu-kvm`, `edk2-ovmf` | `vivobook-asuslaptop-x515ja-r565ja` | Windows-VM auf echten Datenträger, siehe `docs/runbooks/windows-vm.md` |
 
 Ältere Kandidaten (nicht gelayert): `git show ed2802b:HANDOFF.md`.

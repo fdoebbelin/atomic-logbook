@@ -40,12 +40,13 @@ Auffällig:
 
 ## Gelayerte Pakete
 
-Keine: `rpm-ostree status` zeigt für das gebootete Deployment keine `LayeredPackages`. Bis 2026-12-15 war `wezterm` (Nightly `20261005` aus dem Copr `wezfurlong/wezterm-nightly`, seit 2026-10-06) gelayert; es wurde entfernt, weil es nicht mehr gebraucht wird (siehe Logbuch).
+Stand 2026-12-22 laut `rpm-ostree status`: drei Pakete für den Anmeldebildschirm. Bis 2026-12-15 war `wezterm` (Nightly `20261005` aus dem Copr `wezfurlong/wezterm-nightly`, seit 2026-10-06) gelayert; es wurde entfernt, weil es nicht mehr gebraucht wird (siehe Logbuch).
 
 | Paket | Seit | Grund |
 |---|---|---|
+| `greetd`, `noctalia-greeter`, `terra-release` | 2026-12-22 | Noctalia-Greeter statt SDDM (siehe Logbuch) |
 
-In `/etc/yum.repos.d/` liegen seit Fedora 45 nur noch Copr `crashdummy/Displaylink` und `terra` (lokal abweichend, vom Image nicht mehr gebraucht). Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt und ist seit 2026-12-15 entfernt.
+In `/etc/yum.repos.d/` liegen seit Fedora 45 nur noch Copr `crashdummy/Displaylink` und `terra` (vom Image nicht mehr gebraucht, aber Quelle für den gelayerten `noctalia-greeter`). Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt und ist seit 2026-12-15 entfernt.
 
 ## Kernel-Argumente
 

@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-22 – Nach Wechsel auf den Noctalia-Greeter: `zoxide` nicht gefunden
+
+- **Anlass:** Der Nutzer hat den Anmeldebildschirm von SDDM auf `noctalia-greeter` (über `greetd`) umgestellt. Seitdem meldet Nushell bei jedem Verzeichniswechsel „Command `zoxide` not found“.
+- **Vorgefundener Zustand:** `greetd`, `noctalia-greeter` und `terra-release` sind gelayert, `greetd.service` ist eingeschaltet, `sddm.service` ausgeschaltet. In `/etc/greetd/config.toml` steht `command = "/usr/bin/noctalia-greeter-session"`. Begründung für das Layering: _unbestätigt_.
+- **Ursache:** Die Pfade zu `~/.local/bin` und Homebrew stehen nur in `~/.bash_profile` und `~/.bashrc`. `greetd` liest beim Sitzungsstart `/etc/profile` und `~/.profile` (gibt es hier nicht), aber nicht `~/.bash_profile`. Sway, foot und Nushell liefen deshalb mit `PATH=/usr/local/bin:/usr/bin:/usr/local/sbin`.
+- **Änderung:** `~/.config/environment.d/10-path.conf` (vorhanden seit 08:33, nach der letzten Anmeldung, nur mit `~/.local/bin`) vom Agenten um Homebrew ergänzt. Homebrew steht hinten, damit es Systemprogramme nicht verdeckt. `start-sway` liest environment.d. Kopie unter `config/desktop/p8b75-v/`.
+- **Ergebnis:** Simuliert mit dem Generator, den `start-sway` aufruft, und Nushell in leerer Umgebung: `zoxide` startet. Wirkt erst nach neuer Anmeldung; dort _unbestätigt_.
+- **Rückweg:** In `10-path.conf` nur `PATH=$HOME/.local/bin:$PATH` stehen lassen, neu anmelden. Zurück zu SDDM: `sudo systemctl disable greetd.service`, `sudo systemctl enable sddm.service`, Neustart.
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
+
 ### 2026-12-22 – Noctalia 5: Uhr mit Datum, foot als Standard-Terminal
 
 - **Anlass:** Wunsch des Nutzers: In der Mitte der Leiste sollen Uhrzeit, Wochentag und Datum stehen, und das Standard-Terminal soll wieder foot sein.
