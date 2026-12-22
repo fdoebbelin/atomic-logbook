@@ -2,6 +2,39 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-22 – Noctalia 5: Uhr mit Datum, foot als Standard-Terminal
+
+- **Anlass:** Wunsch des Nutzers: In der Mitte der Leiste sollen Uhrzeit, Wochentag und Datum stehen, und das Standard-Terminal soll wieder foot sein.
+- **Befund Terminal:** In v4 stand in Noctalia `terminalCommand = "alacritty -e"` (alacritty ist nicht installiert). Noctalia 5 hat dafür keine Einstellung mehr. Es nimmt `$TERMINAL`, sonst das erste vorhandene Programm aus x-terminal-emulator, ghostty, kitty, alacritty, wezterm und foot. `$TERMINAL` war nicht gesetzt. Sway startet mit `Mod+Return` schon foot (`/etc/sway/config`). In gsettings steht `xdg-terminal-exec`, das Programm ist aber nicht installiert.
+- **Änderung:** vom Agenten ausgeführt:
+  - `~/.config/noctalia/config.toml`: `[widget.clock]` mit `format = "{:L%H:%M  ·  %A, %d.%m.%Y}"` (`L` für deutsche Wochentage).
+  - `~/.config/environment.d/90-terminal.conf` neu: `TERMINAL=foot`. `start-sway` liest environment.d, deshalb gilt die Variable für Sway und alles, was Sway startet.
+  - `~/.config/xdg-terminals.list` neu: `foot.desktop` (für Programme, die die xdg-terminal-exec-Vorgabe lesen).
+  - Kopien unter `config/desktop/p8b75-v/home/.config/`, die `config.toml` auch in NoctaRow `hosts/dozenten-pc/noctalia.toml`.
+- **Ergebnis:** Screenshot der Leiste: „07:39 · Dienstag, 22.12.2026“. `TERMINAL` wirkt erst nach der nächsten Anmeldung. _Unbestätigt:_ welches Terminal Noctalia beim Start von Terminal-Programmen danach nimmt; ebenso, was Thunar bei „Terminal hier öffnen“ startet (exo hat keine Helfer-Definitionen installiert).
+- **Rückweg:** `[widget.clock]` aus der `config.toml` löschen; `rm ~/.config/environment.d/90-terminal.conf ~/.config/xdg-terminals.list`, danach neu anmelden.
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
+
+### 2026-12-22 – Noctalia 5: Kontrollzentrum rechts und schmaler
+
+- **Anlass:** Wunsch des Nutzers: Das Menü der Eule (Kontrollzentrum) soll rechts und etwas kleiner erscheinen. Bisher war es an die Leiste angedockt und erschien mittig.
+- **Änderung:** vom Agenten ausgeführt, in `~/.config/noctalia/config.toml`: `[shell.panel]` `control_center_placement = "floating"`, `control_center_position = "top_right"`; `[control_center]` `width = 560` (Standard 700). Auch nach `config/desktop/p8b75-v/` und NoctaRow `hosts/dozenten-pc/noctalia.toml` kopiert.
+- **Ergebnis:** Nach `noctalia msg panel-open control-center` zeigt der Screenshot das Menü oben rechts unter der Leiste und schmaler. `noctalia config validate` prüft die Werte für die Position nicht (auch `bogus` gilt als gültig); `top_right` wirkt aber, wie der Screenshot zeigt.
+- **Rückweg:** Abschnitte `[shell.panel]` und `[control_center]` aus der `config.toml` löschen.
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
+
+### 2026-12-22 – Noctalia 5: Leiste und Dock wie unter v4
+
+- **Anlass:** Nach dem Wechsel auf Noctalia 5 sah die Oberfläche anders aus als unter v4. Wunsch des Nutzers: obere Leiste über die ganze Breite und etwas schmaler, links die Rakete statt der Lupe, rechts nur die Eule (Kontrollzentrum), Dock etwas kleiner und nur mit laufenden Programmen des jeweiligen Monitors.
+- **Änderung:** vom Agenten ausgeführt, in `~/.config/noctalia/config.toml` (Sicherung `config.toml.bak-2026-12-22`):
+  - `[bar.default]`: `thickness = 28` (Standard 34), `margin_ends = 0`, alle `radius*` auf 0, `end = ["control-center"]`. Die Uhr in der Mitte bleibt.
+  - `[widget.launcher]`: `glyph = "rocket"`.
+  - `[dock]`: `icon_size = 40` (Standard 48), `pinned = []`, `show_running = true`, `active_monitor_only = true`.
+  - Gleiche Datei nach `config/desktop/p8b75-v/` und NoctaRow `hosts/dozenten-pc/noctalia.toml` kopiert (dort nicht committet).
+- **Ergebnis:** `noctalia config validate` meldet keine Fehler, Noctalia lädt die Datei ohne Neustart. Screenshots mit `grim`: Leiste über die ganze Breite, links Rakete, Mitte Uhr, rechts Eule. Das Dock zeigt auf dem Monitor mit dem Terminal nur das Terminal, auf einem Monitor ohne Fenster bleibt es leer. _Unbestätigt:_ ob `active_monitor_only` nach dem Monitor des Docks filtert oder nach dem Monitor mit dem Fokus. Ein Fenster auf einem anderen Monitor als dem mit dem Fokus wurde nicht geprüft.
+- **Rückweg:** `cp ~/.config/noctalia/config.toml.bak-2026-12-22 ~/.config/noctalia/config.toml` (Noctalia lädt sie automatisch neu).
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
+
 ### 2026-12-21 – Schlüsselbund unter Fedora 45 eingeschaltet (`oo7-daemon`)
 
 - **Anlass:** `git push` scheiterte, `gh auth status` meldet „Bad credentials“. Die GitHub-Anmeldung liegt im Schlüsselbund, nicht in `~/.config/gh/hosts.yml`.
