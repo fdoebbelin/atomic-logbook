@@ -2,6 +2,18 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-22 – `/var` aufgeräumt
+
+- **Anlass:** `/var` war zu 94 % voll (219 von 236 GB).
+- **Änderung:** vom Agenten ausgeführt:
+  - `podman image prune`: nur Images ohne Namen, darunter drei Builds von Fedora 44 vom 2026-07-16.
+  - Drei Bluefin-ISOs (17 GB) aus dem Papierkorb gelöscht, der übrige Inhalt blieb.
+  - Caches geleert: `uv cache clean`, `~/.cache/rio-build`, `~/.cache/Homebrew` (ohne den Ordner `Backup`, 36 KB).
+- **Ergebnis:** 198 GB belegt, 35 GB frei (86 %). Die benannten Images und alle sieben Toolbx-Container sind noch da, Rio, uv und Homebrew starten. Das Podman-Aufräumen brachte wenig, weil sich die Images die meisten Schichten teilen. Größter Posten im Home-Verzeichnis ist der Nextcloud-Ordner mit 112 GB.
+- **Offen:** Images im Root-Speicher von Podman sind nicht geprüft (braucht `sudo`).
+- **Rückweg:** keiner. ISOs lassen sich neu herunterladen, Caches entstehen neu; der nächste Rio-Build dauert länger.
+- **Image-Stand:** `localhost/noctarow:45`, Version 45.20261222.0
+
 ### 2026-12-22 – Wechsel auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter
 
 - **Anlass:** Auftrag des Nutzers, Vorbereitung siehe Eintrag darunter.
