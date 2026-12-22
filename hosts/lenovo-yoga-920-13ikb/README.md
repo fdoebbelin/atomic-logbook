@@ -31,7 +31,7 @@ Auffällig:
 - **`ostree-unverified-image`:** Die Signatur des Images wird beim Update nicht geprüft.
 - **`containers-storage:`:** Das Image kommt aus dem lokalen Podman-Speicher, nicht direkt aus der Registry. `rpm-ostree upgrade` sieht ein neues Image deshalb erst, wenn es vorher mit `podman pull` lokal geholt wurde (_unbestätigt_, wie das auf diesem Rechner abläuft).
 - Das zweite (Rollback-)Deployment ist das Fedora-Standard-Image: `ostree-unverified-registry:quay.io/fedora-ostree-desktops/sway-atomic:44`, Version 44.20260724.0. Im GRUB-Menü lässt es sich direkt starten, zum Beispiel für einen Vergleichstest.
-- Das Image ist nicht das Fedora-Standard-Image `quay.io/fedora/fedora-sway-atomic`, sondern das eigene Image `noctarow`.
+- Das Image ist nicht das Fedora-Standard-Image `quay.io/fedora/fedora-sway-atomic`, sondern das eigene Image `noctarow` (siehe [ADR 0001](../../docs/decisions/0001-image-im-projekt-noctarow.md)).
 
 ## Gelayerte Pakete
 
@@ -117,7 +117,6 @@ Befunde (Auflösung und Tastenwiederholung – erledigt, doppelte Drop-ins, fehl
 
 ## Offene Punkte
 
-- Klären, wie `noctarow` zum geplanten eigenen Image in `image/` steht (dasselbe, Basis dafür oder getrennt)
 - Klären, ob ein signiertes Image (`ostree-image-signed:docker://…`) statt `ostree-unverified-image:containers-storage:…` möglich ist
 - Zweck der Toolbx-Container nachtragen
 - Desktop-Befunde vom 2026-12-11 beheben: Auflösung und Tastenwiederholung erledigt; offen sind doppelte Drop-ins, widersprüchliche Monitorangaben, Bildschirmsperre, Telemetrie, alte Sicherung

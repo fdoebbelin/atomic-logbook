@@ -11,7 +11,7 @@ Dieses Repository begleitet vier image-basierte („atomic“) Linux-Desktops vo
 - **ein Logbuch pro Rechner**: was installiert, geändert, kaputt gegangen und repariert wurde, und warum;
 - **Konfiguration**, die sich erneut anwenden lässt: Dotfiles, Flatpak-Listen, Distrobox-Definitionen, `ujust`-Rezepte;
 - **Runbooks** für wiederkehrende Aufgaben wie Updates, Rollbacks und Rebases;
-- **ein eigenes bootc-Image** (geplant), gebaut mit GitHub Actions. So wandern Einrichtungsschritte aus Notizen ins Image.
+- **den Umstieg auf ein eigenes bootc-Image**: welcher Rechner mit welchem Image läuft und wie es zurückgeht. Das Image selbst entsteht in einem eigenen Projekt, NoctaRow (siehe [ADR 0001](docs/decisions/0001-image-im-projekt-noctarow.md)).
 
 Das Repository ist bewusst öffentlich, falls es anderen mit Sway Atomic oder Bluefin hilft. Deshalb enthält es auch nie Geheimnisse oder identifizierende Daten (siehe [Datenschutz](#datenschutz)).
 
@@ -47,7 +47,7 @@ atomic-logbook/
 │                             collect-desktop-config.sh, build-rio.sh,
 │                             create-tauri-dev.sh, start-winpe.sh, …)
 ├── docs/runbooks/            Schritt-für-Schritt-Anleitungen, z. B. Windows-VM (weitere geplant)
-├── docs/decisions/           Architekturentscheidungen (ADRs)     (geplant)
+├── docs/decisions/           Architekturentscheidungen (ADRs)
 ├── config/flatpak/           Flatpak-Liste je Rechner
 ├── config/brew/              Homebrew-Liste (Brewfile) je Rechner
 ├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak-Overrides, Standardprogramme je Rechner
@@ -55,9 +55,7 @@ atomic-logbook/
 ├── config/yazi/              Dateimanager Yazi mit Vorschau-Skripten
 ├── config/systemd/system/    systemd-Units, z. B. Timer für Flatpak-Updates
 ├── config/distrobox/         Toolbx-/Distrobox-Container: Zweck und Nachbau
-├── config/                   Dotfiles, ujust-Rezepte               (geplant)
-├── image/                    Containerfile / Rezept fürs Image    (geplant)
-└── .github/workflows/        Image-Build und Signierung           (geplant)
+└── config/                   Dotfiles, ujust-Rezepte               (geplant)
 ```
 
 ## Grundsätze
@@ -67,7 +65,7 @@ atomic-logbook/
    1. Flatpak für Desktop-Programme
    2. Toolbx oder Distrobox für Entwicklungswerkzeuge und Kommandozeilenprogramme
    3. Homebrew für Kommandozeilenwerkzeuge auf Bluefin
-   4. das eigene Image, für Systemnahes, das jeder Rechner braucht
+   4. das eigene Image (NoctaRow), für Systemnahes, das jeder Rechner braucht
    5. `rpm-ostree install` (Layering), nur als dokumentierte Ausnahme
 3. **Ein Rückweg.** Vor riskanten Schritten (Rebase, Kernel-Argumente, Firmware) wird das aktuelle Deployment gepinnt, damit ein Rollback immer möglich bleibt.
 4. **Konfiguration statt Notiz.** Was auf mehr als einem Rechner nötig ist, wird eine Datei in `config/` oder Teil des Images.
@@ -85,9 +83,9 @@ Dieses Repository enthält nie Passwörter, Tokens, Schlüssel, Seriennummern, M
 - [ ] Alle vier Rechner in `hosts/` erfassen
 - [ ] Runbooks: Update, Rollback, Rebase, Pinning
 - [ ] Flatpak-Listen, Distrobox-Definitionen und Dotfiles sammeln
-- [ ] Entscheiden, wie das Image gebaut wird (einfaches Containerfile oder BlueBuild)
-- [ ] Eigenes Image mit GitHub Actions bauen, mit cosign signiert
-- [ ] Ersten Rechner auf das eigene Image rebasen
+- [x] Entscheiden, wie das Image gebaut wird: einfaches Containerfile, im Projekt NoctaRow
+- [x] Ersten Rechner auf das eigene Image rebasen
+- [ ] In NoctaRow über CI-Builds und Signatur mit cosign entscheiden (zurzeit lokal gebaut, nicht signiert)
 
 ## Lizenz
 

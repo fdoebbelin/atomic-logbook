@@ -11,7 +11,7 @@ This repository follows four image-based ("atomic") Linux desktops from the firs
 - **a logbook per machine**: what was installed, changed, broken and fixed, and why;
 - **configuration** that can be applied again: dotfiles, Flatpak lists, Distrobox definitions, `ujust` recipes;
 - **runbooks** for recurring tasks such as updates, rollbacks and rebases;
-- **a custom bootc image** (planned), built by GitHub Actions, so that setup steps move out of manual notes and into the image.
+- **the move to a custom bootc image**: which machine runs which image, and how to go back. The image itself is built in a separate project, NoctaRow (see [ADR 0001](docs/decisions/0001-image-im-projekt-noctarow.md), in German).
 
 The repository is public on purpose, in case it helps others who run Sway Atomic or Bluefin. That is also why it never contains secrets or identifying data (see [Privacy](#privacy)).
 
@@ -47,7 +47,7 @@ atomic-logbook/
 │                             collect-desktop-config.sh, build-rio.sh,
 │                             create-tauri-dev.sh, start-winpe.sh, …)
 ├── docs/runbooks/            step-by-step guides, e.g. Windows VM (more planned)
-├── docs/decisions/           architecture decision records        (planned)
+├── docs/decisions/           architecture decision records (in German)
 ├── config/flatpak/           Flatpak list per machine
 ├── config/brew/              Homebrew list (Brewfile) per machine
 ├── config/desktop/<id>/      Sway, kanshi, Noctalia, Flatpak overrides, default apps per machine
@@ -55,9 +55,7 @@ atomic-logbook/
 ├── config/yazi/              Yazi file manager with preview scripts
 ├── config/systemd/system/    systemd units, e.g. Flatpak update timer
 ├── config/distrobox/         Toolbx/Distrobox containers: purpose and how to rebuild
-├── config/                   dotfiles, ujust recipes              (planned)
-├── image/                    Containerfile / recipe for own image  (planned)
-└── .github/workflows/        image build and signing               (planned)
+└── config/                   dotfiles, ujust recipes              (planned)
 ```
 
 ## Principles
@@ -67,7 +65,7 @@ atomic-logbook/
    1. Flatpak for desktop apps
    2. Toolbx or Distrobox for development tools and CLI programs
    3. Homebrew for CLI tools on Bluefin
-   4. the custom image, for system-level things every machine needs
+   4. the custom image (NoctaRow), for system-level things every machine needs
    5. `rpm-ostree install` (layering), only as a documented exception
 3. **A way back.** Before risky steps (rebase, kernel arguments, firmware), pin the current deployment so a rollback is always possible.
 4. **Configuration over notes.** Anything that has to be done on more than one machine becomes a file in `config/` or part of the image.
@@ -85,9 +83,9 @@ This repository never contains passwords, tokens, keys, serial numbers, MAC or I
 - [ ] Record all four machines in `hosts/`
 - [ ] Runbooks: update, rollback, rebase, pinning
 - [ ] Collect Flatpak lists, Distrobox definitions and dotfiles
-- [ ] Decide how to build the image (plain Containerfile or BlueBuild)
-- [ ] Build the custom image with GitHub Actions, signed with cosign
-- [ ] Rebase the first machine onto the custom image
+- [x] Decide how to build the image: plain Containerfile, in the NoctaRow project
+- [x] Rebase the first machine onto the custom image
+- [ ] Decide in NoctaRow on CI builds and signing with cosign (currently built locally, unsigned)
 
 ## License
 

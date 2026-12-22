@@ -57,7 +57,7 @@ Fügt der Nutzer Ausgaben mit solchen Daten ein, schwärzt der Agent sie mit Pla
 1. **Flatpak** (Flathub) für Desktop-Programme
 2. **Toolbx / Distrobox** für Entwicklungswerkzeuge und Kommandozeilenprogramme. Definitionen kommen nach `config/distrobox/`.
 3. **Homebrew** für CLI-Werkzeuge auf Bluefin
-4. **Eigenes Image** für Systemnahes, das mehrere Rechner brauchen: Treiber, Systemdienste, Schriften, Kernel-Module
+4. **Eigenes Image** (NoctaRow, siehe Abschnitt 9) für Systemnahes, das mehrere Rechner brauchen: Treiber, Systemdienste, Schriften, Kernel-Module
 5. **`rpm-ostree install`** (Layering) nur als Ausnahme. Erforderlich sind eine Begründung im Logbuch und ein Eintrag unter „Kandidaten fürs eigene Image“ in `HANDOFF.md`.
 
 Schlägt ein Agent Layering vor, nennt er zuerst, warum Stufe 1 bis 4 nicht passen.
@@ -114,11 +114,12 @@ Gescheiterte Versuche werden ebenfalls eingetragen. Sie sind oft die wertvollste
 
 ## 9. Eigenes Image
 
-- Ort: `image/`. Gebaut mit GitHub Actions, veröffentlicht in der GitHub Container Registry (`ghcr.io/<github-user>/…`), signiert mit cosign.
-- Basis-Images: `quay.io/fedora/fedora-sway-atomic` bzw. `ghcr.io/ublue-os/bluefin`. Tags werden bewusst gewählt und im ADR begründet.
-- Eine Änderung am Image ist erst fertig, wenn der CI-Build grün ist. Kein Rebase auf ein ungetestetes Image.
-- Vor dem ersten Rebase eines Rechners auf das eigene Image: Deployment pinnen, Rückweg ins Logbuch schreiben, Bestätigung des Nutzers einholen.
-- Der private cosign-Schlüssel liegt nur in GitHub Secrets. Der öffentliche Schlüssel (`cosign.pub`) darf ins Repository.
+- Das Image entsteht im Projekt **NoctaRow** (`github.com/<github-user>/NoctaRow`, lokal `~/Projekte/NoctaRow`), nicht in diesem Repository. Begründung und Abgrenzung: [ADR 0001](docs/decisions/0001-image-im-projekt-noctarow.md).
+- **NoctaRow ist das Soll, dieses Repository das Ist.** Image und Vorgaben je Rechner (`hosts/<name>/` in NoctaRow) werden dort geändert. Hier stehen Umstieg, tatsächlicher Zustand und Rückweg.
+- Wird eine Datei, die es in NoctaRow unter `hosts/<name>/` gibt, direkt auf dem Rechner geändert, NoctaRow in derselben Sitzung nachziehen. Vor `noctarow apply-host` beide Stände vergleichen, sonst gehen Änderungen auf dem Rechner verloren.
+- Kein Umstieg auf ein ungetestetes Image: Der Build muss samt `bootc container lint` ohne Fehler durchlaufen, und das Image muss im Container geprüft sein. CI und Signatur mit cosign gibt es noch nicht.
+- Vor dem Umstieg eines Rechners auf ein neues Image: Deployment pinnen, Rückweg ins Logbuch schreiben, Bestätigung des Nutzers einholen. Der Logbuch-Eintrag nennt den NoctaRow-Commit, aus dem das Image gebaut wurde.
+- Kommt eine Signatur dazu, liegt der private cosign-Schlüssel nur in GitHub Secrets.
 
 ## 10. Prüfungen vor dem Commit
 
