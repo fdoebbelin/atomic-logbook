@@ -4,8 +4,8 @@
 |---|---|
 | Stand | 2026-12-22, Noctalia-5-Oberfläche auf `p8b75-v` angepasst |
 | Von Rechner | `p8b75-v` |
-| Branch | `main`, ein Commit vor `origin/main` |
-| Uncommittet | nichts; letzter Commit hier und NoctaRow `1d491d2` sind nicht gepusht |
+| Branch | `main` = `origin/main` (alles gepusht) |
+| Uncommittet | nichts; NoctaRow ist ebenfalls gepusht (`main`, `1d491d2`) |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
