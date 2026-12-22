@@ -52,7 +52,7 @@ Keine (Stand 2026-12-22). Am selben Tag waren `greetd`, `noctalia-greeter` und `
 | Paket | Seit | Grund |
 |---|---|---|
 
-In `/etc/yum.repos.d/` liegen seit Fedora 45 nur noch Copr `crashdummy/Displaylink` und `terra` (Rest vom Greeter-Test, wird nicht mehr gebraucht). Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt und ist seit 2026-12-15 entfernt.
+In `/etc/yum.repos.d/` liegt nur noch Copr `crashdummy/Displaylink`; `terra.repo` ist seit 2026-12-22 gelöscht. Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt und ist seit 2026-12-15 entfernt.
 
 ## Kernel-Argumente
 

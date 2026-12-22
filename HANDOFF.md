@@ -27,7 +27,7 @@ Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:H
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
-- **`p8b75-v`, Greeter-Reste:** `/etc/tmpfiles.d/noctalia-greeter.conf` und `/etc/yum.repos.d/terra.repo` löschen. Läuft der Greeter dauerhaft stabil, SDDM aus dem Image nehmen.
+- **`p8b75-v`, Greeter:** Läuft er dauerhaft stabil, den Pin des Deployments mit gelayertem Greeter lösen und SDDM aus dem Image nehmen.
 - **`p8b75-v`:** Konfiguration abgeschlossen, Schlüsselbund läuft, kein Token mehr in `~/.config/gh/hosts.yml`. Offen ist nur der Ausbau der SSD vor der Rückgabe (siehe unten).
 - **NoctaRow abschließen:** siehe Abschnitt „Notiz für NoctaRow“.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf im Erfassungseintrag von `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
