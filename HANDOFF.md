@@ -2,16 +2,16 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-22, `PATH` nach Wechsel auf den Noctalia-Greeter auf `p8b75-v` korrigiert |
+| Stand | 2026-12-22, `p8b75-v` läuft mit dem Noctalia-Greeter aus dem NoctaRow-Image |
 | Von Rechner | `p8b75-v` |
 | Branch | `main` = `origin/main` (alles gepusht) |
-| Uncommittet | nichts; NoctaRow ist ebenfalls gepusht (`main`, `1d491d2`) |
+| Uncommittet | nichts; NoctaRow ist ebenfalls gepusht (`main`, `31b09d2`) |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Erfasst sind `lenovo-yoga-920-13ikb`, `p8b75-v` und `vivobook-asuslaptop-x515ja-r565ja`; offen ist nur noch der KI-PC (NVIDIA).
 
 ## Erledigt in dieser Session
-- 2026-12-22, `p8b75-v`: Der Nutzer hat SDDM durch den Noctalia-Greeter (`greetd`) ersetzt; danach fehlten `~/.local/bin` und Homebrew im `PATH` („`zoxide` not found“). Behoben über `~/.config/environment.d/10-path.conf`, nach neuer Anmeldung noch zu bestätigen.
+- 2026-12-22, `p8b75-v`: Der Nutzer hat SDDM durch den Noctalia-Greeter (`greetd`) ersetzt; danach fehlten `~/.local/bin` und Homebrew im `PATH` („`zoxide` not found“). Behoben über `~/.config/environment.d/10-path.conf`, vom Nutzer bestätigt. Der Greeter ist nur zum Test gelayert und kommt seitdem fest aus dem NoctaRow-Image, vom Nutzer bestätigt. Aussehen übernehmen: `noctalia msg greeter-sync`.
 - 2026-12-22, `p8b75-v`: Noctalia-5-Leiste und Dock nach Wunsch des Nutzers eingestellt (Leiste über die ganze Breite und schmaler, Rakete links, nur Eule rechts; Dock kleiner und nur mit laufenden Programmen; Kontrollzentrum oben rechts, 560 px breit; Uhr mit Wochentag und Datum; `TERMINAL=foot` über environment.d, wirkt erst nach neuer Anmeldung). Der Nutzer will Schritt für Schritt weitere Teile der Oberfläche wiederherstellen. Details stehen im Logbuch.
 - `p8b75-v`: Image `localhost/noctarow-displaylink:45` (Fedora 45, Noctalia 5) gebaut, der Wechsel ist erfolgt. DisplayLink-Monitor blieb nach dem Aufwecken dunkel, gelöst mit `displays-on.sh`. Details im Logbuch vom 2026-12-21.
 - NoctaRow: Branch `fedora-45` durchgesehen, `oo7-daemon` im `Containerfile` eingeschaltet, Terra-Reste und `--noctalia-ref` entfernt, in `main` integriert und gepusht (`a6b643a`). README und Doku auf Fedora 45 und Noctalia 5 nachgezogen (`361fda8`).
@@ -27,6 +27,7 @@ Vorige Session (VivoBook erfasst, Noctalia-v4-Entscheidung): `git show 3de6eb5:H
 
 ## Nächster Schritt
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
+- **`p8b75-v`, Greeter-Reste:** `/etc/tmpfiles.d/noctalia-greeter.conf` und `/etc/yum.repos.d/terra.repo` löschen. Läuft der Greeter dauerhaft stabil, SDDM aus dem Image nehmen.
 - **`p8b75-v`:** Konfiguration abgeschlossen, Schlüsselbund läuft, kein Token mehr in `~/.config/gh/hosts.yml`. Offen ist nur der Ausbau der SSD vor der Rückgabe (siehe unten).
 - **NoctaRow abschließen:** siehe Abschnitt „Notiz für NoctaRow“.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf im Erfassungseintrag von `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
@@ -55,7 +56,7 @@ Stand 2026-12-21: `fedora-45` ist per Fast-Forward in `main` integriert (`a6b643
 
 **Noch zu tun**
 1. Entscheiden, ob Yoga und VivoBook auf Noctalia 5 wechseln. Sie laufen noch mit Noctalia 4 auf Fedora 44; ein Neubau aus `main` bringt ihnen Noctalia 5. Vorher je eine `noctalia.toml` in `hosts/yoga920/` und `hosts/asus-x515ja/` anlegen, sonst sind Sperre und Bildschirm-aus bei Inaktivität ausgeschaltet.
-2. `:45`-Images neu bauen (Basis, danach DisplayLink), damit `oo7-daemon` eingeschaltet ist. Das DisplayLink-Image wurde nach den letzten Commits nicht neu gebaut.
+2. Erledigt am 2026-12-22: `:45`-Images (Basis und DisplayLink) neu gebaut, mit `oo7-daemon` und Noctalia-Greeter; auf `p8b75-v` im Betrieb. Yoga und VivoBook bekommen den Greeter mit dem Wechsel auf 45, ihre `greeter.toml` liegt bereit, ist aber ungetestet.
 3. Doku-Reste: `docs/06` nennt im Umschaltbefehl `:44` und prüft mit `pgrep -a qs` (passt nur zu Noctalia 4, beim Wechsel des Yoga ändern). `docs/10`, `docs/13` und `docs/19` bis `docs/22` enthalten noch einzelne Verweise auf 44.
 4. **VPN:** Die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC fehlen gegenüber dem Image `:44`. Prüfen, ob ein Rechner sie braucht.
 5. Podman aufräumen, rund 6 GB je Image, teils mit gemeinsamen Schichten: Images ohne Namen (`podman image prune`), später die `:44`-Images. Sie sind für Yoga und VivoBook nicht nötig, lassen sich aber wegen des fehlenden `noctalia-legacy` nicht neu bauen.
@@ -65,7 +66,6 @@ Stand 2026-12-21: `fedora-45` ist per Fast-Forward in `main` integriert (`a6b643
 ## Kandidaten fürs eigene Image
 | Paket | Rechner | Grund |
 |---|---|---|
-| `greetd`, `noctalia-greeter` | `p8b75-v` | Noctalia-Greeter statt SDDM; zurzeit gelayert |
 | `qemu-kvm`, `edk2-ovmf` | `vivobook-asuslaptop-x515ja-r565ja` | Windows-VM auf echten Datenträger, siehe `docs/runbooks/windows-vm.md` |
 
 Ältere Kandidaten (nicht gelayert): `git show ed2802b:HANDOFF.md`.

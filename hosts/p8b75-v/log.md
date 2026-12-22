@@ -2,13 +2,24 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-22 – NoctaRow-Image mit Noctalia-Greeter aktiviert
+
+- **Anlass:** Der Greeter war nur zum Test gelayert und soll fest ins Image.
+- **Änderung:** in NoctaRow (vom Agenten, Commit `31b09d2`): `greetd` und `noctalia-greeter` im Basis-Image, `greetd` statt SDDM eingeschaltet, `greeter.toml` als Vorgabe und je Rechner, `PATH` über `/usr/lib/environment.d/10-path.conf`. SDDM bleibt als Rückweg installiert. `localhost/noctarow:45` und `localhost/noctarow-displaylink:45` neu gebaut. Vom Nutzer aktiviert: altes Deployment gepinnt, `noctarow to-root --image noctarow-displaylink`, `greeter.toml` nach `/etc/noctalia-greeter/`, `sudo rpm-ostree upgrade --uninstall=greetd --uninstall=noctalia-greeter --uninstall=terra-release`, Neustart. Aussehen mit `noctalia msg greeter-sync` übernommen.
+- **Befund:** Ein im Build angelegter Benutzer landet in `/etc/passwd`. Auf Rechnern mit lokal geänderter Datei käme er womöglich nicht an. Er wird deshalb nach `/usr/lib/passwd` verschoben, wie `sddm`.
+- **Ergebnis:** Im Container geprüft: Benutzer, tmpfiles (auch mit vorhandenen Dateien und anderer UID), Presets, `PATH`, evdi-Modul, `oo7-daemon`. Nach dem Neustart: keine `LayeredPackages`, Anmeldung und `PATH` in Ordnung, Monitore im Greeter laut Journal wie unter Sway angeordnet (Skalierung 1,5), Synchronisierung vom Nutzer bestätigt.
+- **Offen:** Die Gruppe „Greeter“ fehlt in den Noctalia-Einstellungen, Ursache _unbestätigt_. „Device or resource busy“ steht weiter im Journal. `user@961.service` (Greeter-Benutzer) und `systemd-remount-fs.service` schlagen fehl, beide auch schon vor diesem Image. Reste vom Test: `/etc/tmpfiles.d/noctalia-greeter.conf`, `/etc/yum.repos.d/terra.repo`.
+- **Rückweg:** `rpm-ostree rollback` und Neustart, oder das gepinnte Deployment mit gelayertem Greeter im GRUB-Menü wählen.
+- **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0, gebaut 2026-12-22
+
 ### 2026-12-22 – Nach Wechsel auf den Noctalia-Greeter: `zoxide` nicht gefunden
 
 - **Anlass:** Der Nutzer hat den Anmeldebildschirm von SDDM auf `noctalia-greeter` (über `greetd`) umgestellt. Seitdem meldet Nushell bei jedem Verzeichniswechsel „Command `zoxide` not found“.
-- **Vorgefundener Zustand:** `greetd`, `noctalia-greeter` und `terra-release` sind gelayert, `greetd.service` ist eingeschaltet, `sddm.service` ausgeschaltet. In `/etc/greetd/config.toml` steht `command = "/usr/bin/noctalia-greeter-session"`. Begründung für das Layering: _unbestätigt_.
+- **Vorgefundener Zustand:** `greetd`, `noctalia-greeter` und `terra-release` sind gelayert, `greetd.service` ist eingeschaltet, `sddm.service` ausgeschaltet. In `/etc/greetd/config.toml` steht `command = "/usr/bin/noctalia-greeter-session"`. Grund laut Nutzer: Nach dem Wechsel auf Noctalia 5 soll auch der Greeter von Noctalia kommen. Das Layering ist nur ein Test; der Greeter soll mit fester Konfiguration ins NoctaRow-Image.
 - **Ursache:** Die Pfade zu `~/.local/bin` und Homebrew stehen nur in `~/.bash_profile` und `~/.bashrc`. `greetd` liest beim Sitzungsstart `/etc/profile` und `~/.profile` (gibt es hier nicht), aber nicht `~/.bash_profile`. Sway, foot und Nushell liefen deshalb mit `PATH=/usr/local/bin:/usr/bin:/usr/local/sbin`.
 - **Änderung:** `~/.config/environment.d/10-path.conf` (vorhanden seit 08:33, nach der letzten Anmeldung, nur mit `~/.local/bin`) vom Agenten um Homebrew ergänzt. Homebrew steht hinten, damit es Systemprogramme nicht verdeckt. `start-sway` liest environment.d. Kopie unter `config/desktop/p8b75-v/`.
-- **Ergebnis:** Simuliert mit dem Generator, den `start-sway` aufruft, und Nushell in leerer Umgebung: `zoxide` startet. Wirkt erst nach neuer Anmeldung; dort _unbestätigt_.
+- **Ergebnis:** Simuliert mit dem Generator, den `start-sway` aufruft, und Nushell in leerer Umgebung: `zoxide` startet. Nach der Neuanmeldung um 10:45 vom Nutzer bestätigt; `~/.local/bin` und Homebrew stehen im `PATH` der Sitzung. Der Schlüsselbund wird auch über `greetd` entsperrt (Journal: „Successfully sent secret to oo7 daemon“).
+- **Befund Greeter:** Er ordnet die Monitore nach Anschlussnamen an (`DVI-I-1`, `HDMI-A-1`, `VGA-1`, Skalierung 1). Sway nutzt `VGA-1`, `HDMI-A-1`, `DVI-I-1` mit Skalierung 1,5. Im Journal stehen dazu Meldungen „Atomic commit failed: Device or resource busy“ für `HDMI-A-1` und `VGA-1`; die Anmeldung klappt trotzdem, die Ursache ist _unbestätigt_.
 - **Rückweg:** In `10-path.conf` nur `PATH=$HOME/.local/bin:$PATH` stehen lassen, neu anmelden. Zurück zu SDDM: `sudo systemctl disable greetd.service`, `sudo systemctl enable sddm.service`, Neustart.
 - **Image-Stand:** `localhost/noctarow-displaylink:45`, Version 45.20261221.0
 

@@ -22,8 +22,14 @@ Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-21 nach dem Wechsel auf
 State: idle
 Deployments:
 ● ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:45
+                   Digest: sha256:bd6bc039555f796fa0a5dce83481f7c86384314b57874bf7ee0e39ba4a25a573
+                  Version: 45.20261221.0 (2026-12-22T10:05:57Z)
+
+  ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:45
                    Digest: sha256:9226452b205a8603e165f105040f1bcffd4711b2d162e0d559eedea341a81cda
                   Version: 45.20261221.0 (2026-12-21T11:51:10Z)
+          LayeredPackages: greetd noctalia-greeter terra-release
+                   Pinned: yes
 
   ostree-unverified-image:containers-storage:localhost/noctarow-displaylink:44
                    Digest: sha256:6b765f6b27a1eeee9a1f7dbde373407bb6f4765654dbf4f60ae2c35c5c3fb689
@@ -33,20 +39,20 @@ Deployments:
 
 Auffällig:
 
-- **`localhost/…`:** Das Image wird lokal aus dem Projekt NoctaRow gebaut (Branch `fedora-45`), mit `noctarow to-root` in den Root-Speicher kopiert und mit `bootc switch` aktiviert.
+- **`localhost/…`:** Das Image wird lokal aus dem Projekt NoctaRow gebaut (Branch `main`), mit `noctarow to-root` in den Root-Speicher kopiert und mit `bootc switch` aktiviert.
 - **`ostree-unverified-image`:** keine Signaturprüfung, wie auf dem Yoga.
-- **Rollback-Deployment:** Fedora 44 mit Noctalia 4 (`noctarow-displaylink:44`), gepinnt. Ein Fedora-Standard-Image ist nicht als Rückweg im Bootmenü.
+- **Anmeldebildschirm:** Noctalia Greeter unter `greetd`, aus dem Image. SDDM ist installiert, aber ausgeschaltet.
+- **Rollback-Deployments:** Fedora 45 vom 2026-12-21 mit gelayertem Greeter, gepinnt, und Fedora 44 mit Noctalia 4 (`noctarow-displaylink:44`), gepinnt. Ein Fedora-Standard-Image ist nicht als Rückweg im Bootmenü.
 - **Updates:** nur von Hand über einen neuen Image-Build. Kein Update-Timer außer `rpm-ostree-countme.timer`.
 
 ## Gelayerte Pakete
 
-Stand 2026-12-22 laut `rpm-ostree status`: drei Pakete für den Anmeldebildschirm. Bis 2026-12-15 war `wezterm` (Nightly `20261005` aus dem Copr `wezfurlong/wezterm-nightly`, seit 2026-10-06) gelayert; es wurde entfernt, weil es nicht mehr gebraucht wird (siehe Logbuch).
+Keine (Stand 2026-12-22). Am selben Tag waren `greetd`, `noctalia-greeter` und `terra-release` kurz zum Test gelayert, seitdem kommt der Greeter aus dem Image. Bis 2026-12-15 war `wezterm` (Nightly `20261005` aus dem Copr `wezfurlong/wezterm-nightly`, seit 2026-10-06) gelayert; es wurde entfernt, weil es nicht mehr gebraucht wird (siehe Logbuch).
 
 | Paket | Seit | Grund |
 |---|---|---|
-| `greetd`, `noctalia-greeter`, `terra-release` | 2026-12-22 | Noctalia-Greeter statt SDDM (siehe Logbuch) |
 
-In `/etc/yum.repos.d/` liegen seit Fedora 45 nur noch Copr `crashdummy/Displaylink` und `terra` (vom Image nicht mehr gebraucht, aber Quelle für den gelayerten `noctalia-greeter`). Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt und ist seit 2026-12-15 entfernt.
+In `/etc/yum.repos.d/` liegen seit Fedora 45 nur noch Copr `crashdummy/Displaylink` und `terra` (Rest vom Greeter-Test, wird nicht mehr gebraucht). Die Copr-Datei `wezfurlong/wezterm-nightly` war von Hand angelegt und ist seit 2026-12-15 entfernt.
 
 ## Kernel-Argumente
 
