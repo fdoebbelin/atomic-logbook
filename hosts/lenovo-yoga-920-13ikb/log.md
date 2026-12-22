@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-22 – Umstieg auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter vorbereitet
+
+- **Anlass:** Auftrag des Nutzers, nach dem erfolgreichen Umstieg von `p8b75-v`.
+- **Änderung:** vom Agenten ausgeführt, das laufende Deployment ist unverändert:
+  - `localhost/noctarow:45` gebaut, ohne Root, aus NoctaRow `31b09d2`.
+  - `~/.config/noctalia/config.toml` neu, von Hand aus den v4-Einstellungen übertragen: Leiste, angeheftete Programme, Sperre nach 5 min, Bildschirm aus nach 6 min, Ruhezustand nach 30 min nur im Akkubetrieb. v4 liest weiter `settings.json`.
+  - `~/.config/environment.d/90-terminal.conf` neu: `TERMINAL` zeigt auf Rio, weil Noctalia 5 keine eigene Terminal-Einstellung hat. Wirkt ab der nächsten Anmeldung.
+  - NoctaRow `hosts/yoga920/`: an den Rechner angeglichen (`7c6c42a`), dort stand noch das falsche 4K-Panel. Dazu `noctalia.toml`.
+- **Ergebnis:** Kernel 7.3.9-300.fc45, Sway 1.12, Noctalia 5.8.0, Noctalia-Greeter 1.7.3. `bootc container lint`: 11 Prüfungen bestanden, 3 Warnungen. Im Container (headless) geprüft: Leiste, Starter, Kontrollzentrum, Sperre von Hand und durch Leerlauf, Befehl nach Leerlauf, Greeter-Datei verlinkt, `greetd` statt SDDM eingeschaltet, `oo7-daemon` eingeschaltet. Rio, Nushell, Starship und Tauri CLI starten mit den Bibliotheken von Fedora 45.
+- **Befund `/etc`:** Lokal geänderte PAM-Dateien (`authselect` mit `with-fingerprint`) bleiben beim Umstieg erhalten. Sie weichen von Fedora 45 nur in der Anmeldung per Fingerabdruck ab, alle Module sind im neuen Image vorhanden.
+- **Unbestätigt bis zum Neustart:** Anmeldung am Greeter, Skalierung 1,5 im Greeter, Schlüsselbund, Ruhezustand, externer Monitor, Entsperren mit Passwort.
+- **Rückweg:** `rm ~/.config/noctalia/config.toml ~/.config/environment.d/90-terminal.conf; podman rmi localhost/noctarow:45 quay.io/metarow/noctarow:45-amd64`. Nach dem Umstieg: im GRUB-Menü das gepinnte Deployment 44.20260714.0 wählen oder `sudo bootc rollback` und neu starten.
+- **Image-Stand:** `quay.io/metarow/noctarow:44-amd64`, Version 44.20260714.0
+
 ### 2026-12-16 – kanshi-Profil `dock` gelöscht
 
 - **Anlass:** `dock` (eDP-1 aus, `DP-1` mit 2560×1440) griff bei jedem Monitor an `DP-1`, also praktisch bei jedem fremden Monitor oder Beamer über USB-C, und scheiterte, wenn dieser 2560×1440 nicht kann (so heute mit dem ASUS MX299). Den zugehörigen Monitor gibt es laut Nutzer nicht mehr.
