@@ -2,6 +2,17 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-22 – Wechsel auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter
+
+- **Anlass:** Auftrag des Nutzers, Vorbereitung siehe Eintrag darunter.
+- **Änderung:** vom Nutzer ausgeführt: Fedora 44 gepinnt, Schlüsselbund nach `~/.local/share/keyrings.bak-2026-12-22` kopiert, `greeter.toml` nach `/etc/noctalia-greeter/`, `noctarow to-root`, `sudo bootc switch --transport containers-storage localhost/noctarow:45`, Neustart. Image aus NoctaRow `31b09d2`.
+- **Ergebnis:** rund 2 Minuten nach dem Start geprüft: Kernel 7.3.9, Sway 1.12, Noctalia 5.8.0 und kanshi laufen, `greetd` ist aktiv, SDDM inaktiv. Anmeldung am Greeter klappt. `eDP-1` mit logisch 1280×720 (Skalierung 1,5), Tastatur `de nodeadkeys`. `PATH` und `TERMINAL` stimmen. `oo7-daemon` hat den alten Schlüsselbund übernommen und wird bei der Anmeldung entsperrt, `gh` ist angemeldet. Sperre, Bildschirm-aus und Ruhezustand sind mit 300, 360 und 1800 s registriert. Alle sieben Toolbx-Container sind noch da. Eindruck des Nutzers: alles in Ordnung.
+- **Fehlgeschlagene Dienste:** `systemd-remount-fs.service`, ebenso bei den drei Starts davor unter Fedora 44. `user@961.service` (Greeter-Benutzer) ist neu, wie auf `p8b75-v`: `unix_chkpwd` findet den Benutzer `greetd` nicht. Die Anmeldung stört das nicht.
+- **Nebenwirkung:** `bootc switch` hat das Fedora-Standard-Image aus dem Bootmenü verdrängt. Rückweg ist nur noch das gepinnte Fedora 44.
+- **Unbestätigt:** Entsperren mit Passwort, Deckel zu und Ruhezustand, externer Monitor, Toolbx-Container starten, Ausschalten (WLAN-Hänger) mit dem neuen Kernel.
+- **Rückweg:** im GRUB-Menü das gepinnte Deployment 44.20260714.0 wählen oder `sudo bootc rollback` und neu starten.
+- **Image-Stand:** `localhost/noctarow:45`, Version 45.20261222.0
+
 ### 2026-12-22 – Umstieg auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter vorbereitet
 
 - **Anlass:** Auftrag des Nutzers, nach dem erfolgreichen Umstieg von `p8b75-v`.
