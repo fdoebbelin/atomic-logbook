@@ -9,8 +9,8 @@ Steckbrief: beschreibt den **aktuellen** Zustand des Rechners. Der Verlauf steht
 | Basis | Fedora Sway Atomic, über das abgeleitete Image `noctarow` |
 | Betriebssystem | Fedora Linux 45.20261223.0 (Sway Atomic) |
 | Kernel | `7.3.10-300.fc45.x86_64` |
-| Image-Referenz | `ostree-unverified-image:containers-storage:localhost/noctarow:45` |
-| Image-Version | 45.20261223.0 (2026-12-23T08:45:56Z), aus NoctaRow `9bc0aae` |
+| Image-Referenz | `ostree-unverified-registry:quay.io/metarow/noctarow:stable` |
+| Image-Version | 45.20261223.0 (2026-12-23T12:19:42Z), fester Stand `45.20261223.1`, Overlay-Stand NoctaRow `5c93aad` |
 | Rolle | Zweiter Dozentenrechner. Hier werden Lehrprojekte vorbereitet, die über GitHub-Projekte auf anderen Systemen nutzbar werden sollen. |
 | Erfasst am | 2026-12-15 |
 
@@ -21,10 +21,17 @@ Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-23:
 ```text
 State: idle
 Deployments:
-● ostree-unverified-image:containers-storage:localhost/noctarow:45
+● ostree-unverified-registry:quay.io/metarow/noctarow:stable
+                   Digest: sha256:ef957a337e9d426423fd719aa2eb1cd31888bb9f7f9516eb20ecd79bd6e7a999
+                  Version: 45.20261223.0 (2026-12-23T12:19:42Z)
+
+  ostree-unverified-image:containers-storage:localhost/noctarow:45
+                   Digest: sha256:db9cf5ba0649fd5b0bf3f26f3743a856e9cefd60d8cc2c596288c6fdb7088152
                   Version: 45.20261223.0 (2026-12-23T08:45:56Z)
+                   Pinned: yes
 
   ostree-unverified-image:containers-storage:localhost/noctarow:44
+                   Digest: sha256:4b7aaface27bc7263475292c50ae15e5c98673fdbb68760645a5613c537a9cca
                   Version: 44.20260825.0 (2026-08-25T13:11:14Z)
           LayeredPackages: edk2-ovmf qemu-kvm
                    Pinned: yes
@@ -32,9 +39,9 @@ Deployments:
 
 Auffällig:
 
-- **`localhost/…`:** Das Image wird lokal aus dem Projekt NoctaRow gebaut (siehe [ADR 0001](../../docs/decisions/0001-image-im-projekt-noctarow.md)) und mit `noctarow to-root` in den Root-Speicher kopiert. Aktualisieren: Basis-Image holen, neu bauen, `noctarow to-root`, `sudo rpm-ostree upgrade`.
-- **`ostree-unverified-image`:** keine Signaturprüfung, wie auf den anderen Rechnern.
-- **Rückweg:** Fedora 44 mit Noctalia 4 und den gelayerten Paketen ist gepinnt.
+- **`quay.io/…:stable`:** gemeinsames, geprüftes Image aus dem Projekt NoctaRow (siehe [ADR 0002](../../docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md)). Aktualisieren: `sudo bootc upgrade` und neu starten.
+- **`ostree-unverified-…`:** keine Signaturprüfung, wie auf den anderen Rechnern.
+- **Rückweg:** Gepinnt sind `localhost/noctarow:45` und Fedora 44 mit Noctalia 4 und den gelayerten Paketen.
 - **Updates:** kein Timer für Image oder Flatpaks, nur von Hand.
 
 ## Gelayerte Pakete

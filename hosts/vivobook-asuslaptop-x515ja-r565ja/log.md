@@ -2,20 +2,21 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
-### 2026-12-23 – Umstellung auf das gemeinsame Image von quay.io vorbereitet
+### 2026-12-23 – Umstellung auf das gemeinsame Image von quay.io
 
 - **Anlass:** Auftrag des Nutzers, siehe [ADR 0002](../../docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md).
-- **Geplante Änderung:** Wechsel von `localhost/noctarow:45` auf `quay.io/metarow/noctarow:stable` (fester Stand `45.20261223.1`, Digest `sha256:ef957a337e9d…`, Overlay-Stand NoctaRow `5c93aad`). Gleiche Fedora-Version 45.20261223.0, neu im Image sind die gemeinsame Leiste und das Dock. Befehle führt der Nutzer aus:
+- **Änderung:** Wechsel von `localhost/noctarow:45` auf `quay.io/metarow/noctarow:stable` (fester Stand `45.20261223.1`, Digest `sha256:ef957a337e9d…`, Overlay-Stand NoctaRow `5c93aad`). Gleiche Fedora-Version 45.20261223.0, neu im Image sind die gemeinsame Leiste und das Dock. Vom Nutzer ausgeführt:
   ```nu
   sudo ostree admin pin 0
   sudo bootc switch quay.io/metarow/noctarow:stable
   systemctl reboot
   ```
-  Nach dem Neustart `scripts/apply-host.sh --apply` für kanshi (Platzhalter statt Seriennummer) und die gekürzte Noctalia-Datei.
+  Noch nicht ausgeführt: `scripts/apply-host.sh --apply` für kanshi (Platzhalter statt Seriennummer) und die gekürzte Noctalia-Datei.
 - **Vorher geprüft:** laufendes Deployment ist Index 0, keine gelayerten Pakete, Fedora 44 bereits gepinnt, 1,3 GB frei in `/boot`. Image im Container geprüft, `:stable` ohne Anmeldung abrufbar und ohne Ablaufdatum.
-- **Ergebnis:** _steht aus_
+- **Ergebnis:** Nach dem Neustart (13:37 Uhr) läuft laut `rpm-ostree status` `quay.io/metarow/noctarow:stable` mit dem erwarteten Digest. `localhost/noctarow:45` und Fedora 44 sind gepinnt. Sway, kanshi und Noctalia laufen, fehlgeschlagen sind nur die bekannten Dienste `systemd-remount-fs.service` und `user@961.service`. `scripts/apply-host.sh` ohne `--apply` zeigt nur die zwei erwarteten Unterschiede (kanshi, Noctalia).
+- **Offen:** Dateien einspielen, danach Leiste, Dock, WLAN, Deckel und Dell-Monitor am Gerät prüfen.
 - **Rückweg:** im GRUB-Menü das gepinnte Deployment `localhost/noctarow:45` wählen oder `sudo bootc rollback` und neu starten. Dateien aus `~/.local/state/atomic-logbook/backup/<zeitpunkt>/` zurückkopieren.
-- **Image-Stand:** vor dem Wechsel `localhost/noctarow:45`, Version 45.20261223.0
+- **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0 (vorher `localhost/noctarow:45`, gleiche Version)
 
 ### 2026-12-23 – Dock halb so hoch, Symbole enger
 
