@@ -1,3 +1,3 @@
-sway: sway version 1.11
-kanshi: kanshi-1.9.0-1.fc44.x86_64
-noctalia: noctalia-legacy-4.7.7-2.fc44.x86_64
+sway: sway version 1.12
+kanshi: kanshi-1.9.0-2.fc45.x86_64
+noctalia: noctalia-5.8.0-1.fc45.x86_64

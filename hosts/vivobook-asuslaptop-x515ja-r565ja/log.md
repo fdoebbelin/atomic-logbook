@@ -2,6 +2,29 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Wechsel auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter
+
+- **Anlass:** Auftrag des Nutzers, Vorbereitung siehe Eintrag darunter.
+- **Änderung:** vom Nutzer ausgeführt (laut Journal), Image aus NoctaRow `9bc0aae`: Fedora 44 gepinnt, `greeter.toml` nach `/etc/noctalia-greeter/` kopiert, Image in den Root-Speicher geladen, dann in einem Schritt gewechselt und die gelayerten Pakete entfernt, Neustart:
+  ```bash
+  sudo rpm-ostree rebase ostree-unverified-image:containers-storage:localhost/noctarow:45 --uninstall qemu-kvm --uninstall edk2-ovmf
+  ```
+  Danach `config/desktop/` mit `scripts/collect-desktop-config.sh` neu gesammelt (vom Agenten).
+- **Ergebnis:** rund 80 Minuten nach dem Start geprüft:
+  - Kernel 7.3.10, Sway 1.12, Noctalia 5.8.0; `greetd` ist aktiv, SDDM ausgeschaltet, keine gelayerten Pakete.
+  - Anmeldung am Greeter klappt. `oo7-daemon` hat den Schlüsselbund übernommen, er ist entsperrt; `gh` ist angemeldet.
+  - Dell-Monitor (1440×900) und `eDP-1` (Skalierung 1.3) sind beide aktiv, Tastatur `de nodeadkeys`. Es läuft genau eine kanshi-Instanz.
+  - WLAN: Treiber und Firmware geladen, Netze werden gefunden. Verbunden war der Rechner per Kabel.
+  - Die drei Toolbx-Container starten und führen Befehle aus. Nushell, Helix, Starship, zoxide, Yazi und Claude Code starten, alle 14 Flatpaks sind da.
+  - Noctalia-, Greeter- und Sway-Dateien stimmen mit NoctaRow `hosts/asus-x515ja/` überein.
+- **Paketquellen:** `/etc/yum.repos.d/` ist leer, auch `terra.repo` ist weg. Das ist kein Fehler: Fedora 45 legt die Quellen unter `/usr/share/dnf5/repos.d/` ab. Copr `phracek/PyCharm` ist dort nicht mehr dabei.
+- **Fehlgeschlagene Dienste:** `systemd-remount-fs.service` und `user@961.service`, wie auf dem Yoga und `p8b75-v`, ohne erkennbare Folgen.
+- **Nachtrag 2026-12-23:** Sperren und Entsperren klappt (laut Journal).
+- **Befund Deckel:** Mit angeschlossenem Dell-Monitor löst das Zuklappen keinen Ruhezustand aus. logind erkennt den Deckel (`Lid closed`), meldet wegen des externen Monitors aber `Docked = true`, und dann gilt der Standard `HandleLidSwitchDocked=ignore`. Das ist so vorgesehen, kein Fehler. Ohne externen Monitor gilt `HandleLidSwitch=suspend`. Entscheidung des Nutzers: bleibt beim Standard.
+- **Unbestätigt:** Skalierung 1.3 im Greeter, Deckel und Ruhezustand ohne externen Monitor (daher auch offen, ob der Suspend-Fehler des Yoga hier auftritt), automatischer Ruhezustand nach 30 min im Akkubetrieb, WLAN-Verbindung.
+- **Rückweg:** im GRUB-Menü das gepinnte Deployment 44.20260825.0 wählen (enthält die gelayerten Pakete noch) oder `rpm-ostree rollback` und neu starten.
+- **Image-Stand:** `localhost/noctarow:45`, Version 45.20261223.0
+
 ### 2026-12-23 – Umstieg auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter vorbereitet
 
 - **Anlass:** Auftrag des Nutzers. Hebt die Entscheidung vom 2026-12-15 auf (Noctalia 4 und Fedora 44 behalten).

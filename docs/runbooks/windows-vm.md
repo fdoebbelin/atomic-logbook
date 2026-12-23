@@ -1,6 +1,6 @@
 # Windows in einer VM auf einen echten Datenträger installieren
 
-Eingerichtet auf `vivobook-asuslaptop-x515ja-r565ja` (seit 2026-10-19). Mit dieser Anleitung lässt sich das auf jedem Rechner mit Fedora Sway Atomic oder Bluefin nachbauen.
+Eingerichtet auf `vivobook-asuslaptop-x515ja-r565ja` vom 2026-10-19 bis zum 2026-12-23, seither auf keinem Rechner. Mit dieser Anleitung lässt sich das auf jedem Rechner mit Fedora Sway Atomic oder Bluefin nachbauen.
 
 ## Wozu
 
@@ -22,9 +22,9 @@ Nach [AGENTS.md, Abschnitt 5](../../AGENTS.md#5-software-installieren-reihenfolg
 1. **Flatpak:** GNOME Boxes ist als Flatpak verfügbar. Über die Sandbox kommt es aber nicht ohne Weiteres an ein rohes Blockgerät wie `/dev/sda` mit Root-Rechten, und genau das braucht diese Aufgabe.
 2. **Toolbx:** QEMU ließe sich in einem Container installieren, `/dev/kvm` ist dort verfügbar. Der Zugriff auf einen ganzen Datenträger braucht aber `sudo` im Container, und Fehler dabei treffen direkt die Hardware. Auf dem Host ist das übersichtlicher. Das wurde nicht ausprobiert.
 3. **Homebrew:** bietet kein OVMF.
-4. **Eigenes Image:** die richtige Stelle, wenn mehrere Rechner das brauchen. Steht deshalb unter „Kandidaten fürs eigene Image“ in `HANDOFF.md`.
+4. **Eigenes Image:** die richtige Stelle, wenn mehrere Rechner das brauchen. Zurzeit ist das nicht der Fall.
 
-Entscheidung des Nutzers vom 2026-12-15: Die Pakete bleiben gelayert.
+Entscheidung des Nutzers vom 2026-12-23: Die Pakete waren nur ein Test und sind beim Wechsel auf Fedora 45 entfallen.
 
 ## Einrichten
 
@@ -44,7 +44,7 @@ ls -l /dev/kvm
 
 **Rückweg:** `rpm-ostree uninstall qemu-kvm edk2-ovmf` und neu starten, oder `rpm-ostree rollback`.
 
-Das Skript braucht man nicht zu installieren, es läuft direkt aus dem Repository. Auf dem VivoBook liegt eine ältere Fassung als `~/.local/bin/start-winpe` (feste Pfade, ohne Sicherheitsabfrage).
+Das Skript braucht man nicht zu installieren, es läuft direkt aus dem Repository. Auf dem VivoBook liegt eine Kopie als `~/.local/bin/start-winpe`.
 
 ## Benutzen
 
