@@ -4,15 +4,15 @@
 |---|---|
 | Stand | 2026-12-23 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
-| Branch | `main` @ `37191a8` (vor den Commits dieser Übergabe) |
-| Uncommittet | nichts; NoctaRow: `main` @ `7d8fb6c`, gepusht |
+| Branch | `main` @ `923d24d` (vor dem Commit dieser Übergabe) |
+| Uncommittet | nichts; NoctaRow: `main` @ `8084558`, gepusht |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Zu erfassen ist nur noch der KI-PC (NVIDIA). Das gemeinsame Image entsteht im Projekt NoctaRow (`~/Projekte/NoctaRow`).
 
 ## Zuletzt erledigt
-- Dock (2026-12-23): halb so hoch, sammelt alle Programme auf dem Laptop-Display, auf dem VivoBook aktiv und vom Nutzer so gewollt. In NoctaRow für alle Rechner vorbereitet; für `p8b75-v` fehlt noch der Hauptmonitor (`VGA-1`, `HDMI-A-1` oder `DVI-I-1`), bis dahin dort wie bisher.
+- Dock (2026-12-23): halb so hoch, sammelt alle Programme auf dem Laptop-Display, auf dem VivoBook aktiv und vom Nutzer so gewollt. In NoctaRow für alle Rechner vorbereitet; auf `p8b75-v` erscheint es nur auf `HDMI-A-1` (Entscheidung des Nutzers, am Gerät noch zu prüfen).
 - Leiste (2026-12-23): rechts nur Pfeil (Tray), Akku im Akkubetrieb und Eule. Auf dem VivoBook aktiv. In NoctaRow als gemeinsame Vorgabe `overlay/etc/xdg/noctalia/config.toml` angelegt, `hosts/<name>/noctalia.toml` auf Abweichungen gekürzt. Noch kein Image damit gebaut.
 - VivoBook (2026-12-23): von Fedora 44 auf `localhost/noctarow:45` gewechselt, gelayerte Pakete entfernt, Fedora 44 gepinnt. Steckbrief, `config/desktop/` und `docs/runbooks/windows-vm.md` angepasst.
 - Yoga: von Fedora 44 auf `localhost/noctarow:45` gewechselt (Noctalia 5.8.0, Noctalia-Greeter). Nach dem Neustart geprüft; Entsperren, Deckel und Toolbx hat der Nutzer bestätigt. Fedora 44 ist gepinnt.
