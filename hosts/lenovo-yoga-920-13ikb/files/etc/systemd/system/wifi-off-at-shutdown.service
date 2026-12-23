@@ -1,0 +1,18 @@
+# Workaround: the machine sometimes does not power off, the ath10k WLAN
+# firmware is the suspect. Turn the radio off before NetworkManager stops.
+# The radio state survives a reboot, so it is turned on again at startup.
+[Unit]
+Description=Turn Wi-Fi off at shutdown and on at startup
+# Stop order is the reverse: this unit stops before the services below
+After=dbus.service NetworkManager.service wpa_supplicant.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nmcli radio wifi on
+ExecStop=/usr/bin/nmcli radio wifi off
+TimeoutStartSec=15
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

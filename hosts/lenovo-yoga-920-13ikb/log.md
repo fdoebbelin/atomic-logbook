@@ -2,6 +2,21 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Gerät schaltet sich wieder nicht aus, erstmals unter Fedora 45
+
+- **Anlass:** Nach dem Herunterfahren um 21:33 (Sitzungsmenü von Noctalia) blieb die Tastaturbeleuchtung an. Der Nutzer musste das Gerät mit langem Druck auf den Netzschalter ausschalten. WLAN war eingeschaltet.
+- **Änderung:** Zuerst nur lesende Prüfungen (Journal aller Boots, Akku-Historie), danach einen Dienst als Versuch eingespielt (siehe unten).
+- **Ergebnis:**
+  - Das Journal endet wie immer sauber: `Reached target poweroff.target`, dann `Journal stopped` (21:33:07). Der Hänger liegt wieder danach, in der späten Shutdown-Phase. Er tritt also auch mit Kernel 7.3.10 auf.
+  - Beim Trennen des WLANs antwortete die Firmware 3 s lang nicht: `ath10k_pci … failed to install key …: -110`, `failed to remove key … (-110)` (21:33:06).
+  - Derselbe Timeout beim Herunterfahren steht auch vor dem Hänger vom 2026-12-09 und dem wahrscheinlichen vom 2026-12-04. Er allein reicht aber nicht: Am 2026-12-22 (19:15 und 21:19) trat er ebenfalls auf, und das Gerät war laut Akkustand danach aus.
+  - Bei 8 Poweroffs wurde das WLAN vorher abgeschaltet (2026-12-10 bis 2026-12-20). Bei 6 davon trat der Timeout auch auf, aber schon beim Abschalten des WLANs, also vor Beginn des Herunterfahrens. Bei 3 der 8 ist belegt, dass das Gerät aus war (Läufe 1 bis 3), von den übrigen ist kein Hänger bekannt.
+  - Der Verdacht gegen die WLAN-Firmware bleibt _unbestätigt_. Weil das Gerät auch mit WLAN meistens ausgeht, sagen 8 Läufe ohne bekannten Hänger wenig aus.
+- **Dienst, vom Nutzer eingespielt und aktiviert:** `files/etc/systemd/system/wifi-off-at-shutdown.service` schaltet das WLAN beim Herunterfahren ab, bevor NetworkManager stoppt, und beim Start wieder ein. `systemd-analyze verify` meldet keine Fehler. Eingespielt mit `scripts/apply-host.sh --apply`, `sudo systemctl daemon-reload` und `sudo systemctl enable --now wifi-off-at-shutdown.service`. Hängt das Gerät trotzdem, wäre der nächste Versuch, den Treiber `ath10k_pci` beim Herunterfahren zu entladen.
+- **Erster Lauf mit Dienst (21:48):** Der Dienst stoppte ohne Fehler, das WLAN war aus, bevor NetworkManager beendet wurde. Der Timeout `-110` trat dabei wieder auf (21:48:55). Nächster Start um 21:49:16, das WLAN war wieder an. Das Gerät ging samt Tastaturbeleuchtung von selbst aus (vom Nutzer bestätigt).
+- **Rückweg:** `sudo systemctl disable --now wifi-off-at-shutdown.service` (schaltet das WLAN dabei ab), `nmcli radio wifi on`, `sudo rm /etc/systemd/system/wifi-off-at-shutdown.service`, `sudo systemctl daemon-reload`; die Datei auch aus `files/` löschen.
+- **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0
+
 ### 2026-12-23 – Umstellung auf das gemeinsame Image von quay.io, Vorgaben eingespielt
 
 - **Anlass:** Auftrag des Nutzers, siehe [ADR 0002](../../docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md) und [ADR 0003](../../docs/decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md).

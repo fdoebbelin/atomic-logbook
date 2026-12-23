@@ -121,7 +121,7 @@ Befunde (Auflösung und Tastenwiederholung – erledigt, doppelte Drop-ins, fehl
 - **Display:** Full HD (1920×1080, AU Optronics), nicht 4K. Skalierung 1.5 (logisch 1280×720), so gewollt; 1.25 war zu klein. Die frühere 4K-Annahme ist seit 2026-12-11 entfernt.
 - **WLAN:** Qualcomm Atheros QCA6174 (Treiber `ath10k_pci`). Meldet in fast jedem Boot `failed to remove key … from hardware (-110)`, also einen Timeout der WLAN-Firmware.
 - **Suspend:** Standardmodus ist `s2idle`, `deep` (S3) wird ebenfalls angeboten (`/sys/power/mem_sleep`). Suspend und Resume über den Deckel funktionieren laut Journal.
-- **Bekanntes Problem:** Das Gerät schaltet sich nach dem Herunterfahren manchmal nicht aus, siehe [Logbuch](log.md) vom 2026-12-10.
+- **Bekanntes Problem:** Das Gerät schaltet sich nach dem Herunterfahren manchmal nicht aus, zuletzt am 2026-12-23 unter Fedora 45. Verdacht: WLAN-Firmware. Als Versuch schaltet `wifi-off-at-shutdown.service` das WLAN beim Herunterfahren ab und beim Start wieder ein (seit 2026-12-23). Siehe [Logbuch](log.md) vom 2026-12-10 und 2026-12-23.
 
 ## Offene Punkte
 

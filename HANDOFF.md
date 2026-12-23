@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-23 17:36 |
+| Stand | 2026-12-23 21:52 |
 | Von Rechner | `lenovo-yoga-920-13ikb` |
-| Branch | `main` @ `68c9750` (letzter Commit vor dieser Übergabe) |
+| Branch | `main` @ `55bc1ee` (letzter Commit vor dieser Übergabe) |
 | Uncommittet | nichts; NoctaRow: `main` @ `6c13c17`, gepusht |
 | Chat-Protokoll | `2026-12-23 Yoga auf gemeinsames NoctaRow-Image.md`; zum VivoBook: `2026-12-23 VivoBook auf Fedora 45 Restarbeiten.md` |
 
@@ -28,7 +28,8 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 Danach, je nach Rechner:
 - **KI-PC (NVIDIA):** erfassen, Ablauf wie in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`.
 - **VivoBook:** Skalierung im Greeter, Ruhezustand nach 30 min im Akkubetrieb, IPv6 in einem anderen WLAN als dem Telefon-Hotspot, kanshi-Platzhalter `"Dell Inc. DELL P1911 *"` mit dem Dell-Monitor. kanshi startet dort doppelt (harmlos).
-- **Yoga:** Mitteilungen mit der kleineren Schrift, Ruhezustand nach 30 min im Akkubetrieb, externer Monitor, Ausschalten (WLAN-Test bisher 3 Läufe, 0 Hänger, alle unter Fedora 44), Flatpak-Timer ohne Netz, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`. Aufräumen: `sudo podman images`, Nextcloud-Ordner (112 GB).
+- **Yoga, Ausschalten:** Am 2026-12-23 um 21:33 wieder hängen geblieben (Fedora 45, WLAN an). Versuch: `wifi-off-at-shutdown.service` schaltet das WLAN beim Herunterfahren ab (liegt unter `hosts/lenovo-yoga-920-13ikb/files/`, seit 2026-12-23 aktiv, erster Lauf sauber ausgeschaltet). Über einige Wochen beobachten; hängt das Gerät trotzdem, `ath10k_pci` beim Herunterfahren entladen (Yoga-Logbuch, 2026-12-23).
+- **Yoga:** Mitteilungen mit der kleineren Schrift, Ruhezustand nach 30 min im Akkubetrieb, externer Monitor, Flatpak-Timer ohne Netz, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`. Aufräumen: `sudo podman images`, Nextcloud-Ordner (112 GB).
 - **Beide Notebooks:** Updates mit `sudo bootc upgrade` erproben (Runbook, Abschnitt 4), sobald ein neues Image freigegeben ist.
 - **Yoga, `p8b75-v` und VivoBook:** Läuft Fedora 45 dauerhaft stabil, die Pins der alten Deployments lösen und SDDM aus dem Image nehmen.
 - **NoctaRow:** `docs/06` nennt noch `:44` und `pgrep -a qs`; einzelne 44er-Verweise in `docs/10`, `13`, `19` bis `22`. Dem 45er-Image fehlen die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC: Bedarf klären.
