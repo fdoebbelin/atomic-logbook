@@ -4,7 +4,7 @@
 |---|---|
 | Stand | 2026-12-23 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
-| Branch | `main` @ `e48ca52` (vor dem Commit dieser Übergabe) |
+| Branch | `main`, letzter Commit vor dieser Übergabe: `d9362d9` |
 | Uncommittet | nichts; NoctaRow: `main` @ `d1578bb`, gepusht |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
@@ -31,7 +31,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 1. Erledigt (2026-12-23, VivoBook): Image gebaut, im Container geprüft und als `:45.20261223.1` und `:45` hochgeladen (Image-ID `910782254d0c`, Overlay-Stand NoctaRow `5c93aad`). Abruf ohne Anmeldung klappt, kein Ablaufdatum.
 2. Der erste Upload `:45.20261223` erbte vom Fedora-Basis-Image `quay.expires-after=4w` und verschwindet am 2027-01-20 von selbst. Nicht freigeben. In NoctaRow behoben (`2def120`).
 3. Erledigt: `:stable` zeigt auf `45.20261223.1` (Digest geprüft).
-4. **Hier weiter, VivoBook:** Umgestellt und neu gestartet, `quay.io/metarow/noctarow:stable` läuft (2026-12-23, Digest geprüft). Der Probelauf von `scripts/apply-host.sh` zeigt nur die zwei erwarteten Unterschiede (kanshi, Noctalia). Noch zu tun: nach Zustimmung des Nutzers `scripts/apply-host.sh --apply`, dann `swaymsg reload`, `kanshictl reload`, `noctalia msg config-reload`. Danach Leiste mit Pfeil, Dock, WLAN und Deckel prüfen und das Ergebnis ins Logbuch eintragen. Erst danach das Yoga ebenso umstellen.
+4. Erledigt (2026-12-23): VivoBook umgestellt, Dateien mit `scripts/apply-host.sh --apply` eingespielt. Leiste mit Pfeil, Dock, WLAN und Deckel sind geprüft. **Hier weiter, Yoga:** ebenso umstellen, Ablauf im Runbook ab Abschnitt 2 (riskant: vorher pinnen und Zustimmung des Nutzers einholen).
 5. kanshi-Platzhalter `"Dell Inc. DELL P1911 *"` am VivoBook mit dem Dell-Monitor prüfen.
 
 `p8b75-v` bleibt beim lokalen DisplayLink-Image. Für Leiste und Dock dort Basis- und DisplayLink-Image neu bauen; ob sich das vor der Rückgabe lohnt, entscheidet der Nutzer.
