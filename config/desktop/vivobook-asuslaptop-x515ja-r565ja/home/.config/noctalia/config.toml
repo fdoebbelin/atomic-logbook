@@ -43,12 +43,21 @@ show_label = false
 hide_when_plugged = true
 
 [dock]
-enabled = true
-icon_size = 40
-# Only running apps, only those on the dock's monitor
+# Off by default, switched on for one monitor below
+enabled = false
+# Half the previous height (34 instead of 68; 12 are fixed), icons closer together
+icon_size = 22
+cross_axis_padding = 0
+main_axis_padding = 8
+item_spacing = 0
+# Running apps of all monitors and workspaces, collected on the laptop display.
+# active_monitor_only would also hide apps on invisible Sway workspaces.
 pinned = []
 show_running = true
-active_monitor_only = true
+active_monitor_only = false
+
+[dock.monitor.eDP-1]
+enabled = true
 
 # Idle handling was switched off in v4 on this machine; same values as on
 # the Yoga 920.

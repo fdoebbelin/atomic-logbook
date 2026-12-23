@@ -2,12 +2,30 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Dock halb so hoch, Symbole enger
+
+- **Anlass:** Wunsch des Nutzers.
+- **Änderung:** vom Agenten ausgeführt, in `~/.config/noctalia/config.toml` (Sicherung `config.toml.bak-2026-12-23-dock-size`), Abschnitt `[dock]`: `icon_size = 22` (vorher 40), `cross_axis_padding = 0` (8), `main_axis_padding = 8` (16), `item_spacing = 0` (6). Auch in der gemeinsamen Vorgabe in NoctaRow.
+- **Ergebnis:** Reservierte Höhe laut Sway 33 px statt rund 68 px (vorher aus dem Screenshot gemessen). Noctalia rechnet um jedes Symbol etwa 12 px dazu; negative Werte für `item_spacing` setzt es auf 0. Noch enger geht es nur mit kleineren Symbolen.
+- **Rückweg:** `cp ~/.config/noctalia/config.toml.bak-2026-12-23-dock-size ~/.config/noctalia/config.toml; noctalia msg config-reload`
+- **Image-Stand:** `localhost/noctarow:45`, Version 45.20261223.0
+
+### 2026-12-23 – Dock sammelt alle Programme auf dem Laptop-Display
+
+- **Anlass:** Unter Noctalia 5 zeigte das Dock nur die Programme des sichtbaren Workspace, unter v4 die des ganzen Monitors.
+- **Ursache:** `active_monitor_only = true` blendet unter Sway auch Fenster auf verdeckten Workspaces aus (am Rechner getestet). Vermutlich meldet Sway sie als „auf keinem Monitor“, _unbestätigt_. Eine Dock-Einstellung für Workspaces gibt es nicht.
+- **Änderung:** vom Agenten ausgeführt, in `~/.config/noctalia/config.toml` (Sicherung `config.toml.bak-2026-12-23-dock`): `[dock]` mit `enabled = false` und `active_monitor_only = false`, dazu `[dock.monitor.eDP-1]` mit `enabled = true`. Danach `noctalia msg config-reload`. In NoctaRow stehen die Dock-Einstellungen in der gemeinsamen Vorgabe, die Monitorwahl in `hosts/<name>/noctalia.toml`.
+- **Ergebnis:** Mit HDMI-Monitor per Screenshot geprüft: Das Dock erscheint nur auf `eDP-1` und zeigt die Programme beider Monitore und aller Workspaces. Entscheidung des Nutzers: bleibt so. _Unbestätigt:_ Verhalten, wenn `eDP-1` ausgeschaltet ist (dann vermutlich kein Dock).
+- **Alternative, getestet und nicht gewählt:** Leisten-Widget `taskbar` mit `group_by_workspace = true` zeigt je Monitor nur dessen Programme, über alle Workspaces.
+- **Rückweg:** `cp ~/.config/noctalia/config.toml.bak-2026-12-23-dock ~/.config/noctalia/config.toml; noctalia msg config-reload`
+- **Image-Stand:** `localhost/noctarow:45`, Version 45.20261223.0
+
 ### 2026-12-23 – Leiste rechts: nur Pfeil, Akku und Eule
 
 - **Anlass:** Wunsch des Nutzers: Neben der Eule soll nur das Akkusymbol stehen, und das nur im Akkubetrieb. Alles andere soll hinter einen Pfeil.
 - **Änderung:** vom Agenten ausgeführt, in `~/.config/noctalia/config.toml` (Sicherung `config.toml.bak-2026-12-23`): `end = ["tray", "battery", "control-center"]`, `[widget.tray]` mit `drawer = true`, `[widget.battery]` mit `show_label = false` und `hide_when_plugged = true`. Danach `noctalia msg config-reload`. Gleiche Datei nach `config/desktop/` und NoctaRow `hosts/asus-x515ja/noctalia.toml` kopiert.
 - **Befund:** Die Schublade hinter dem Pfeil nimmt laut Doku nur Tray-Symbole auf (hier NetworkManager und Blueman). Lautstärke, Helligkeit und Mitteilungen stehen deshalb nicht mehr in der Leiste, sondern nur im Kontrollzentrum (Eule).
-- **Ergebnis:** `noctalia config validate` ohne Fehler. Screenshot im Akkubetrieb: Pfeil, Akku ohne Prozentzahl, Eule. _Unbestätigt:_ Das Akkusymbol verschwindet am Netzteil; die Schublade öffnet sich beim Klick auf den Pfeil (`noctalia msg panel-open tray-drawer` zeigte nichts an).
+- **Ergebnis:** `noctalia config validate` ohne Fehler. Screenshot im Akkubetrieb: Pfeil, Akku ohne Prozentzahl, Eule. Vom Nutzer am Gerät bestätigt: Das Akkusymbol verschwindet am Netzteil, die Schublade öffnet sich beim Klick auf den Pfeil (`noctalia msg panel-open tray-drawer` zeigte dagegen nichts an).
 - **Nachtrag, gemeinsame Vorgabe:** Auf Wunsch des Nutzers liegt die Leiste in NoctaRow jetzt für alle Rechner unter `overlay/etc/xdg/noctalia/config.toml` (Commit `1e9d9ba`, noch in keinem Image). `hosts/<name>/noctalia.toml` enthält nur noch Abweichungen. Mit `noctalia config export full` verglichen: Für das VivoBook ergibt sich dieselbe Konfiguration wie jetzt. `~/.config/noctalia/config.toml` auf dem Rechner bleibt bis zum neuen Image vollständig, sonst erscheint die Standardleiste.
 - **Rückweg:** `cp ~/.config/noctalia/config.toml.bak-2026-12-23 ~/.config/noctalia/config.toml; noctalia msg config-reload`
 - **Image-Stand:** `localhost/noctarow:45`, Version 45.20261223.0
