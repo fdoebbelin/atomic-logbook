@@ -5,7 +5,7 @@
 | Stand | 2026-12-23 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
 | Branch | `main` @ `246a473` (vor den Commits dieser Übergabe) |
-| Uncommittet | nichts; NoctaRow: `main` @ `2813a8a`, gepusht |
+| Uncommittet | nichts; NoctaRow: `main` @ `2def120`, gepusht |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
 ## Ziel
@@ -28,9 +28,9 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 2. Vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 **Gemeinsames Image über quay.io (ADR 0002), Ablauf in `docs/runbooks/noctarow-image.md`:**
-1. Der Nutzer will vor dem Build evtl. noch Anpassungen machen: erst nachfragen.
-2. Auf dem VivoBook bauen und im Container prüfen (Agent, auf Auftrag).
-3. `podman login quay.io` (Nutzer), dann `noctarow release`, nach dem Test `noctarow promote`. Beide Befehle sind neu und noch nicht gegen quay.io gelaufen.
+1. Erledigt (2026-12-23, VivoBook): Image gebaut, im Container geprüft und als `:45.20261223.1` und `:45` hochgeladen (Image-ID `910782254d0c`, Overlay-Stand NoctaRow `5c93aad`). Abruf ohne Anmeldung klappt, kein Ablaufdatum.
+2. Der erste Upload `:45.20261223` erbte vom Fedora-Basis-Image `quay.expires-after=4w` und verschwindet am 2027-01-20 von selbst. Nicht freigeben. In NoctaRow behoben (`2def120`).
+3. Offen: `noctarow promote 45.20261223.1` (nur auf Auftrag; Anmeldung gilt bis zum Neustart; Anleitung: NoctaRow `docs/04`).
 4. VivoBook, dann Yoga auf `quay.io/metarow/noctarow:stable` umstellen, nach dem Neustart `scripts/apply-host.sh`. Bringt Leiste und Dock mit.
 5. kanshi-Platzhalter `"Dell Inc. DELL P1911 *"` am VivoBook mit dem Dell-Monitor prüfen.
 
@@ -58,6 +58,7 @@ Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (20
 - Ältere Entscheidungen und Notizen: `git show b2b9e8a:HANDOFF.md`, `git show 7a32869:HANDOFF.md`, `git show ed2802b:HANDOFF.md`.
 
 ## Sackgassen und Erkenntnisse
+- Scan auf quay.io (2026-12-23): 12 kritische Meldungen, alle in Paketen des Fedora-Basis-Images. Offen sind laut Abgleich mit den Fedora-Paketänderungen CVE-2026-112398 und CVE-2026-96639 in `python3-pillow` (nur von `hplip` gebraucht, noch kein Update in Fedora 45). Neu bauen, sobald Fedora aktualisiert. Podman ist ein Fehlalarm, certifi nutzt die Zertifikatsliste des Systems.
 - Vor `scripts/apply-host.sh --apply` den Lauf ohne `--apply` ansehen. Für `p8b75-v` ist die Tastaturdatei des Rechners übernommen (die in NoctaRow wich ab); geprüft ist das nur gegen die Momentaufnahme.
 - Gleiche Image-Referenz, neuer Inhalt: `noctarow build --no-cache`, `noctarow to-root`, `sudo rpm-ostree upgrade`; `bootc switch` tut dann nichts.
 - `bootc switch` verdrängt nicht gepinnte alte Deployments. Vorher pinnen, was als Rückweg bleiben soll.
@@ -75,7 +76,7 @@ Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (20
 - NoctaRow: `Containerfile`, `overlay/`, `scripts/noctarow.nu`
 
 ## Nicht in Git
-- Die `:45`-Images liegen nur lokal auf `p8b75-v`, Yoga und VivoBook. Auf quay.io liegt noch nichts.
+- Die `:45`-Images liegen nur lokal auf `p8b75-v`, Yoga und VivoBook. Auf quay.io liegt `:45.20261223.1`, noch nicht als `:stable` freigegeben.
 - NoctaRow und Poststelle auf dem Zielrechner vorher pullen. Der zweite NoctaRow-Remote `origin` war vom Yoga nicht erreichbar und ist nicht aktualisiert.
 - Yoga: Sicherung `~/.local/share/keyrings.bak-2026-12-22`, kann später weg.
 - VivoBook: Sicherung `~/.local/share/keyrings.bak-2026-12-23` (kann später weg), Zwischenschichten eines gescheiterten Builds, `docker.io/koalaman/shellcheck:stable`, alte Fassung `~/.local/share/winpe/start-winpe.orig`. Skill `/handoff` ist dort evtl. veraltet.
