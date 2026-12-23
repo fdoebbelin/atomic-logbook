@@ -32,7 +32,7 @@ Das Skript liest `hostnamectl | grep -i "hardware model"` und macht daraus einen
 | [`vivobook-asuslaptop-x515ja-r565ja`](hosts/vivobook-asuslaptop-x515ja-r565ja/) | Fedora Sway Atomic (Image `noctarow`) | Zweiter Dozentenrechner; bereitet Lehrprojekte vor | erfasst |
 | _offen_ | | | noch nicht erfasst |
 
-Jeder Rechner bekommt einen Ordner `hosts/<id>/` mit Steckbrief (`README.md`, aktueller Zustand) und Logbuch (`log.md`, Verlauf). Konfiguration, die nur für diesen Rechner gilt, liegt in `hosts/<id>/files/` und wird mit `scripts/apply-host.sh` eingespielt. Vorlagen liegen in [`hosts/_template/`](hosts/_template/).
+Jeder Rechner bekommt einen Ordner `hosts/<id>/` mit Steckbrief (`README.md`, aktueller Zustand) und Logbuch (`log.md`, Verlauf). Gemeinsame Konfiguration für alle Rechner liegt in `hosts/_default/files/`, Abweichungen eines Rechners in `hosts/<id>/files/`. `scripts/apply-host.sh` spielt beides ein (siehe [ADR 0003](docs/decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md)). Vorlagen liegen in [`hosts/_template/`](hosts/_template/).
 
 ## Aufbau
 
@@ -42,7 +42,8 @@ atomic-logbook/
 ├── AGENTS.md                 Regeln für KI-Agenten
 ├── CLAUDE.md                 bindet AGENTS.md für Claude Code ein
 ├── HANDOFF.md                aktueller Stand und nächste Schritte
-├── hosts/<id>/               Steckbrief, Logbuch und eigene Konfiguration (files/) je Rechner
+├── hosts/_default/           gemeinsame Konfiguration (files/) für alle Rechner
+├── hosts/<id>/               Steckbrief, Logbuch und Abweichungen (files/) je Rechner
 ├── scripts/                  Hilfsskripte (machine-id.sh, apply-host.sh,
 │                             collect-desktop-config.sh, build-rio.sh,
 │                             create-tauri-dev.sh, start-winpe.sh, …)
@@ -68,7 +69,7 @@ atomic-logbook/
    4. das eigene Image (NoctaRow), für Systemnahes, das jeder Rechner braucht
    5. `rpm-ostree install` (Layering), nur als dokumentierte Ausnahme
 3. **Ein Rückweg.** Vor riskanten Schritten (Rebase, Kernel-Argumente, Firmware) wird das aktuelle Deployment gepinnt, damit ein Rollback immer möglich bleibt.
-4. **Konfiguration statt Notiz.** Was auf mehr als einem Rechner nötig ist, wird eine Datei in `config/` oder Teil des Images.
+4. **Konfiguration statt Notiz.** Was auf mehr als einem Rechner nötig ist, wird eine Datei in `hosts/_default/` oder `config/` oder Teil des Images.
 
 ## Arbeiten mit KI-Agenten
 

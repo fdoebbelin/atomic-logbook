@@ -2,6 +2,14 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Konfiguration in Vorgabe und Abweichung getrennt
+
+- **Anlass:** Idee des Nutzers, siehe [ADR 0003](../../docs/decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md).
+- **Änderung:** vom Agenten ausgeführt mit `scripts/apply-host.sh --apply`, danach `noctalia msg config-reload`: `~/.config/noctalia/10-default.toml` neu (Vorgabe für alle), `config.toml` auf Dock-Monitor, Ruhezustand im Akkubetrieb und angeheftete Programme gekürzt. `20-no-swaybg.conf` kommt jetzt aus der Vorgabe, auf dem Rechner unverändert.
+- **Ergebnis:** `noctalia config validate` ohne Fehler, `noctalia config export full` vorher und nachher gleich.
+- **Rückweg:** `rm ~/.config/noctalia/10-default.toml; cp ~/.local/state/atomic-logbook/backup/20261223-143401/home/.config/noctalia/config.toml ~/.config/noctalia/config.toml; noctalia msg config-reload`
+- **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0
+
 ### 2026-12-23 – Starter links unter der Rakete, weniger Knöpfe
 
 - **Anlass:** Wunsch des Nutzers: Starter links unter der Rakete, mit den Tabs für angeheftete und zuletzt benutzte Programme und Kategorien, sonst nur App-Icons.

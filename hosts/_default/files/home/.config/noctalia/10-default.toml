@@ -1,0 +1,72 @@
+# Noctalia 5: defaults for all machines (~/.config/noctalia/10-default.toml).
+#
+# Noctalia merges, later ones win:
+#   /etc/xdg/noctalia/config.toml           from the image: bar and dock
+#   ~/.config/noctalia/10-default.toml      this file
+#   ~/.config/noctalia/config.toml          deviations of a single machine,
+#                                           hosts/<id>/files/ in atomic-logbook
+#   ~/.local/state/noctalia/settings.toml   changes made in the settings window
+# Lists are replaced as a whole, not extended.
+
+[theme]
+mode = "dark"
+source = "builtin"
+builtin = "Noctalia"
+
+# Suspend is set per machine, the name of the power adapter differs
+[idle]
+behavior_order = ["lock", "screen-off"]
+
+[idle.behavior.lock]
+enabled = true
+timeout = 300
+action = "lock"
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 360
+action = "screen_off"
+
+[battery]
+warning_threshold = 20
+
+[weather]
+enabled = false
+
+# Everything is configured here, so skip the first-start wizard
+[shell]
+setup_wizard_enabled = false
+
+[shell.panel]
+# Top left corner, below the rocket
+launcher_placement = "floating"
+launcher_position = "top_left"
+# Control center: top right under the bar, narrower than the default (700)
+control_center_placement = "floating"
+control_center_position = "top_right"
+
+[control_center]
+width = 560
+
+[shell.session]
+grid = true
+
+[shell.launcher]
+# Tabs (recent, pinned, all, categories, providers) only exist in "full"
+layout = "full"
+default_view = "pinned"
+show_app_origin_indicator = false
+show_settings_button = false
+show_session_button = false
+app_grid = true
+# Larger icons; 560 is about the minimum width of the panel
+compact = false
+width = 560
+
+# Smaller text, mainly for the names in the launcher grid. There is no
+# launcher-only setting, so this affects every panel. The bar is scaled back.
+[accessibility]
+font_scale = 0.8
+
+[bar.default]
+font_scale = 1.25

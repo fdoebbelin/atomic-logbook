@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Compare the managed files of this machine (hosts/<id>/files/) with the
-# system and, with --apply, install them.
+# Compare the managed files with the system and, with --apply, install them.
 #
-#   hosts/<id>/files/etc/...   -> /etc/...   (uses sudo)
-#   hosts/<id>/files/home/...  -> $HOME/...
+#   hosts/_default/files/      defaults for all machines
+#   hosts/<id>/files/          this machine only; replaces a default file with
+#                              the same path
+#
+#   files/etc/...   -> /etc/...   (uses sudo)
+#   files/home/...  -> $HOME/...
+#
+# A machine with a file hosts/<id>/no-defaults does not get the defaults.
 #
 # Without --apply nothing is changed. Files that get replaced are saved to
 # ~/.local/state/atomic-logbook/backup/<timestamp>/ first.
@@ -33,9 +38,30 @@ for arg in "$@"; do
 done
 [[ -n "$id" ]] || id="$("$repo/scripts/machine-id.sh")"
 
-src="$repo/hosts/$id/files"
-if [[ ! -d "$src" ]]; then
-  echo "no managed files: hosts/$id/files" >&2
+# A typo in the ID must not install the defaults on their own
+if [[ "$id" == _* || ! -d "$repo/hosts/$id" ]]; then
+  echo "unknown machine: hosts/$id" >&2
+  exit 1
+fi
+
+sources=("$repo/hosts/$id/files")
+if [[ -e "$repo/hosts/$id/no-defaults" ]]; then
+  echo "defaults: not used (hosts/$id/no-defaults)"
+else
+  sources+=("$repo/hosts/_default/files")
+fi
+
+# Relative path -> file to install; the machine's own files come first
+declare -A files=()
+for src in "${sources[@]}"; do
+  [[ -d "$src" ]] || continue
+  while IFS= read -r -d '' file; do
+    rel="${file#"$src"/}"
+    [[ -n "${files[$rel]:-}" ]] || files[$rel]="$file"
+  done < <(find "$src" -type f -print0)
+done
+if ((${#files[@]} == 0)); then
+  echo "no managed files for $id" >&2
   exit 1
 fi
 
@@ -44,8 +70,8 @@ backup="$state/atomic-logbook/backup/$(date +%Y%m%d-%H%M%S)"
 changed=0
 skipped=0
 
-while IFS= read -r -d '' file; do
-  rel="${file#"$src"/}"
+while IFS= read -r -d '' rel; do
+  file="${files[$rel]}"
   case "$rel" in
     etc/*) target="/$rel" ;;
     home/*) target="$HOME/${rel#home/}" ;;
@@ -64,9 +90,9 @@ while IFS= read -r -d '' file; do
     continue
   fi
 
-  # The machine's noctalia file only holds deviations; bar and dock come from
-  # the image. Without them the stock bar would show up.
-  if [[ "$rel" == home/.config/noctalia/config.toml &&
+  # The noctalia files only hold deviations; bar and dock come from the image.
+  # Without them the stock bar would show up.
+  if [[ "$rel" == home/.config/noctalia/*.toml &&
     ! -f /etc/xdg/noctalia/config.toml ]]; then
     echo "skipped: $target (image has no /etc/xdg/noctalia/config.toml yet)"
     skipped=$((skipped + 1))
@@ -76,7 +102,7 @@ while IFS= read -r -d '' file; do
   changed=$((changed + 1))
   if [[ -e "$target" ]]; then
     echo "differs: $target"
-    diff -u --label "system: $target" --label "repo: $rel" "$target" "$file" || true
+    diff -u --label "system: $target" --label "repo: ${file#"$repo"/}" "$target" "$file" || true
   else
     echo "new:     $target"
   fi
@@ -92,7 +118,7 @@ while IFS= read -r -d '' file; do
     install -D -m "$mode" -- "$file" "$target"
   fi
   echo "written: $target"
-done < <(find "$src" -type f -print0 | sort -z)
+done < <(printf '%s\0' "${!files[@]}" | sort -z)
 
 echo
 if ((apply)); then

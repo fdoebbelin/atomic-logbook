@@ -56,7 +56,7 @@ kanshictl reload
 noctalia msg config-reload
 ```
 
-Der erste Aufruf zeigt nur die Unterschiede. Steht dort eine Änderung, die auf dem Rechner bleiben soll, zuerst die Datei unter `hosts/<id>/files/` anpassen.
+Der erste Aufruf zeigt nur die Unterschiede. Steht dort eine Änderung, die auf dem Rechner bleiben soll, zuerst die Datei im Repository anpassen: gilt sie für alle Rechner, unter `hosts/_default/files/`, sonst unter `hosts/<id>/files/` ([ADR 0003](../decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md)).
 
 **Rückweg:** Dateien aus `~/.local/state/atomic-logbook/backup/<zeitpunkt>/` zurückkopieren.
 

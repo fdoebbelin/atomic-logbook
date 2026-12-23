@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | angenommen |
+| Status | teilweise ersetzt durch [ADR 0003](0003-vorgaben-fuer-alle-rechner-im-logbuch.md) (gemeinsame Konfiguration) |
 | Datum | 2026-12-23 |
 | Ersetzt | [ADR 0001](0001-image-im-projekt-noctarow.md), soweit es Vorgaben je Rechner und den Bau auf jedem Rechner betrifft |
 

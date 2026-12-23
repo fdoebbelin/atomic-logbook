@@ -1,80 +1,26 @@
-# Noctalia 5 on the ASUS X515JA, carried over by hand from the v4 settings
-# on the machine. Goes to ~/.config/noctalia/config.toml.
-# Changes made in the settings window are stored separately in
-# ~/.local/state/noctalia/settings.toml and take precedence.
+# Noctalia 5 on the ASUS X515JA: only what differs from the defaults in
+# hosts/_default/files/home/.config/noctalia/10-default.toml.
+# Goes to ~/.config/noctalia/config.toml.
 
-[theme]
-mode = "dark"
-source = "builtin"
-builtin = "Noctalia"
-
-# The bar comes from the image: /etc/xdg/noctalia/config.toml
-
-# Dock settings come from the image, too. Shown on the laptop display only.
+# The dock comes from the image. Shown on the laptop display only.
 [dock]
 enabled = false
 
 [dock.monitor.eDP-1]
 enabled = true
 
-# Idle handling was switched off in v4 on this machine; same values as on
-# the Yoga 920.
+# Suspend only when running on battery; the screen is locked before suspend
+# by default (lockscreen.lock_before_suspend). The adapter is AC0 here.
 [idle]
 behavior_order = ["lock", "screen-off", "suspend-on-battery"]
 
-[idle.behavior.lock]
-enabled = true
-timeout = 300
-action = "lock"
-
-[idle.behavior.screen-off]
-enabled = true
-timeout = 360
-action = "screen_off"
-
-# Suspend only when running on battery; the screen is locked before suspend
-# by default (lockscreen.lock_before_suspend). The adapter is AC0 here.
 [idle.behavior.suspend-on-battery]
 enabled = true
 timeout = 1800
 action = "command"
 command = "[ \"$(cat /sys/class/power_supply/AC0/online)\" = 0 ] && systemctl suspend"
 
-[battery]
-warning_threshold = 20
-
-[weather]
-enabled = false
-
-# Everything is configured here, so skip the first-start wizard
-[shell]
-setup_wizard_enabled = false
-
-# Control center: top right under the bar, narrower than the default (700)
-[shell.panel]
-# Top left corner, below the rocket
-launcher_placement = "floating"
-launcher_position = "top_left"
-control_center_placement = "floating"
-control_center_position = "top_right"
-
-[control_center]
-width = 560
-
-[shell.session]
-grid = true
-
 [shell.launcher]
-# Tabs (recent, pinned, all, categories, providers) only exist in "full"
-layout = "full"
-default_view = "pinned"
-show_app_origin_indicator = false
-show_settings_button = false
-show_session_button = false
-app_grid = true
-# Larger icons; 560 is about the minimum width of the panel
-compact = false
-width = 560
 pinned = [
   "org.mozilla.firefox",
   "md.obsidian.Obsidian",
@@ -84,11 +30,3 @@ pinned = [
   "com.google.Chrome.flextop.chrome-ompifgpmddkgmclendfeacglnodjjndh-Default",
   "thunar",
 ]
-
-# Smaller text, mainly for the names in the launcher grid. There is no
-# launcher-only setting, so this affects every panel. The bar is scaled back.
-[accessibility]
-font_scale = 0.8
-
-[bar.default]
-font_scale = 1.25

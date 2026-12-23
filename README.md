@@ -32,7 +32,7 @@ The script reads `hostnamectl | grep -i "hardware model"` and turns the result i
 | [`vivobook-asuslaptop-x515ja-r565ja`](hosts/vivobook-asuslaptop-x515ja-r565ja/) | Fedora Sway Atomic (`noctarow` image) | Second lecturer machine; prepares teaching projects | recorded |
 | _tbd_ | | | not yet recorded |
 
-Each machine gets a folder `hosts/<id>/` with a profile (`README.md`, current state) and a log (`log.md`, history). Configuration that applies to this machine only is in `hosts/<id>/files/` and is installed with `scripts/apply-host.sh`. Templates are in [`hosts/_template/`](hosts/_template/).
+Each machine gets a folder `hosts/<id>/` with a profile (`README.md`, current state) and a log (`log.md`, history). Shared configuration for all machines is in `hosts/_default/files/`, deviations of a single machine are in `hosts/<id>/files/`. `scripts/apply-host.sh` installs both (see [ADR 0003](docs/decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md), in German). Templates are in [`hosts/_template/`](hosts/_template/).
 
 ## Layout
 
@@ -42,7 +42,8 @@ atomic-logbook/
 ├── AGENTS.md                 rules for AI agents
 ├── CLAUDE.md                 imports AGENTS.md for Claude Code
 ├── HANDOFF.md                current state and next steps between sessions
-├── hosts/<id>/               profile, log and own configuration (files/) for each machine
+├── hosts/_default/           shared configuration (files/) for all machines
+├── hosts/<id>/               profile, log and deviations (files/) for each machine
 ├── scripts/                  helper scripts (machine-id.sh, apply-host.sh,
 │                             collect-desktop-config.sh, build-rio.sh,
 │                             create-tauri-dev.sh, start-winpe.sh, …)
@@ -68,7 +69,7 @@ atomic-logbook/
    4. the custom image (NoctaRow), for system-level things every machine needs
    5. `rpm-ostree install` (layering), only as a documented exception
 3. **A way back.** Before risky steps (rebase, kernel arguments, firmware), pin the current deployment so a rollback is always possible.
-4. **Configuration over notes.** Anything that has to be done on more than one machine becomes a file in `config/` or part of the image.
+4. **Configuration over notes.** Anything that has to be done on more than one machine becomes a file in `hosts/_default/` or `config/`, or part of the image.
 
 ## Working with AI agents
 

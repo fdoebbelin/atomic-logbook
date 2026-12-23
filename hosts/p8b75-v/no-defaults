@@ -1,0 +1,2 @@
+scripts/apply-host.sh does not install hosts/_default/ on this machine.
+Reason: it is returned at the end of December 2026 (ADR 0003).
