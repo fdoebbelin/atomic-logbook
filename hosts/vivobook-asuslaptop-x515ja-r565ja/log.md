@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Dateien aus `hosts/<id>/files/` eingespielt
+
+- **Anlass:** letzter Schritt der Umstellung auf das gemeinsame Image, siehe Eintrag darunter.
+- **Änderung:** nach Zustimmung des Nutzers vom Agenten ausgeführt: `scripts/apply-host.sh --apply`, danach `swaymsg reload`, `kanshictl reload`, `noctalia msg config-reload`. Ersetzt wurden `~/.config/kanshi/config` (Platzhalter statt Seriennummer) und `~/.config/noctalia/config.toml` (nur noch Abweichungen, Leiste und Dock kommen aus dem Image).
+- **Ergebnis:** Ein zweiter Lauf von `scripts/apply-host.sh` zeigt keine Unterschiede. `noctalia config validate` ohne Fehler, `noctalia config export full` vorher und nachher gleich. kanshi wendet `mobil` an. Screenshot im Akkubetrieb: Leiste mit Pfeil, Akku und Eule, Dock auf `eDP-1`. WLAN verbunden, GitHub erreichbar.
+- **Am Gerät geprüft:** Pfeil und Deckel klappen (vom Nutzer bestätigt). Laut Journal schläft das Gerät mit S3 ein und wacht beim Aufklappen auf; `systemd-suspend.service` meldet dabei weiter den bekannten Fehler `Failed to freeze unit 'user.slice'`.
+- **Offen:** Platzhalter `"Dell Inc. DELL P1911 *"` mit dem Dell-Monitor, _unbestätigt_.
+- **Rückweg:** Dateien aus `~/.local/state/atomic-logbook/backup/20261223-141507/home/` nach `~/` zurückkopieren, danach neu laden wie oben.
+- **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0
+
 ### 2026-12-23 – Umstellung auf das gemeinsame Image von quay.io
 
 - **Anlass:** Auftrag des Nutzers, siehe [ADR 0002](../../docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md).
@@ -14,7 +24,7 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
   Noch nicht ausgeführt: `scripts/apply-host.sh --apply` für kanshi (Platzhalter statt Seriennummer) und die gekürzte Noctalia-Datei.
 - **Vorher geprüft:** laufendes Deployment ist Index 0, keine gelayerten Pakete, Fedora 44 bereits gepinnt, 1,3 GB frei in `/boot`. Image im Container geprüft, `:stable` ohne Anmeldung abrufbar und ohne Ablaufdatum.
 - **Ergebnis:** Nach dem Neustart (13:37 Uhr) läuft laut `rpm-ostree status` `quay.io/metarow/noctarow:stable` mit dem erwarteten Digest. `localhost/noctarow:45` und Fedora 44 sind gepinnt. Sway, kanshi und Noctalia laufen, fehlgeschlagen sind nur die bekannten Dienste `systemd-remount-fs.service` und `user@961.service`. `scripts/apply-host.sh` ohne `--apply` zeigt nur die zwei erwarteten Unterschiede (kanshi, Noctalia).
-- **Offen:** Dateien einspielen, danach Leiste, Dock, WLAN, Deckel und Dell-Monitor am Gerät prüfen.
+- **Offen:** nichts, Dateien eingespielt und geprüft, siehe Eintrag darüber.
 - **Rückweg:** im GRUB-Menü das gepinnte Deployment `localhost/noctarow:45` wählen oder `sudo bootc rollback` und neu starten. Dateien aus `~/.local/state/atomic-logbook/backup/<zeitpunkt>/` zurückkopieren.
 - **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0 (vorher `localhost/noctarow:45`, gleiche Version)
 
