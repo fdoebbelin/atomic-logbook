@@ -4,14 +4,15 @@
 |---|---|
 | Stand | 2026-12-23 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
-| Branch | `main` @ `029a8be` (vor dem Commit dieser Übergabe) |
-| Uncommittet | nichts; NoctaRow: `main` @ `1e9d9ba`, gepusht |
+| Branch | `main` @ `37191a8` (vor den Commits dieser Übergabe) |
+| Uncommittet | nichts; NoctaRow: `main` @ `7d8fb6c`, gepusht |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Zu erfassen ist nur noch der KI-PC (NVIDIA). Das gemeinsame Image entsteht im Projekt NoctaRow (`~/Projekte/NoctaRow`).
 
 ## Zuletzt erledigt
+- Dock (2026-12-23): halb so hoch, sammelt alle Programme auf dem Laptop-Display, auf dem VivoBook aktiv und vom Nutzer so gewollt. In NoctaRow für alle Rechner vorbereitet; für `p8b75-v` fehlt noch der Hauptmonitor (`VGA-1`, `HDMI-A-1` oder `DVI-I-1`), bis dahin dort wie bisher.
 - Leiste (2026-12-23): rechts nur Pfeil (Tray), Akku im Akkubetrieb und Eule. Auf dem VivoBook aktiv. In NoctaRow als gemeinsame Vorgabe `overlay/etc/xdg/noctalia/config.toml` angelegt, `hosts/<name>/noctalia.toml` auf Abweichungen gekürzt. Noch kein Image damit gebaut.
 - VivoBook (2026-12-23): von Fedora 44 auf `localhost/noctarow:45` gewechselt, gelayerte Pakete entfernt, Fedora 44 gepinnt. Steckbrief, `config/desktop/` und `docs/runbooks/windows-vm.md` angepasst.
 - Yoga: von Fedora 44 auf `localhost/noctarow:45` gewechselt (Noctalia 5.8.0, Noctalia-Greeter). Nach dem Neustart geprüft; Entsperren, Deckel und Toolbx hat der Nutzer bestätigt. Fedora 44 ist gepinnt.
@@ -26,7 +27,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 1. Nach einem Ruhezustand `journalctl -b -u systemd-suspend.service` prüfen: Steht dort auch `Failed to freeze unit 'user.slice'`? Yoga und VivoBook zeigen den Fehler beide. Ein Umweg (siehe Yoga-Logbuch, „Befund Ruhezustand“) gehört deshalb nach NoctaRow, nicht auf einzelne Rechner; ob er kommt, entscheidet der Nutzer.
 2. Vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
-**Gemeinsame Leiste ausrollen:** je Rechner Image neu bauen (`noctarow build --no-cache`, `noctarow to-root`, `sudo rpm-ostree upgrade`, Neustart), erst danach die gekürzte `noctalia.toml` einspielen. Vorher `noctarow apply-host` nicht ausführen, sonst erscheint die Standardleiste. Auf `p8b75-v` kommt dabei der Pfeil neu neben die Eule.
+**Gemeinsame Leiste und Dock ausrollen:** Am VivoBook bestätigt. Der Nutzer möchte vor dem Image-Build noch weitere Anpassungen machen (2026-12-23), also erst nachfragen. Danach je Rechner Image neu bauen (`noctarow build --no-cache`, `noctarow to-root`, `sudo rpm-ostree upgrade`, Neustart), erst danach die gekürzte `noctalia.toml` einspielen. Vorher `noctarow apply-host` nicht ausführen, sonst erscheint die Standardleiste. Auf `p8b75-v` kommt dabei der Pfeil neu neben die Eule.
 
 Danach, je nach Rechner:
 - **VivoBook:** Auf Fedora 45 gewechselt und geprüft (Logbuch 2026-12-23). Am Gerät noch zu testen: Skalierung im Greeter, Ruhezustand nach 30 min im Akkubetrieb, IPv6 in einem anderen WLAN als dem Telefon-Hotspot (WLAN über IPv4 klappt). Deckel und Ruhezustand klappen, aber mit demselben Suspend-Fehler wie auf dem Yoga. Mit externem Monitor ignoriert logind den Deckel absichtlich.
