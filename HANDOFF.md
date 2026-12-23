@@ -25,7 +25,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 2. Vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 Danach, je nach Rechner:
-- **VivoBook:** entscheiden, ob es auf Fedora 45 wechselt. Vorher `hosts/asus-x515ja/` mit dem Rechner vergleichen und dort `noctalia.toml` anlegen (Vorlage: `hosts/yoga920/noctalia.toml`), sonst sind Sperre und Bildschirm-aus ausgeschaltet. Ablauf wie im Yoga-Logbuch vom 2026-12-22.
+- **VivoBook:** Wechsel auf `localhost/noctarow:45` ist vorbereitet (Logbuch 2026-12-23), aber noch nicht ausgeführt. Nach dem Neustart die dort unter „Unbestätigt“ genannten Punkte prüfen, Steckbrief anpassen, `config/desktop/` neu sammeln. Dazu NoctaRow `hosts/asus-x515ja/` committen.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 - **Yoga:** prüfen: Ruhezustand nach 30 min im Akkubetrieb, externer Monitor, Ausschalten (WLAN-Test: 3 Läufe, 0 Hänger, alle unter Fedora 44), Flatpak-Timer ohne Netz, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`. Aufräumen: `sudo podman images`, Nextcloud-Ordner (112 GB).
 - **Yoga und `p8b75-v`:** Läuft Fedora 45 dauerhaft stabil, die Pins der alten Deployments lösen und SDDM aus dem Image nehmen.
@@ -35,15 +35,13 @@ Kleinere Punkte:
 - NoctaRow: `docs/06` nennt noch `:44` und `pgrep -a qs`; einzelne 44er-Verweise in `docs/10`, `13`, `19` bis `22`. Dem 45er-Image fehlen die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC: Bedarf klären. Skript zum Vergleich von `hosts/<name>/` mit dem Rechner fehlt (ADR 0001).
 
 ## Kandidaten fürs eigene Image
-| Paket | Rechner | Grund |
-|---|---|---|
-| `qemu-kvm`, `edk2-ovmf` | `vivobook-asuslaptop-x515ja-r565ja` | Windows-VM auf echtem Datenträger, siehe `docs/runbooks/windows-vm.md` |
+Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (2026-12-23) nur ein Test.
 
 ## Entscheidungen
 - Image nur in NoctaRow bauen – Build und Doku sind dort vorhanden (verworfen: Umzug nach `image/` in dieses Repository). Einzelheiten in ADR 0001.
 - Umstieg erst nach fehlerfreiem Build samt `bootc container lint` und Test im Container – eine CI gibt es noch nicht.
 - Suspend-Fehler auf dem Yoga vorerst nicht umgehen – der Ruhezustand klappt trotzdem.
-- Das VivoBook bleibt bis zu einer neuen Entscheidung bei Noctalia 4 und Fedora 44. Diese Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt (letzter Repo-Stand `936b1e9`). `qemu-kvm` und `edk2-ovmf` bleiben dort gelayert.
+- Das VivoBook wechselt auf Fedora 45 mit Noctalia 5 (Nutzer, 2026-12-23), ohne die gelayerten Pakete. 44er-Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt.
 - GitHub-Projekte als `github.com/<github-user>/<projekt>` nennen. Befehle für den Nutzer in Nushell-Syntax, kurze Zeilen; `sudo` und Neustarts führt der Nutzer selbst aus. Commit und Push nur auf Auftrag.
 - Ältere Entscheidungen und Notizen: `git show b2b9e8a:HANDOFF.md`, `git show 7a32869:HANDOFF.md`, `git show ed2802b:HANDOFF.md`.
 

@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Umstieg auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter vorbereitet
+
+- **Anlass:** Auftrag des Nutzers. Hebt die Entscheidung vom 2026-12-15 auf (Noctalia 4 und Fedora 44 behalten).
+- **Entscheidung (Nutzer, 2026-12-23):** Die gelayerten Pakete `qemu-kvm` und `edk2-ovmf` waren nur ein Test und fallen beim Wechsel weg. `start-winpe` läuft danach nicht mehr.
+- **Änderung:** vom Agenten ausgeführt, das laufende Deployment ist unverändert:
+  - `localhost/noctarow:45` ohne Root gebaut, aus NoctaRow `9bc0aae`, Basis-Image vorher frisch geholt.
+  - `~/.config/noctalia/config.toml` neu, von Hand aus den v4-Einstellungen übertragen. Neu gegenüber v4: Sperre nach 5 min, Bildschirm aus nach 6 min, Ruhezustand nach 30 min nur im Akkubetrieb (unter v4 war der Leerlauf ausgeschaltet); Wetter aus. Dieselbe Datei liegt in NoctaRow unter `hosts/asus-x515ja/noctalia.toml`.
+  - Schlüsselbund nach `~/.local/share/keyrings.bak-2026-12-23` kopiert.
+- **Ergebnis:** Kernel 7.3.10-300.fc45, Sway 1.12, Noctalia 5.8.0, Noctalia-Greeter 1.7.3. `bootc container lint`: 11 Prüfungen bestanden, 3 Warnungen. Im Container (headless) geprüft: Leiste, Sperre durch Leerlauf, Bildschirm aus, Befehl nach Leerlauf (mit verkürzten Zeiten); `noctalia config validate` ohne Fehler. `greetd` ist statt SDDM eingeschaltet, `oo7-daemon` ebenfalls. Nushell, Helix, Starship, Claude Code und die geprüften Homebrew-Programme (`zoxide`, `yazi`, `shellcheck`, `gh`) starten. Sway-Dateien in `/etc` und NoctaRow sind gleich.
+- **Befund `/etc`:** wie auf dem Yoga: `system-auth` und `fingerprint-auth` weichen vom Image nur bei der Anmeldung per Fingerabdruck ab, alle PAM-Module sind vorhanden.
+- **Unbestätigt bis zum Neustart:** Anmeldung am Greeter, Skalierung 1.3 dort, Schlüsselbund, Entsperren, Deckel, WLAN (RTL8821CE), Dell-Monitor, Toolbx-Container, Verschwinden von `/etc/yum.repos.d/terra.repo`.
+- **Rückweg:** `rm ~/.config/noctalia/config.toml; podman rmi localhost/noctarow:45 quay.io/metarow/noctarow:45-amd64`. Nach dem Umstieg: im GRUB-Menü das gepinnte Deployment 44.20260825.0 wählen (enthält die gelayerten Pakete noch) oder `rpm-ostree rollback` und neu starten.
+- **Image-Stand:** `localhost/noctarow:44`, Version 44.20260825.0, `LayeredPackages: edk2-ovmf qemu-kvm`
+
 ### 2026-12-15 – Image-Update gescheitert: `noctalia-legacy` nicht mehr in Terra
 
 - **Anlass:** Der Nutzer möchte das Image vom 2026-08-25 aktualisieren. Es wird lokal aus dem Projekt NoctaRow gebaut (`localhost/noctarow:44`); der Weg laut NoctaRow ist `noctarow build` → `noctarow to-root` → Upgrade → Neustart.
