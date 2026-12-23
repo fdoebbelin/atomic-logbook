@@ -4,7 +4,7 @@
 |---|---|
 | Stand | 2026-12-23 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
-| Branch | `main` @ `c4d881c` (vor dem Commit dieser Übergabe) |
+| Branch | `main` @ `1a66285` (vor dem Commit dieser Übergabe) |
 | Uncommittet | NoctaRow: `main` @ `76351e3`, gepusht; lokal auf dem VivoBook nur `docs/.obsidian/appearance.json` geändert |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
@@ -22,11 +22,11 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen
 Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session läuft.
 
 **`p8b75-v`, Frist Ende Dezember 2026:**
-1. Nach einem Ruhezustand `journalctl -b -u systemd-suspend.service` prüfen: Steht dort auch `Failed to freeze unit 'user.slice'`? Wenn ja, gehört der Umweg (siehe Yoga-Logbuch, „Befund Ruhezustand“) nach NoctaRow, sonst nur auf das Yoga.
+1. Nach einem Ruhezustand `journalctl -b -u systemd-suspend.service` prüfen: Steht dort auch `Failed to freeze unit 'user.slice'`? Yoga und VivoBook zeigen den Fehler beide. Ein Umweg (siehe Yoga-Logbuch, „Befund Ruhezustand“) gehört deshalb nach NoctaRow, nicht auf einzelne Rechner; ob er kommt, entscheidet der Nutzer.
 2. Vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 Danach, je nach Rechner:
-- **VivoBook:** Auf Fedora 45 gewechselt und geprüft (Logbuch 2026-12-23). Am Gerät noch zu testen: Skalierung im Greeter, Deckel und Ruhezustand **ohne externen Monitor** (mit Monitor ignoriert logind den Deckel absichtlich; danach `journalctl -b -u systemd-suspend.service`), WLAN-Verbindung.
+- **VivoBook:** Auf Fedora 45 gewechselt und geprüft (Logbuch 2026-12-23). Am Gerät noch zu testen: Skalierung im Greeter, WLAN-Verbindung, Ruhezustand nach 30 min im Akkubetrieb. Deckel und Ruhezustand klappen, aber mit demselben Suspend-Fehler wie auf dem Yoga. Mit externem Monitor ignoriert logind den Deckel absichtlich.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 - **Yoga:** prüfen: Ruhezustand nach 30 min im Akkubetrieb, externer Monitor, Ausschalten (WLAN-Test: 3 Läufe, 0 Hänger, alle unter Fedora 44), Flatpak-Timer ohne Netz, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`. Aufräumen: `sudo podman images`, Nextcloud-Ordner (112 GB).
 - **Yoga, `p8b75-v` und VivoBook:** Läuft Fedora 45 dauerhaft stabil, die Pins der alten Deployments lösen und SDDM aus dem Image nehmen.
@@ -41,7 +41,7 @@ Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (20
 ## Entscheidungen
 - Image nur in NoctaRow bauen – Build und Doku sind dort vorhanden (verworfen: Umzug nach `image/` in dieses Repository). Einzelheiten in ADR 0001.
 - Umstieg erst nach fehlerfreiem Build samt `bootc container lint` und Test im Container – eine CI gibt es noch nicht.
-- Suspend-Fehler auf dem Yoga vorerst nicht umgehen – der Ruhezustand klappt trotzdem.
+- Suspend-Fehler (Yoga, VivoBook) vorerst nicht umgehen – der Ruhezustand klappt trotzdem.
 - Das VivoBook ist auf Fedora 45 mit Noctalia 5 gewechselt (Nutzer, 2026-12-23), ohne die gelayerten Pakete. 44er-Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt.
 - GitHub-Projekte als `github.com/<github-user>/<projekt>` nennen. Befehle für den Nutzer in Nushell-Syntax, kurze Zeilen; `sudo` und Neustarts führt der Nutzer selbst aus. Commit und Push nur auf Auftrag.
 - Ältere Entscheidungen und Notizen: `git show b2b9e8a:HANDOFF.md`, `git show 7a32869:HANDOFF.md`, `git show ed2802b:HANDOFF.md`.
