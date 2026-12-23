@@ -52,6 +52,9 @@ setup_wizard_enabled = false
 
 # Control center: top right under the bar, narrower than the default (700)
 [shell.panel]
+# Top left corner, below the rocket
+launcher_placement = "floating"
+launcher_position = "top_left"
 control_center_placement = "floating"
 control_center_position = "top_right"
 
@@ -62,8 +65,16 @@ width = 560
 grid = true
 
 [shell.launcher]
+# Tabs (recent, pinned, all, categories, providers) only exist in "full"
+layout = "full"
+default_view = "pinned"
+show_app_origin_indicator = false
+show_settings_button = false
+show_session_button = false
 app_grid = true
-compact = true
+# Larger icons; 560 is about the minimum width of the panel
+compact = false
+width = 560
 pinned = [
   "org.mozilla.firefox",
   "md.obsidian.Obsidian",
@@ -73,3 +84,11 @@ pinned = [
   "com.google.Chrome.flextop.chrome-ompifgpmddkgmclendfeacglnodjjndh-Default",
   "thunar",
 ]
+
+# Smaller text, mainly for the names in the launcher grid. There is no
+# launcher-only setting, so this affects every panel. The bar is scaled back.
+[accessibility]
+font_scale = 0.8
+
+[bar.default]
+font_scale = 1.25

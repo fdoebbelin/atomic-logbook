@@ -2,6 +2,20 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Starter links unter der Rakete, weniger Knöpfe
+
+- **Anlass:** Wunsch des Nutzers: Starter links unter der Rakete, mit den Tabs für angeheftete und zuletzt benutzte Programme und Kategorien, sonst nur App-Icons.
+- **Änderung:** vom Agenten ausgeführt, in `~/.config/noctalia/config.toml` (Soll unter `files/home/`, eingespielt mit `scripts/apply-host.sh --apply`), danach `noctalia msg config-reload`:
+  - `[shell.panel]`: `launcher_placement = "floating"`, `launcher_position = "top_left"` (vorher Mitte)
+  - `[shell.launcher]`: `layout = "full"`, `default_view = "pinned"` (vorher `recent`), `show_app_origin_indicator`, `show_settings_button` und `show_session_button` auf `false`
+  - Größe, ebenfalls Wunsch des Nutzers: `compact = false` (größere Symbole), `width = 560` (vorher 760; 520 und 420 sahen gleich breit aus, das Fenster hat also eine Mindestbreite)
+  - Schrift: `[accessibility] font_scale = 0.8`. Das gilt für alle Noctalia-Fenster, nur für den Starter gibt es keine Einstellung. Die Leiste gleicht `[bar.default] font_scale = 1.25` wieder aus.
+- **Ergebnis:** `noctalia config validate` ohne Fehler. Screenshot: Starter links oben unter der Rakete, Tabs Pinned, Recent, All, Categories, Providers.
+- **Verworfen:** `layout = "simple"` entfernt die Tabs ganz, vom Nutzer nicht gewollt.
+- **Nicht möglich:** Programmnamen im Raster ausblenden. Noctalia 5.8.0 hat dafür keine Einstellung, die Doku beschreibt das Raster als „icon grid with names underneath“. Auch einzelne Tabs lassen sich laut Doku nicht abwählen.
+- **Rückweg:** `cp ~/.local/state/atomic-logbook/backup/20261223-142222/home/.config/noctalia/config.toml ~/.config/noctalia/config.toml; noctalia msg config-reload`
+- **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0
+
 ### 2026-12-23 – Hintergrundbild nach `swaymsg reload` verdeckt
 
 - **Anlass:** Nach dem Einspielen der Dateien war das Hintergrundbild von Noctalia (Eule) weg, gemeldet vom Nutzer.
