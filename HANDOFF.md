@@ -2,16 +2,17 @@
 
 | | |
 |---|---|
-| Stand | 2026-12-22 18:59 |
-| Von Rechner | `lenovo-yoga-920-13ikb` |
-| Branch | `main` @ `b2b9e8a` (vor dem Commit dieser Übergabe) |
-| Uncommittet | nein; NoctaRow ist auf GitHub ebenfalls aktuell (`main` @ `9bc0aae`) |
-| Chat-Protokoll | `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
+| Stand | 2026-12-23 |
+| Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
+| Branch | `main` @ `c4d881c` (vor dem Commit dieser Übergabe) |
+| Uncommittet | NoctaRow: `main` @ `76351e3`, gepusht; lokal auf dem VivoBook nur `docs/.obsidian/appearance.json` geändert |
+| Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
 ## Ziel
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Zu erfassen ist nur noch der KI-PC (NVIDIA). Das gemeinsame Image entsteht im Projekt NoctaRow (`~/Projekte/NoctaRow`).
 
-## Erledigt in dieser Session
+## Zuletzt erledigt
+- VivoBook (2026-12-23): von Fedora 44 auf `localhost/noctarow:45` gewechselt, gelayerte Pakete entfernt, Fedora 44 gepinnt. Steckbrief, `config/desktop/` und `docs/runbooks/windows-vm.md` angepasst.
 - Yoga: von Fedora 44 auf `localhost/noctarow:45` gewechselt (Noctalia 5.8.0, Noctalia-Greeter). Nach dem Neustart geprüft; Entsperren, Deckel und Toolbx hat der Nutzer bestätigt. Fedora 44 ist gepinnt.
 - NoctaRow `hosts/yoga920/`: Full HD statt der falschen 4K-Annahme, neue `noctalia.toml`, Doku korrigiert (`7c6c42a`, `0b5ca73`, `9bc0aae`).
 - ADR 0001 (`docs/decisions/`): NoctaRow ist das Soll, dieses Repository das Ist. `AGENTS.md` Abschnitt 9 und beide READMEs angepasst.
@@ -25,13 +26,13 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 2. Vor der Rückgabe die SSD des Nutzers ausbauen (gleiches Modell wie die andere, erkennbar am eingerichteten Benutzer).
 
 Danach, je nach Rechner:
-- **VivoBook:** Wechsel auf `localhost/noctarow:45` ist vorbereitet (Logbuch 2026-12-23), aber noch nicht ausgeführt. Nach dem Neustart die dort unter „Unbestätigt“ genannten Punkte prüfen, Steckbrief anpassen, `config/desktop/` neu sammeln. Dazu NoctaRow `hosts/asus-x515ja/` committen.
+- **VivoBook:** Auf Fedora 45 gewechselt und geprüft (Logbuch 2026-12-23). Am Gerät noch zu testen: Skalierung im Greeter, Deckel und Ruhezustand **ohne externen Monitor** (mit Monitor ignoriert logind den Deckel absichtlich; danach `journalctl -b -u systemd-suspend.service`), WLAN-Verbindung.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
 - **Yoga:** prüfen: Ruhezustand nach 30 min im Akkubetrieb, externer Monitor, Ausschalten (WLAN-Test: 3 Läufe, 0 Hänger, alle unter Fedora 44), Flatpak-Timer ohne Netz, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`. Aufräumen: `sudo podman images`, Nextcloud-Ordner (112 GB).
-- **Yoga und `p8b75-v`:** Läuft Fedora 45 dauerhaft stabil, die Pins der alten Deployments lösen und SDDM aus dem Image nehmen.
+- **Yoga, `p8b75-v` und VivoBook:** Läuft Fedora 45 dauerhaft stabil, die Pins der alten Deployments lösen und SDDM aus dem Image nehmen.
 
 Kleinere Punkte:
-- VivoBook: kanshi wird doppelt gestartet. `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.
+- VivoBook: kanshi wird doppelt gestartet (harmlos, eine Instanz bleibt). `scripts/create-tauri-dev.sh` auf einem frischen Rechner testen.
 - NoctaRow: `docs/06` nennt noch `:44` und `pgrep -a qs`; einzelne 44er-Verweise in `docs/10`, `13`, `19` bis `22`. Dem 45er-Image fehlen die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC: Bedarf klären. Skript zum Vergleich von `hosts/<name>/` mit dem Rechner fehlt (ADR 0001).
 
 ## Kandidaten fürs eigene Image
@@ -41,7 +42,7 @@ Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (20
 - Image nur in NoctaRow bauen – Build und Doku sind dort vorhanden (verworfen: Umzug nach `image/` in dieses Repository). Einzelheiten in ADR 0001.
 - Umstieg erst nach fehlerfreiem Build samt `bootc container lint` und Test im Container – eine CI gibt es noch nicht.
 - Suspend-Fehler auf dem Yoga vorerst nicht umgehen – der Ruhezustand klappt trotzdem.
-- Das VivoBook wechselt auf Fedora 45 mit Noctalia 5 (Nutzer, 2026-12-23), ohne die gelayerten Pakete. 44er-Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt.
+- Das VivoBook ist auf Fedora 45 mit Noctalia 5 gewechselt (Nutzer, 2026-12-23), ohne die gelayerten Pakete. 44er-Images lassen sich nicht neu bauen, weil `noctalia-legacy` in Terra fehlt.
 - GitHub-Projekte als `github.com/<github-user>/<projekt>` nennen. Befehle für den Nutzer in Nushell-Syntax, kurze Zeilen; `sudo` und Neustarts führt der Nutzer selbst aus. Commit und Push nur auf Auftrag.
 - Ältere Entscheidungen und Notizen: `git show b2b9e8a:HANDOFF.md`, `git show 7a32869:HANDOFF.md`, `git show ed2802b:HANDOFF.md`.
 
@@ -51,9 +52,10 @@ Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (20
 - `bootc switch` verdrängt nicht gepinnte alte Deployments. Vorher pinnen, was als Rückweg bleiben soll.
 - Noctalia 5: `noctalia config export full` zeigt alle Einstellungen. Eine Sperre per Leerlauf blendet erst 2 s ab, im Test länger warten.
 - `podman image prune` bringt wenig, weil sich die Images die meisten Schichten teilen.
+- Fedora 45: Ein leeres `/etc/yum.repos.d/` ist normal, die mitgelieferten Paketquellen liegen unter `/usr/share/dnf5/repos.d/`.
 - `greetd` liest `/etc/profile` und `~/.profile`, nicht `~/.bash_profile`.
 - Push nach NoctaRow: vom Yoga ohne Kontowechsel möglich. Bei Fehler 403 `gh auth switch`, danach zurück.
-- Ungeklärt: Ursache des Suspend-Fehlers; `user@961.service` und `systemd-remount-fs.service` schlagen auf Yoga und `p8b75-v` fehl, ohne spürbare Folgen; auf `p8b75-v` „Device or resource busy“ im Greeter-Journal.
+- Ungeklärt: Ursache des Suspend-Fehlers; `user@961.service` und `systemd-remount-fs.service` schlagen auf Yoga, `p8b75-v` und VivoBook fehl, ohne spürbare Folgen; auf `p8b75-v` „Device or resource busy“ im Greeter-Journal.
 - `toolbox run` scheitert ohne TTY an Nushell; stattdessen `podman exec --user <user>` mit Bash.
 
 ## Relevante Dateien
@@ -62,7 +64,7 @@ Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (20
 - NoctaRow: `Containerfile`, `overlay/`, `hosts/<name>/`, `scripts/noctarow.nu`
 
 ## Nicht in Git
-- Die `:45`-Images liegen nur lokal auf `p8b75-v` und Yoga. Andere Rechner müssen selbst bauen.
+- Die `:45`-Images liegen nur lokal auf `p8b75-v`, Yoga und VivoBook. Andere Rechner müssen selbst bauen.
 - NoctaRow und Poststelle auf dem Zielrechner vorher pullen. Der zweite NoctaRow-Remote `origin` war vom Yoga nicht erreichbar und ist nicht aktualisiert.
 - Yoga: Sicherung `~/.local/share/keyrings.bak-2026-12-22`, kann später weg.
-- VivoBook: Zwischenschichten eines gescheiterten Builds, `docker.io/koalaman/shellcheck:stable`, alte Fassung `~/.local/share/winpe/start-winpe.orig`. Skill `/handoff` ist dort evtl. veraltet.
+- VivoBook: Sicherung `~/.local/share/keyrings.bak-2026-12-23` (kann später weg), Zwischenschichten eines gescheiterten Builds, `docker.io/koalaman/shellcheck:stable`, alte Fassung `~/.local/share/winpe/start-winpe.orig`. Skill `/handoff` ist dort evtl. veraltet.
