@@ -22,7 +22,8 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
 - **Nachtrag 2026-12-23:** Sperren und Entsperren klappt (laut Journal).
 - **Befund Deckel:** Mit angeschlossenem Dell-Monitor löst das Zuklappen keinen Ruhezustand aus. logind erkennt den Deckel (`Lid closed`), meldet wegen des externen Monitors aber `Docked = true`, und dann gilt der Standard `HandleLidSwitchDocked=ignore`. Das ist so vorgesehen, kein Fehler. Ohne externen Monitor gilt `HandleLidSwitch=suspend`. Entscheidung des Nutzers: bleibt beim Standard.
 - **Befund Ruhezustand:** Ohne externen Monitor klappt es: Beim Zuklappen greift die Sperre, das Gerät schläft ein (`deep`, S3), wacht beim Aufklappen auf und lässt sich entsperren; kanshi wechselt beim Abziehen auf `mobil`. `systemd-suspend.service` meldet danach trotzdem denselben Fehler wie auf dem Yoga: `Failed to freeze unit 'user.slice': No such file or directory`, beim Aufwachen mit `thaw`. Er tritt also auf zwei verschiedenen Geräten mit Fedora 45 (systemd 262.2) auf, bei `s2idle` wie bei S3, und liegt damit vermutlich nicht an der Hardware. Ursache weiter _unbestätigt_.
-- **Unbestätigt:** Skalierung 1.3 im Greeter, automatischer Ruhezustand nach 30 min im Akkubetrieb, WLAN-Verbindung.
+- **WLAN:** Verbindung ohne Netzwerkkabel klappt (2,4 GHz, Hotspot eines Telefons): Anmeldung und Adresse in unter 5 s, keine Fehler des Treibers `rtw88_8821ce`, HTTPS und GitHub über IPv4 erreichbar. Über IPv6 kam in diesem Netz keine Verbindung zustande („Keine Route“), obwohl eine Adresse zugeteilt war. Vermutlich liegt das am Hotspot, _unbestätigt_.
+- **Unbestätigt:** Skalierung 1.3 im Greeter, automatischer Ruhezustand nach 30 min im Akkubetrieb, IPv6 in einem anderen WLAN.
 - **Rückweg:** im GRUB-Menü das gepinnte Deployment 44.20260825.0 wählen (enthält die gelayerten Pakete noch) oder `rpm-ostree rollback` und neu starten.
 - **Image-Stand:** `localhost/noctarow:45`, Version 45.20261223.0
 
