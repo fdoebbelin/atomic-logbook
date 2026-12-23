@@ -19,7 +19,8 @@ radius_bottom_left = 0
 radius_bottom_right = 0
 start = ["launcher"]
 center = ["clock"]
-end = ["tray", "notifications", "battery", "volume", "brightness", "control-center"]
+# Volume, brightness and notifications are in the control center (owl)
+end = ["tray", "battery", "control-center"]
 
 [widget.launcher]
 type = "launcher"
@@ -29,6 +30,17 @@ glyph = "rocket"
 [widget.clock]
 type = "clock"
 format = "{:L%H:%M  ·  %A, %d.%m.%Y}"
+
+# Tray icons are collapsed behind an arrow
+[widget.tray]
+type = "tray"
+drawer = true
+
+# Only visible when running on battery
+[widget.battery]
+type = "battery"
+show_label = false
+hide_when_plugged = true
 
 [dock]
 enabled = true

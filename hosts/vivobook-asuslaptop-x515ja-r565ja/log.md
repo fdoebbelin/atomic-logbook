@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Leiste rechts: nur Pfeil, Akku und Eule
+
+- **Anlass:** Wunsch des Nutzers: Neben der Eule soll nur das Akkusymbol stehen, und das nur im Akkubetrieb. Alles andere soll hinter einen Pfeil.
+- **Änderung:** vom Agenten ausgeführt, in `~/.config/noctalia/config.toml` (Sicherung `config.toml.bak-2026-12-23`): `end = ["tray", "battery", "control-center"]`, `[widget.tray]` mit `drawer = true`, `[widget.battery]` mit `show_label = false` und `hide_when_plugged = true`. Danach `noctalia msg config-reload`. Gleiche Datei nach `config/desktop/` und NoctaRow `hosts/asus-x515ja/noctalia.toml` kopiert.
+- **Befund:** Die Schublade hinter dem Pfeil nimmt laut Doku nur Tray-Symbole auf (hier NetworkManager und Blueman). Lautstärke, Helligkeit und Mitteilungen stehen deshalb nicht mehr in der Leiste, sondern nur im Kontrollzentrum (Eule).
+- **Ergebnis:** `noctalia config validate` ohne Fehler. Screenshot im Akkubetrieb: Pfeil, Akku ohne Prozentzahl, Eule. _Unbestätigt:_ Das Akkusymbol verschwindet am Netzteil; die Schublade öffnet sich beim Klick auf den Pfeil (`noctalia msg panel-open tray-drawer` zeigte nichts an).
+- **Nachtrag, gemeinsame Vorgabe:** Auf Wunsch des Nutzers liegt die Leiste in NoctaRow jetzt für alle Rechner unter `overlay/etc/xdg/noctalia/config.toml` (Commit `1e9d9ba`, noch in keinem Image). `hosts/<name>/noctalia.toml` enthält nur noch Abweichungen. Mit `noctalia config export full` verglichen: Für das VivoBook ergibt sich dieselbe Konfiguration wie jetzt. `~/.config/noctalia/config.toml` auf dem Rechner bleibt bis zum neuen Image vollständig, sonst erscheint die Standardleiste.
+- **Rückweg:** `cp ~/.config/noctalia/config.toml.bak-2026-12-23 ~/.config/noctalia/config.toml; noctalia msg config-reload`
+- **Image-Stand:** `localhost/noctarow:45`, Version 45.20261223.0
+
 ### 2026-12-23 – Wechsel auf Fedora 45 mit Noctalia 5 und Noctalia-Greeter
 
 - **Anlass:** Auftrag des Nutzers, Vorbereitung siehe Eintrag darunter.
