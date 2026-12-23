@@ -21,7 +21,8 @@ Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-
 - **Fehlgeschlagene Dienste:** `systemd-remount-fs.service` und `user@961.service`, wie auf dem Yoga und `p8b75-v`, ohne erkennbare Folgen.
 - **Nachtrag 2026-12-23:** Sperren und Entsperren klappt (laut Journal).
 - **Befund Deckel:** Mit angeschlossenem Dell-Monitor löst das Zuklappen keinen Ruhezustand aus. logind erkennt den Deckel (`Lid closed`), meldet wegen des externen Monitors aber `Docked = true`, und dann gilt der Standard `HandleLidSwitchDocked=ignore`. Das ist so vorgesehen, kein Fehler. Ohne externen Monitor gilt `HandleLidSwitch=suspend`. Entscheidung des Nutzers: bleibt beim Standard.
-- **Unbestätigt:** Skalierung 1.3 im Greeter, Deckel und Ruhezustand ohne externen Monitor (daher auch offen, ob der Suspend-Fehler des Yoga hier auftritt), automatischer Ruhezustand nach 30 min im Akkubetrieb, WLAN-Verbindung.
+- **Befund Ruhezustand:** Ohne externen Monitor klappt es: Beim Zuklappen greift die Sperre, das Gerät schläft ein (`deep`, S3), wacht beim Aufklappen auf und lässt sich entsperren; kanshi wechselt beim Abziehen auf `mobil`. `systemd-suspend.service` meldet danach trotzdem denselben Fehler wie auf dem Yoga: `Failed to freeze unit 'user.slice': No such file or directory`, beim Aufwachen mit `thaw`. Er tritt also auf zwei verschiedenen Geräten mit Fedora 45 (systemd 262.2) auf, bei `s2idle` wie bei S3, und liegt damit vermutlich nicht an der Hardware. Ursache weiter _unbestätigt_.
+- **Unbestätigt:** Skalierung 1.3 im Greeter, automatischer Ruhezustand nach 30 min im Akkubetrieb, WLAN-Verbindung.
 - **Rückweg:** im GRUB-Menü das gepinnte Deployment 44.20260825.0 wählen (enthält die gelayerten Pakete noch) oder `rpm-ostree rollback` und neu starten.
 - **Image-Stand:** `localhost/noctarow:45`, Version 45.20261223.0
 
