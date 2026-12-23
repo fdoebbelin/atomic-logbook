@@ -4,7 +4,7 @@
 |---|---|
 | Stand | 2026-12-23 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
-| Branch | `main`, letzter Commit vor dieser Übergabe: `1285745` |
+| Branch | `main`, letzter Commit vor dieser Übergabe: `0ec9ffb` |
 | Uncommittet | nichts; NoctaRow: `main` @ `6c13c17`, gepusht |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
@@ -12,7 +12,8 @@
 Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen. Zu erfassen ist nur noch der KI-PC (NVIDIA). Das gemeinsame Image entsteht im Projekt NoctaRow (`~/Projekte/NoctaRow`) und soll über quay.io verteilt werden.
 
 ## Zuletzt erledigt
-- Starter auf dem VivoBook (2026-12-23): links unter der Rakete, Tabs, größere Symbole, Schrift in allen Noctalia-Fenstern auf 0.8 (Leiste ausgeglichen). Gilt nur für das VivoBook. Programmnamen im Raster lassen sich in Noctalia 5.8.0 nicht ausblenden. Noch anzusehen: Sperrbildschirm und Mitteilungen mit der kleineren Schrift.
+- Vorgaben für alle Rechner (2026-12-23, [ADR 0003](docs/decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md)): gemeinsame Konfiguration in `hosts/_default/files/`, unter `hosts/<id>/files/` nur Abweichungen. `scripts/apply-host.sh` spielt beides ein. Auf dem VivoBook eingespielt, wirksame Noctalia-Konfiguration unverändert. Für das Yoga vorbereitet, dort noch nicht eingespielt. `p8b75-v` ist ausgenommen (`no-defaults`).
+- Starter (2026-12-23): links unter der Rakete, Tabs, größere Symbole, Schrift in allen Noctalia-Fenstern auf 0.8 (Leiste ausgeglichen). Steht in der Vorgabe, gilt also auch für das Yoga, sobald dort eingespielt. Programmnamen im Raster lassen sich in Noctalia 5.8.0 nicht ausblenden. Noch anzusehen: Sperrbildschirm und Mitteilungen mit der kleineren Schrift.
 - Neue Aufteilung (2026-12-23, [ADR 0002](docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md)): NoctaRow enthält nur noch das gemeinsame Image, Anpassungen je Rechner liegen hier in `hosts/<id>/files/` (Umzug aus NoctaRow `hosts/`), eingespielt mit `scripts/apply-host.sh`. In NoctaRow neu: `noctarow release` und `noctarow promote`, `apply-host` entfernt.
 - Dock (2026-12-23): halb so hoch, sammelt alle Programme auf dem Laptop-Display, auf dem VivoBook aktiv und vom Nutzer so gewollt. In NoctaRow für alle Rechner vorbereitet; auf `p8b75-v` erscheint es nur auf `HDMI-A-1` (Entscheidung des Nutzers, am Gerät noch zu prüfen).
 - Leiste (2026-12-23): rechts nur Pfeil (Tray), Akku im Akkubetrieb und Eule. Auf dem VivoBook aktiv. In NoctaRow als gemeinsame Vorgabe `overlay/etc/xdg/noctalia/config.toml` angelegt, die Dateien je Rechner auf Abweichungen gekürzt. Noch kein Image damit gebaut.
@@ -32,7 +33,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 1. Erledigt (2026-12-23, VivoBook): Image gebaut, im Container geprüft und als `:45.20261223.1` und `:45` hochgeladen (Image-ID `910782254d0c`, Overlay-Stand NoctaRow `5c93aad`). Abruf ohne Anmeldung klappt, kein Ablaufdatum.
 2. Der erste Upload `:45.20261223` erbte vom Fedora-Basis-Image `quay.expires-after=4w` und verschwindet am 2027-01-20 von selbst. Nicht freigeben. In NoctaRow behoben (`2def120`).
 3. Erledigt: `:stable` zeigt auf `45.20261223.1` (Digest geprüft).
-4. Erledigt (2026-12-23): VivoBook umgestellt, Dateien mit `scripts/apply-host.sh --apply` eingespielt. Leiste mit Pfeil, Dock, WLAN und Deckel sind geprüft. **Hier weiter, Yoga:** ebenso umstellen, Ablauf im Runbook ab Abschnitt 2 (riskant: vorher pinnen und Zustimmung des Nutzers einholen).
+4. Erledigt (2026-12-23): VivoBook umgestellt, Dateien mit `scripts/apply-host.sh --apply` eingespielt. Leiste mit Pfeil, Dock, WLAN und Deckel sind geprüft. **Hier weiter, Yoga:** ebenso umstellen, Ablauf im Runbook ab Abschnitt 2 (riskant: vorher pinnen und Zustimmung des Nutzers einholen). `scripts/apply-host.sh` bringt dort auch den neuen Starter und die kleinere Schrift mit.
 5. kanshi-Platzhalter `"Dell Inc. DELL P1911 *"` am VivoBook mit dem Dell-Monitor prüfen.
 
 `p8b75-v` bleibt beim lokalen DisplayLink-Image. Für Leiste und Dock dort Basis- und DisplayLink-Image neu bauen; ob sich das vor der Rückgabe lohnt, entscheidet der Nutzer.
@@ -48,7 +49,7 @@ Kleinere Punkte:
 - NoctaRow: `docs/06` nennt noch `:44` und `pgrep -a qs`; einzelne 44er-Verweise in `docs/10`, `13`, `19` bis `22`. Dem 45er-Image fehlen die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC: Bedarf klären.
 
 ## Kandidaten fürs eigene Image
-- `swaybg_command -`: In NoctaRow eingetragen (`6c13c17`, noch in keinem Image). Sonst verdeckt `swaybg` nach `swaymsg reload` das Hintergrundbild von Noctalia. Auf dem VivoBook vorerst über `hosts/<id>/files/` gelöst; sobald ein Image mit der Zeile läuft, `20-no-swaybg.conf` dort und auf dem Rechner löschen. Das Yoga ist bis dahin vermutlich auch betroffen.
+- `swaybg_command -`: In NoctaRow eingetragen (`6c13c17`, noch in keinem Image). Sonst verdeckt `swaybg` nach `swaymsg reload` das Hintergrundbild von Noctalia. Bis dahin kommt die Zeile aus `hosts/_default/files/`. Läuft auf allen Rechnern ein Image mit der Zeile, `20-no-swaybg.conf` dort und auf den Rechnern löschen.
 
 Keine Pakete. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (2026-12-23) nur ein Test.
 
