@@ -2,7 +2,7 @@
 
 Hintergrund: [ADR 0002](../decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md). Befehle für Nushell.
 
-_Stand 2026-12-23: noch nicht durchgeführt. Beim ersten Durchlauf prüfen und berichtigen._
+_Stand 2026-12-23: Abschnitte 1 bis 3 auf dem VivoBook einmal durchgeführt. Abschnitt 4 (spätere Updates) ist noch nicht erprobt._
 
 ## 1. Bauen und hochladen (ein Rechner)
 
@@ -52,6 +52,7 @@ git pull
 scripts/apply-host.sh
 scripts/apply-host.sh --apply
 swaymsg reload
+kanshictl reload
 noctalia msg config-reload
 ```
 
