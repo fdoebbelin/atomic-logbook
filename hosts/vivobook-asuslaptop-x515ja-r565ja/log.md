@@ -2,6 +2,16 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Hintergrundbild nach `swaymsg reload` verdeckt
+
+- **Anlass:** Nach dem Einspielen der Dateien war das Hintergrundbild von Noctalia (Eule) weg, gemeldet vom Nutzer.
+- **Ursache:** `/etc/sway/config` setzt mit `output * bg …` einen eigenen Hintergrund. `swaymsg reload` startet dafür `swaybg` neu, das dann über dem Bild von Noctalia liegt. Beim Anmelden startet Noctalia nach `swaybg`, deshalb fiel es bisher nicht auf.
+- **Änderung:** vom Agenten ausgeführt: neue Datei `~/.config/sway/config.d/20-no-swaybg.conf` mit `swaybg_command -` (Soll unter `files/home/`), eingespielt mit `scripts/apply-host.sh --apply`, danach `swaymsg reload`.
+- **Ergebnis:** Nach zweimaligem `swaymsg reload` läuft kein `swaybg`, die Eule ist im Screenshot zu sehen.
+- **Offen:** Betrifft vermutlich alle Rechner mit dem NoctaRow-Image, deshalb in NoctaRow für das nächste Image eingetragen (`6c13c17`). Läuft das, die Datei hier wieder entfernen.
+- **Rückweg:** `rm ~/.config/sway/config.d/20-no-swaybg.conf; swaymsg reload`
+- **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0
+
 ### 2026-12-23 – Dateien aus `hosts/<id>/files/` eingespielt
 
 - **Anlass:** letzter Schritt der Umstellung auf das gemeinsame Image, siehe Eintrag darunter.
