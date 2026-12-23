@@ -87,7 +87,7 @@ Dieses Repository enthält nie Passwörter, Tokens, Schlüssel, Seriennummern, M
 - [x] Entscheiden, wie das Image gebaut wird: einfaches Containerfile, im Projekt NoctaRow
 - [x] Ersten Rechner auf das eigene Image rebasen
 - [ ] In NoctaRow über CI-Builds und Signatur mit cosign entscheiden (zurzeit lokal gebaut, nicht signiert)
-- [ ] Das gemeinsame Image auf quay.io veröffentlichen und beide Notebooks darauf umstellen
+- [x] Das gemeinsame Image auf quay.io veröffentlichen und beide Notebooks darauf umstellen
 
 ## Lizenz
 

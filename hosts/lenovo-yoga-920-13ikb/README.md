@@ -7,22 +7,26 @@ Steckbrief: beschreibt den **aktuellen** Zustand des Rechners. Der Verlauf steht
 | ID | `lenovo-yoga-920-13ikb` |
 | Hardware | `Lenovo` `Lenovo YOGA 920-13IKB` |
 | Basis | Fedora Sway Atomic, über das abgeleitete Image `noctarow` (eigenes Projekt, gepflegt über den Firmen-Account `metarow` auf quay.io) |
-| Betriebssystem | Fedora Linux 45.20261222.0 (Sway Atomic) |
-| Kernel | `7.3.9-300.fc45.x86_64` |
-| Image-Referenz | `ostree-unverified-image:containers-storage:localhost/noctarow:45` |
-| Image-Version | 45.20261222.0 (2026-12-22T17:04:52Z), aus NoctaRow `31b09d2` |
+| Betriebssystem | Fedora Linux 45.20261223.0 (Sway Atomic) |
+| Kernel | `7.3.10-300.fc45.x86_64` |
+| Image-Referenz | `ostree-unverified-registry:quay.io/metarow/noctarow:stable` |
+| Image-Version | 45.20261223.0 (2026-12-23T12:19:42Z), fester Stand `45.20261223.1`, Overlay-Stand NoctaRow `5c93aad` |
 | Rolle | Linux-Entwicklungssystem (freiberufliche Arbeit) |
 | Erfasst am | 2026-12-10 |
 
 ## Deployment
 
-Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-22:
+Gekürzte Ausgabe von `rpm-ostree status`, Stand 2026-12-23:
 
 ```text
 State: idle
 Deployments:
-● ostree-unverified-image:containers-storage:localhost/noctarow:45
+● ostree-unverified-registry:quay.io/metarow/noctarow:stable
+                  Version: 45.20261223.0 (2026-12-23T12:19:42Z)
+
+  ostree-unverified-image:containers-storage:localhost/noctarow:45
                   Version: 45.20261222.0 (2026-12-22T17:04:52Z)
+                   Pinned: yes
 
   ostree-unverified-image:containers-storage:quay.io/metarow/noctarow:44-amd64
                   Version: 44.20260714.0 (2026-08-14T17:33:07Z)
@@ -31,9 +35,9 @@ Deployments:
 
 Auffällig:
 
-- **`localhost/…`:** Das Image wird lokal aus dem Projekt NoctaRow gebaut (siehe [ADR 0001](../../docs/decisions/0001-image-im-projekt-noctarow.md)), mit `noctarow to-root` in den Root-Speicher kopiert und mit `bootc switch` aktiviert. Aktualisieren: neu bauen, `noctarow to-root`, `sudo rpm-ostree upgrade`.
-- **`ostree-unverified-image`:** Die Signatur des Images wird nicht geprüft; signiert wird es bisher nicht.
-- **Rückweg:** Fedora 44 mit Noctalia 4 ist gepinnt. Das Fedora-Standard-Image (`sway-atomic:44`) ist seit dem Umstieg nicht mehr im Bootmenü.
+- **`quay.io/…:stable`:** gemeinsames, geprüftes Image aus dem Projekt NoctaRow (siehe [ADR 0002](../../docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md)). Aktualisieren: `sudo bootc upgrade` und neu starten.
+- **`ostree-unverified-registry`:** Die Signatur des Images wird nicht geprüft; signiert wird es bisher nicht.
+- **Rückweg:** Das lokal gebaute `localhost/noctarow:45` und Fedora 44 mit Noctalia 4 sind gepinnt. Das Fedora-Standard-Image (`sway-atomic:44`) ist seit dem Umstieg nicht mehr im Bootmenü.
 
 ## Gelayerte Pakete
 
@@ -97,14 +101,14 @@ Homebrew ist in Toolbx-Containern nicht sichtbar. In `codekasten` macht ein Syml
 
 ## Desktop
 
-Sway 1.12 mit Noctalia 5.8.0 als Panel und Shell, Monitorprofile über kanshi 1.9.0, Anmeldung über `greetd` mit Noctalia-Greeter 1.7.3. Die vollständige Konfiguration aller drei Schichten (Image, `/etc`, Home) liegt in [`config/desktop/lenovo-yoga-920-13ikb/`](../../config/desktop/lenovo-yoga-920-13ikb/) (Stand 2026-12-22).
+Sway 1.12 mit Noctalia 5.8.0 als Panel und Shell, Monitorprofile über kanshi 1.9.0, Anmeldung über `greetd` mit Noctalia-Greeter 1.7.3. Die vollständige Konfiguration aller drei Schichten (Image, `/etc`, Home) liegt in [`config/desktop/lenovo-yoga-920-13ikb/`](../../config/desktop/lenovo-yoga-920-13ikb/) (Stand 2026-12-23). Verwaltet werden die Dateien aus [`hosts/_default/files/`](../_default/files/) (Vorgabe für alle) und [`files/`](files/) (Abweichungen), eingespielt mit [`scripts/apply-host.sh`](../../scripts/apply-host.sh).
 
 | Schicht | Eigene Dateien |
 |---|---|
 | `/etc/sway/config.d/` | `50-keyboard.conf` (Tastatur, Touchpad), `70-output.conf` (eDP-1, kanshi-Start) |
-| `~/.config/sway/` | `config` (bindet `/etc/sway/config` ein), `config.d/50-obsidian-floating.conf`, `config.d/60-terminal.conf` (Rio); Monitorpositionen nur über kanshi |
+| `~/.config/sway/` | `config` (bindet `/etc/sway/config` ein), `config.d/50-obsidian-floating.conf`, `config.d/60-terminal.conf` (Rio), `config.d/20-no-swaybg.conf` (Vorgabe, hält `swaybg` vom Hintergrundbild fern); Monitorpositionen nur über kanshi |
 | `~/.config/kanshi/config` | Profile `mobil`, `beamer`, `schreibtisch` (ASUS MX299 über dem Laptop) |
-| Noctalia | `~/.config/noctalia/config.toml` (Sperre nach 5 min, Bildschirm aus nach 6 min, Ruhezustand nach 30 min nur im Akkubetrieb); Änderungen aus der Oberfläche in `~/.local/state/noctalia/settings.toml`. Die alte `settings.json` (v4) bleibt für den Rückweg. |
+| Noctalia | `~/.config/noctalia/10-default.toml` (Vorgabe) und `config.toml` (Abweichungen; Sperre nach 5 min, Bildschirm aus nach 6 min, Ruhezustand nach 30 min nur im Akkubetrieb); Änderungen aus der Oberfläche in `~/.local/state/noctalia/settings.toml`. Die alte `settings.json` (v4) bleibt für den Rückweg. |
 | Greeter | `/etc/noctalia-greeter/greeter.toml` (Skalierung 1,5, Bildschirm aus nach 5 min) |
 | `~/.config/environment.d/` | `10-noctarow-editor.conf`, `90-terminal.conf` (`TERMINAL` zeigt auf Rio) |
 | Flatpak-Overrides | `~/.local/share/flatpak/overrides/md.obsidian.Obsidian` (`sockets=wayland`, derzeit wirkungslos) |
@@ -121,7 +125,7 @@ Befunde (Auflösung und Tastenwiederholung – erledigt, doppelte Drop-ins, fehl
 
 ## Offene Punkte
 
-- Klären, ob ein signiertes Image (`ostree-image-signed:docker://…`) statt `ostree-unverified-image:containers-storage:…` möglich ist
+- Klären, ob ein signiertes Image (`ostree-image-signed:docker://…`) statt `ostree-unverified-registry:…` möglich ist
 - Zweck der Toolbx-Container nachtragen
 - Desktop-Befunde vom 2026-12-11 beheben: Auflösung und Tastenwiederholung erledigt; offen sind doppelte Drop-ins, widersprüchliche Monitorangaben, Bildschirmsperre, Telemetrie, alte Sicherung
 - Gerät schaltet sich nach dem Shutdown manchmal nicht aus (Diagnose läuft)

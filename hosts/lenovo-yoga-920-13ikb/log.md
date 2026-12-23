@@ -2,6 +2,22 @@
 
 Neueste Einträge oben. Format siehe [AGENTS.md, Abschnitt 7](../../AGENTS.md#7-logbuch-format).
 
+### 2026-12-23 – Umstellung auf das gemeinsame Image von quay.io, Vorgaben eingespielt
+
+- **Anlass:** Auftrag des Nutzers, siehe [ADR 0002](../../docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md) und [ADR 0003](../../docs/decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md).
+- **Änderung:** Wechsel von `localhost/noctarow:45` auf `quay.io/metarow/noctarow:stable` (fester Stand `45.20261223.1`, Digest `sha256:ef957a337e9d…`, Overlay-Stand NoctaRow `5c93aad`). Vom Nutzer ausgeführt:
+  ```nu
+  sudo ostree admin pin 0
+  sudo bootc switch quay.io/metarow/noctarow:stable
+  systemctl reboot
+  ```
+  Danach vom Agenten: `scripts/apply-host.sh --apply`, `swaymsg reload`, `kanshictl reload`, `noctalia msg config-reload`. Neu sind `~/.config/noctalia/10-default.toml` und `~/.config/sway/config.d/20-no-swaybg.conf`, `~/.config/noctalia/config.toml` enthält nur noch Abweichungen. Greeter, Tastatur, Skalierung und kanshi stimmten schon.
+- **Ergebnis:** Neustart und Anmeldung klappen (Nutzer). Es läuft der erwartete Digest mit Kernel 7.3.10. Fehlgeschlagen sind nur die bekannten Dienste `systemd-remount-fs.service` und `user@961.service`. Ein zweiter Lauf von `scripts/apply-host.sh` zeigt keine Unterschiede, `noctalia config validate` keine Fehler. kanshi wendet `mobil` an, `swaybg` läuft nicht mehr. Screenshots im Akkubetrieb: Leiste mit Pfeil, Akku und Eule, Dock auf `eDP-1`, Starter links unter der Rakete mit den angehefteten Programmen.
+- **Befund Dock:** Es ist größer als die Vorgabe (`icon_size` 31 statt 22, `main_axis_padding` 15 statt 8). Die Werte stehen in `~/.local/state/noctalia/settings.toml` (zuletzt geändert 2026-12-22), und diese Datei hat Vorrang. Der Nutzer will die Größe behalten, deshalb stehen beide Werte jetzt auch als Abweichung in `files/home/.config/noctalia/config.toml` (eingespielt, am Aussehen ändert sich nichts).
+- **Unbestätigt:** Pfeil anklicken, Deckel und Ruhezustand mit dem neuen Image, Sperrbildschirm und Mitteilungen mit der kleineren Schrift.
+- **Rückweg:** im GRUB-Menü das gepinnte Deployment `localhost/noctarow:45` wählen oder `sudo bootc rollback` und neu starten. Dateien: `cp ~/.local/state/atomic-logbook/backup/20261223-173200/home/.config/noctalia/config.toml ~/.config/noctalia/config.toml; rm ~/.config/noctalia/10-default.toml ~/.config/sway/config.d/20-no-swaybg.conf`, danach neu laden wie oben.
+- **Image-Stand:** `quay.io/metarow/noctarow:stable`, Version 45.20261223.0 (vorher `localhost/noctarow:45`, Version 45.20261222.0)
+
 ### 2026-12-22 – `/var` aufgeräumt
 
 - **Anlass:** `/var` war zu 94 % voll (219 von 236 GB).

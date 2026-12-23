@@ -5,6 +5,9 @@
 # The dock comes from the image. Shown on the laptop display only.
 [dock]
 enabled = false
+# Larger than the shared default (22 and 8)
+icon_size = 31
+main_axis_padding = 15
 
 [dock.monitor.eDP-1]
 enabled = true

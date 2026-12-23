@@ -87,7 +87,7 @@ This repository never contains passwords, tokens, keys, serial numbers, MAC or I
 - [x] Decide how to build the image: plain Containerfile, in the NoctaRow project
 - [x] Rebase the first machine onto the custom image
 - [ ] Decide in NoctaRow on CI builds and signing with cosign (currently built locally, unsigned)
-- [ ] Publish the shared image on quay.io and move both notebooks to it
+- [x] Publish the shared image on quay.io and move both notebooks to it
 
 ## License
 

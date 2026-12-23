@@ -1,5 +1,10 @@
 config_version = 20
 
+[dock]
+active_monitor_only = false
+icon_size = 31
+main_axis_padding = 15
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
