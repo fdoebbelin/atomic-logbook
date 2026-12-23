@@ -4,7 +4,7 @@
 |---|---|
 | Stand | 2026-12-23 |
 | Von Rechner | `lenovo-yoga-920-13ikb` |
-| Branch | `main`, letzter Commit vor dieser Übergabe: `cba2d58` |
+| Branch | `main`, letzter Commit vor dieser Übergabe: `7b55647` |
 | Uncommittet | nichts; NoctaRow: `main` @ `6c13c17`, gepusht |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
@@ -14,7 +14,7 @@ Alle vier Rechner (Fedora Sway Atomic / Bluefin) im Logbuch erfassen und pflegen
 ## Zuletzt erledigt
 - Yoga (2026-12-23): auf `quay.io/metarow/noctarow:stable` umgestellt, Vorgaben und Abweichungen mit `scripts/apply-host.sh --apply` eingespielt und geprüft. `localhost/noctarow:45` und Fedora 44 sind gepinnt.
 - Vorgaben für alle Rechner (2026-12-23, [ADR 0003](docs/decisions/0003-vorgaben-fuer-alle-rechner-im-logbuch.md)): gemeinsame Konfiguration in `hosts/_default/files/`, unter `hosts/<id>/files/` nur Abweichungen. `scripts/apply-host.sh` spielt beides ein. Auf dem VivoBook eingespielt, wirksame Noctalia-Konfiguration unverändert. Auf dem Yoga ebenfalls eingespielt. `p8b75-v` ist ausgenommen (`no-defaults`).
-- Starter (2026-12-23): links unter der Rakete, Tabs, größere Symbole, Schrift in allen Noctalia-Fenstern auf 0.8 (Leiste ausgeglichen). Steht in der Vorgabe, auf dem Yoga ebenfalls aktiv. Programmnamen im Raster lassen sich in Noctalia 5.8.0 nicht ausblenden. Noch anzusehen: Sperrbildschirm und Mitteilungen mit der kleineren Schrift.
+- Starter (2026-12-23): links unter der Rakete, Tabs, größere Symbole, Schrift in allen Noctalia-Fenstern auf 0.8 (Leiste ausgeglichen). Steht in der Vorgabe, auf dem Yoga ebenfalls aktiv. Programmnamen im Raster lassen sich in Noctalia 5.8.0 nicht ausblenden. Sperrbildschirm mit der kleineren Schrift ist auf dem Yoga in Ordnung, noch anzusehen sind die Mitteilungen.
 - Neue Aufteilung (2026-12-23, [ADR 0002](docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md)): NoctaRow enthält nur noch das gemeinsame Image, Anpassungen je Rechner liegen hier in `hosts/<id>/files/` (Umzug aus NoctaRow `hosts/`), eingespielt mit `scripts/apply-host.sh`. In NoctaRow neu: `noctarow release` und `noctarow promote`, `apply-host` entfernt.
 - Dock (2026-12-23): halb so hoch, sammelt alle Programme auf dem Laptop-Display, auf dem VivoBook aktiv und vom Nutzer so gewollt. In NoctaRow für alle Rechner vorbereitet; auf `p8b75-v` erscheint es nur auf `HDMI-A-1` (Entscheidung des Nutzers, am Gerät noch zu prüfen).
 - Leiste (2026-12-23): rechts nur Pfeil (Tray), Akku im Akkubetrieb und Eule. Auf dem VivoBook aktiv. In NoctaRow als gemeinsame Vorgabe `overlay/etc/xdg/noctalia/config.toml` angelegt, die Dateien je Rechner auf Abweichungen gekürzt. Noch kein Image damit gebaut.
@@ -42,7 +42,7 @@ Zuerst mit `scripts/machine-id.sh` feststellen, auf welchem Rechner die Session 
 Danach, je nach Rechner:
 - **VivoBook:** Auf Fedora 45 gewechselt und geprüft (Logbuch 2026-12-23). Am Gerät noch zu testen: Skalierung im Greeter, Ruhezustand nach 30 min im Akkubetrieb, IPv6 in einem anderen WLAN als dem Telefon-Hotspot (WLAN über IPv4 klappt). Deckel und Ruhezustand klappen, aber mit demselben Suspend-Fehler wie auf dem Yoga. Mit externem Monitor ignoriert logind den Deckel absichtlich.
 - **KI-PC (NVIDIA):** erfassen wie das VivoBook (Ablauf in `hosts/vivobook-asuslaptop-x515ja-r565ja/log.md`).
-- **Yoga:** Das Dock bleibt größer als die Vorgabe (31 statt 22, Entscheidung des Nutzers, steht als Abweichung in `files/`). Mit dem neuen Image prüfen: Pfeil in der Leiste, Deckel, Sperrbildschirm. Außerdem prüfen: Ruhezustand nach 30 min im Akkubetrieb, externer Monitor, Ausschalten (WLAN-Test: 3 Läufe, 0 Hänger, alle unter Fedora 44), Flatpak-Timer ohne Netz, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`. Aufräumen: `sudo podman images`, Nextcloud-Ordner (112 GB).
+- **Yoga:** Das Dock bleibt größer als die Vorgabe (31 statt 22, Entscheidung des Nutzers, steht als Abweichung in `files/`). Pfeil, Deckel und Sperrbildschirm sind mit dem neuen Image geprüft. Noch prüfen: Ruhezustand nach 30 min im Akkubetrieb, externer Monitor, Ausschalten (WLAN-Test: 3 Läufe, 0 Hänger, alle unter Fedora 44), Flatpak-Timer ohne Netz, Desktop-Befund 4 erst im Büro. kanshi-Profil `beamer` erwartet `HDMI-A-1`, Beamer kommen aber als `DP-1`. Aufräumen: `sudo podman images`, Nextcloud-Ordner (112 GB).
 - **Yoga, `p8b75-v` und VivoBook:** Läuft Fedora 45 dauerhaft stabil, die Pins der alten Deployments lösen und SDDM aus dem Image nehmen.
 
 Kleinere Punkte:
