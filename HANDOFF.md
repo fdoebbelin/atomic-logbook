@@ -4,8 +4,8 @@
 |---|---|
 | Stand | 2026-12-23 |
 | Von Rechner | `vivobook-asuslaptop-x515ja-r565ja` |
-| Branch | `main`, letzter Commit vor dieser Übergabe: `d9362d9` |
-| Uncommittet | nichts; NoctaRow: `main` @ `d1578bb`, gepusht |
+| Branch | `main`, letzter Commit vor dieser Übergabe: `c50fd6f` |
+| Uncommittet | nichts; NoctaRow: `main` @ `6c13c17`, auf dem VivoBook committet, **noch nicht gepusht** |
 | Chat-Protokoll | zum Yoga: `2026-12-22 Yoga auf Fedora 45 mit NoctaRow.md` |
 
 ## Ziel
@@ -47,7 +47,9 @@ Kleinere Punkte:
 - NoctaRow: `docs/06` nennt noch `:44` und `pgrep -a qs`; einzelne 44er-Verweise in `docs/10`, `13`, `19` bis `22`. Dem 45er-Image fehlen die NetworkManager-Module für L2TP, Libreswan, SSTP und VPNC: Bedarf klären.
 
 ## Kandidaten fürs eigene Image
-Zurzeit keine. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (2026-12-23) nur ein Test.
+- `swaybg_command -`: In NoctaRow eingetragen (`6c13c17`, noch nicht gepusht, noch in keinem Image). Sonst verdeckt `swaybg` nach `swaymsg reload` das Hintergrundbild von Noctalia. Auf dem VivoBook vorerst über `hosts/<id>/files/` gelöst; sobald ein Image mit der Zeile läuft, `20-no-swaybg.conf` dort und auf dem Rechner löschen. Das Yoga ist bis dahin vermutlich auch betroffen.
+
+Keine Pakete. `qemu-kvm` und `edk2-ovmf` auf dem VivoBook waren laut Nutzer (2026-12-23) nur ein Test.
 
 ## Entscheidungen
 - Image nur in NoctaRow bauen – Build und Doku sind dort vorhanden (verworfen: Umzug nach `image/` in dieses Repository). Einzelheiten in ADR 0001 und 0002.
