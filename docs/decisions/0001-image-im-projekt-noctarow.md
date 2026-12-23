@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | angenommen |
+| Status | teilweise ersetzt durch [ADR 0002](0002-image-ueber-quay-anpassungen-im-logbuch.md) (Vorgaben je Rechner, Bau auf jedem Rechner) |
 | Datum | 2026-12-22 |
 
 ## Kontext

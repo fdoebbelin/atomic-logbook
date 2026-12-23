@@ -6,7 +6,7 @@ Ein Ordner pro Rechner: `config/desktop/<id>/`. Erzeugt mit [`scripts/collect-de
 diff -r config/desktop/<id-a> config/desktop/<id-b>
 ```
 
-Die Ordner sind **Momentaufnahmen** des Ist-Zustands, keine verwaltete Konfiguration. Wie Dotfiles künftig verwaltet werden, ist noch offen (siehe `HANDOFF.md`).
+Die Ordner sind **Momentaufnahmen** des Ist-Zustands, keine verwaltete Konfiguration. Was auf einen Rechner eingespielt wird, liegt in `hosts/<id>/files/` (siehe [ADR 0002](../../docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md)).
 
 ## Erfassen
 

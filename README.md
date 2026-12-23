@@ -11,7 +11,7 @@ This repository follows four image-based ("atomic") Linux desktops from the firs
 - **a logbook per machine**: what was installed, changed, broken and fixed, and why;
 - **configuration** that can be applied again: dotfiles, Flatpak lists, Distrobox definitions, `ujust` recipes;
 - **runbooks** for recurring tasks such as updates, rollbacks and rebases;
-- **the move to a custom bootc image**: which machine runs which image, and how to go back. The image itself is built in a separate project, NoctaRow (see [ADR 0001](docs/decisions/0001-image-im-projekt-noctarow.md), in German).
+- **the move to a custom bootc image**: which machine runs which image, and how to go back. The image itself is built in a separate project, NoctaRow, and is to be distributed via quay.io; adjustments for a single machine live here (see [ADR 0002](docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md), in German).
 
 The repository is public on purpose, in case it helps others who run Sway Atomic or Bluefin. That is also why it never contains secrets or identifying data (see [Privacy](#privacy)).
 
@@ -32,7 +32,7 @@ The script reads `hostnamectl | grep -i "hardware model"` and turns the result i
 | [`vivobook-asuslaptop-x515ja-r565ja`](hosts/vivobook-asuslaptop-x515ja-r565ja/) | Fedora Sway Atomic (`noctarow` image) | Second lecturer machine; prepares teaching projects | recorded |
 | _tbd_ | | | not yet recorded |
 
-Each machine gets a folder `hosts/<id>/` with a profile (`README.md`, current state) and a log (`log.md`, history). Templates are in [`hosts/_template/`](hosts/_template/).
+Each machine gets a folder `hosts/<id>/` with a profile (`README.md`, current state) and a log (`log.md`, history). Configuration that applies to this machine only is in `hosts/<id>/files/` and is installed with `scripts/apply-host.sh`. Templates are in [`hosts/_template/`](hosts/_template/).
 
 ## Layout
 
@@ -42,8 +42,8 @@ atomic-logbook/
 ├── AGENTS.md                 rules for AI agents
 ├── CLAUDE.md                 imports AGENTS.md for Claude Code
 ├── HANDOFF.md                current state and next steps between sessions
-├── hosts/<id>/               profile and log for each machine
-├── scripts/                  helper scripts (machine-id.sh,
+├── hosts/<id>/               profile, log and own configuration (files/) for each machine
+├── scripts/                  helper scripts (machine-id.sh, apply-host.sh,
 │                             collect-desktop-config.sh, build-rio.sh,
 │                             create-tauri-dev.sh, start-winpe.sh, …)
 ├── docs/runbooks/            step-by-step guides, e.g. Windows VM (more planned)
@@ -86,6 +86,7 @@ This repository never contains passwords, tokens, keys, serial numbers, MAC or I
 - [x] Decide how to build the image: plain Containerfile, in the NoctaRow project
 - [x] Rebase the first machine onto the custom image
 - [ ] Decide in NoctaRow on CI builds and signing with cosign (currently built locally, unsigned)
+- [ ] Publish the shared image on quay.io and move both notebooks to it
 
 ## License
 

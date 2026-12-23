@@ -189,7 +189,7 @@ done
 for dir in "$tmp/home/.config/kanshi" "$tmp/home/.config/sway"; do
   [[ -d "$dir" ]] || continue
   find "$dir" -type f -exec sed -i -E \
-    's/(output[[:space:]]+"[^"]* )[^" ]+"/\1<serial>"/g' {} +
+    's/(output[[:space:]]+"[^"]* )[^" *]+"/\1<serial>"/g' {} +
 done
 
 # Redact home path and user name in all collected text files.

@@ -99,8 +99,8 @@ Sway 1.12 mit Noctalia 5.8.0 und kanshi 1.9.0 aus dem Image. Angemeldet wird üb
 | `/etc/sway/config.d/` | `50-keyboard.conf` (Layout `de`, `nodeadkeys`; Touchpad: Tippen, natürliches Scrollen, `dwt`), `70-output.conf` (nur `eDP-1` mit `scale 1.3`, `adaptive_sync off`, startet kanshi bei jedem Neuladen) |
 | `~/.config/sway/config.d/` | `kanshi.conf` (`exec kanshi`, doppelt zu `70-output.conf`) |
 | kanshi | Profile `mobil` (nur internes Display) und `schreibtisch` (Dell P1911, 1440×900, oberhalb des internen Displays) |
-| Noctalia | `~/.config/noctalia/config.toml`: Sperre nach 5 min, Bildschirm aus nach 6 min, Ruhezustand nach 30 min nur im Akkubetrieb. Vorlage in NoctaRow, `hosts/asus-x515ja/noctalia.toml` |
-| Greeter | `/etc/noctalia-greeter/greeter.toml` (Layout `de nodeadkeys`, `eDP-1` mit Skalierung 1.3), Vorlage ebenfalls in NoctaRow |
+| Noctalia | `~/.config/noctalia/config.toml`: Sperre nach 5 min, Bildschirm aus nach 6 min, Ruhezustand nach 30 min nur im Akkubetrieb. Verwaltet in [`files/`](files/) |
+| Greeter | `/etc/noctalia-greeter/greeter.toml` (Layout `de nodeadkeys`, `eDP-1` mit Skalierung 1.3), ebenfalls in [`files/`](files/) |
 | Flatpak-Overrides | Chrome darf `~/.local/share/icons` und `~/.local/share/applications` anlegen (für Web-Apps) |
 | `~/.config/mimeapps.list` | Markdown öffnet Obsidian, Nushell-Skripte öffnen GNOME Text Editor |
 

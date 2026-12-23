@@ -11,7 +11,7 @@ Dieses Repository begleitet vier image-basierte („atomic“) Linux-Desktops vo
 - **ein Logbuch pro Rechner**: was installiert, geändert, kaputt gegangen und repariert wurde, und warum;
 - **Konfiguration**, die sich erneut anwenden lässt: Dotfiles, Flatpak-Listen, Distrobox-Definitionen, `ujust`-Rezepte;
 - **Runbooks** für wiederkehrende Aufgaben wie Updates, Rollbacks und Rebases;
-- **den Umstieg auf ein eigenes bootc-Image**: welcher Rechner mit welchem Image läuft und wie es zurückgeht. Das Image selbst entsteht in einem eigenen Projekt, NoctaRow (siehe [ADR 0001](docs/decisions/0001-image-im-projekt-noctarow.md)).
+- **den Umstieg auf ein eigenes bootc-Image**: welcher Rechner mit welchem Image läuft und wie es zurückgeht. Das Image selbst entsteht in einem eigenen Projekt, NoctaRow, und soll über quay.io verteilt werden; Anpassungen für einen einzelnen Rechner liegen hier (siehe [ADR 0002](docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md)).
 
 Das Repository ist bewusst öffentlich, falls es anderen mit Sway Atomic oder Bluefin hilft. Deshalb enthält es auch nie Geheimnisse oder identifizierende Daten (siehe [Datenschutz](#datenschutz)).
 
@@ -32,7 +32,7 @@ Das Skript liest `hostnamectl | grep -i "hardware model"` und macht daraus einen
 | [`vivobook-asuslaptop-x515ja-r565ja`](hosts/vivobook-asuslaptop-x515ja-r565ja/) | Fedora Sway Atomic (Image `noctarow`) | Zweiter Dozentenrechner; bereitet Lehrprojekte vor | erfasst |
 | _offen_ | | | noch nicht erfasst |
 
-Jeder Rechner bekommt einen Ordner `hosts/<id>/` mit Steckbrief (`README.md`, aktueller Zustand) und Logbuch (`log.md`, Verlauf). Vorlagen liegen in [`hosts/_template/`](hosts/_template/).
+Jeder Rechner bekommt einen Ordner `hosts/<id>/` mit Steckbrief (`README.md`, aktueller Zustand) und Logbuch (`log.md`, Verlauf). Konfiguration, die nur für diesen Rechner gilt, liegt in `hosts/<id>/files/` und wird mit `scripts/apply-host.sh` eingespielt. Vorlagen liegen in [`hosts/_template/`](hosts/_template/).
 
 ## Aufbau
 
@@ -42,8 +42,8 @@ atomic-logbook/
 ├── AGENTS.md                 Regeln für KI-Agenten
 ├── CLAUDE.md                 bindet AGENTS.md für Claude Code ein
 ├── HANDOFF.md                aktueller Stand und nächste Schritte
-├── hosts/<id>/               Steckbrief und Logbuch je Rechner
-├── scripts/                  Hilfsskripte (machine-id.sh,
+├── hosts/<id>/               Steckbrief, Logbuch und eigene Konfiguration (files/) je Rechner
+├── scripts/                  Hilfsskripte (machine-id.sh, apply-host.sh,
 │                             collect-desktop-config.sh, build-rio.sh,
 │                             create-tauri-dev.sh, start-winpe.sh, …)
 ├── docs/runbooks/            Schritt-für-Schritt-Anleitungen, z. B. Windows-VM (weitere geplant)
@@ -86,6 +86,7 @@ Dieses Repository enthält nie Passwörter, Tokens, Schlüssel, Seriennummern, M
 - [x] Entscheiden, wie das Image gebaut wird: einfaches Containerfile, im Projekt NoctaRow
 - [x] Ersten Rechner auf das eigene Image rebasen
 - [ ] In NoctaRow über CI-Builds und Signatur mit cosign entscheiden (zurzeit lokal gebaut, nicht signiert)
+- [ ] Das gemeinsame Image auf quay.io veröffentlichen und beide Notebooks darauf umstellen
 
 ## Lizenz
 

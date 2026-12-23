@@ -114,11 +114,12 @@ Gescheiterte Versuche werden ebenfalls eingetragen. Sie sind oft die wertvollste
 
 ## 9. Eigenes Image
 
-- Das Image entsteht im Projekt **NoctaRow** (`github.com/<github-user>/NoctaRow`, lokal `~/Projekte/NoctaRow`), nicht in diesem Repository. Begründung und Abgrenzung: [ADR 0001](docs/decisions/0001-image-im-projekt-noctarow.md).
-- **NoctaRow ist das Soll, dieses Repository das Ist.** Image und Vorgaben je Rechner (`hosts/<name>/` in NoctaRow) werden dort geändert. Hier stehen Umstieg, tatsächlicher Zustand und Rückweg.
-- Wird eine Datei, die es in NoctaRow unter `hosts/<name>/` gibt, direkt auf dem Rechner geändert, NoctaRow in derselben Sitzung nachziehen. Vor `noctarow apply-host` beide Stände vergleichen, sonst gehen Änderungen auf dem Rechner verloren.
+- Das Image entsteht im Projekt **NoctaRow** (`github.com/<github-user>/NoctaRow`, lokal `~/Projekte/NoctaRow`), nicht in diesem Repository. Begründung: [ADR 0001](docs/decisions/0001-image-im-projekt-noctarow.md).
+- **Aufteilung ([ADR 0002](docs/decisions/0002-image-ueber-quay-anpassungen-im-logbuch.md)):** NoctaRow enthält nur, was alle Rechner gemeinsam haben. Was nur einen Rechner betrifft (Skalierung, kanshi, Greeter, Abweichungen bei Noctalia), liegt hier unter `hosts/<id>/files/` und ist das Soll für diesen Rechner.
+- Das Image wird einmal gebaut und über `quay.io/metarow/noctarow` verteilt, die Notebooks folgen `:stable`. Ablauf: [`docs/runbooks/noctarow-image.md`](docs/runbooks/noctarow-image.md). `p8b75-v` behält sein lokal gebautes DisplayLink-Image.
+- Wird eine Datei, die es unter `hosts/<id>/files/` gibt, direkt auf dem Rechner geändert, das Repository in derselben Sitzung nachziehen. Vor `scripts/apply-host.sh --apply` immer erst den Lauf ohne `--apply` ansehen, sonst gehen Änderungen auf dem Rechner verloren.
 - Kein Umstieg auf ein ungetestetes Image: Der Build muss samt `bootc container lint` ohne Fehler durchlaufen, und das Image muss im Container geprüft sein. CI und Signatur mit cosign gibt es noch nicht.
-- Vor dem Umstieg eines Rechners auf ein neues Image: Deployment pinnen, Rückweg ins Logbuch schreiben, Bestätigung des Nutzers einholen. Der Logbuch-Eintrag nennt den NoctaRow-Commit, aus dem das Image gebaut wurde.
+- Vor dem Umstieg eines Rechners auf ein neues Image: Deployment pinnen, Rückweg ins Logbuch schreiben, Bestätigung des Nutzers einholen. Der Logbuch-Eintrag nennt den NoctaRow-Commit, aus dem das Image gebaut wurde, und den festen Tag (`45.<datum>`).
 - Kommt eine Signatur dazu, liegt der private cosign-Schlüssel nur in GitHub Secrets.
 
 ## 10. Prüfungen vor dem Commit
